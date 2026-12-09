@@ -363,6 +363,10 @@ function veg(v,{anim=true,face=true,vb}={}){
 }
 
 /* 그림 기호 */
+const EYES_IN=`<g stroke="${INK}" stroke-width="4.5"><ellipse cx="29" cy="32" rx="21" ry="27" fill="#fff"/><ellipse cx="71" cy="32" rx="21" ry="27" fill="#fff"/></g><ellipse cx="21" cy="35" rx="11" ry="14" fill="${INK}"/><ellipse cx="63" cy="35" rx="11" ry="14" fill="${INK}"/><circle cx="16.5" cy="28.5" r="4.2" fill="#fff"/><circle cx="58.5" cy="28.5" r="4.2" fill="#fff"/><circle cx="24" cy="42" r="1.8" fill="#fff"/><circle cx="66" cy="42" r="1.8" fill="#fff"/>`;
+const HAND_SH=[['translate(34 50) rotate(-9)',-36,13,42],['translate(49 47) rotate(-2)',-41,13,47],['translate(64 48) rotate(6)',-38,13,44],['translate(78 56) rotate(16)',-28,12,34],['translate(26 78) rotate(-58)',-30,15,34]].map(([t,y,w,h])=>`<rect transform="${t}" x="${-w/2}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/>`).join('')+`<rect x="22" y="46" width="60" height="58" rx="27"/>`;
+const HAND_IN=`<g transform="translate(9 7) scale(.86)"><g fill="${INK}" stroke="${INK}" stroke-width="9" stroke-linejoin="round">${HAND_SH}</g><g fill="${SKIN}">${HAND_SH}</g><path d="M40 86Q52 94 66 86" fill="none" stroke="#E0A57E" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="38" cy="62" rx="6" ry="9" fill="#fff" opacity=".35"/></g>`;
+
 const ICON={
  play:`<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="${INK}"/></svg>`,
  next:`<svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -373,8 +377,8 @@ const ICON={
  heart:`<svg viewBox="0 0 40 40"><path d="M20 34C6 24 2 14 8 9C13 5 18 8 20 12C22 8 27 5 32 9C38 14 34 24 20 34Z" fill="#4FAF63" stroke="${INK}" stroke-width="3"/></svg>`,
  root:`<svg viewBox="0 0 40 40"><path d="M20 4v10M20 14q-8 8 -10 20M20 14q0 10 0 20M20 14q8 8 10 20" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></svg>`,
  flower:`<svg viewBox="0 0 40 40">${[0,72,144,216,288].map(a=>leaf(20,22,15,7,a,'#6DBE5C',2.4)).join('')}<circle cx="20" cy="22" r="4" fill="#9AD27C" stroke="${INK}" stroke-width="2"/></svg>`,
- eye:`<svg viewBox="0 0 100 64"><path d="M5 32Q50 -6 95 32Q50 70 5 32Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="32" r="16" fill="${INK}"/><circle cx="56" cy="25" r="5.5" fill="#fff"/></svg>`,
- handX:`<svg viewBox="0 0 120 120"><g fill="${SKIN}" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"><rect x="25" y="16" width="13" height="50" rx="6.5"/><rect x="39" y="6" width="13" height="58" rx="6.5"/><rect x="53" y="9" width="13" height="56" rx="6.5"/><rect x="67" y="20" width="12" height="46" rx="6"/><path d="M24 52Q10 40 6 48Q2 56 18 76"/><path d="M22 50H80V80Q80 106 52 106Q22 106 22 80Z"/></g><circle cx="94" cy="26" r="22" fill="${O}" stroke="#fff" stroke-width="3"/><path d="M85 17l18 18M103 17l-18 18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`,
+ eye:`<svg viewBox="0 0 100 64">${EYES_IN}</svg>`,
+ handX:`<svg viewBox="0 0 120 120"><g transform="translate(2 6)">${HAND_IN}</g><circle cx="94" cy="26" r="22" fill="${O}" stroke="#fff" stroke-width="3"/><path d="M85 17l18 18M103 17l-18 18" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`,
 };
 const FIND_ICON={carrot:'leaf',garlic:'leaf',onion:'root',sweetpotato:'heart',chive:'leaf',bomdong:'flower'};
 const kidSvg=()=>`<svg viewBox="0 0 120 170" aria-hidden="true">
