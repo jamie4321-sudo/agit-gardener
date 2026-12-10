@@ -400,7 +400,16 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
 .rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
-.btn .ar{transition:transform .3s var(--spring)}.btn:hover .ar{transform:translateX(4px)}
+.btn .ar{display:inline-block;transition:transform .35s var(--spring)}.btn:hover .ar{transform:translateX(6px)}
+.btn.go{position:relative;overflow:hidden;isolation:isolate;min-height:58px;padding:0 30px;font-size:17px;transition:color .3s ease,scale .3s var(--spring)}
+.btn.go::before{content:"";position:absolute;inset:0;background:#0A0A0A;border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--spring);z-index:-1}
+.btn.go:hover{transform:none;background:var(--accent);border-color:#0A0A0A;color:#fff}
+.btn.go:hover::before{transform:none}
+.btn.go:active{scale:.96}
+.btn.go .ar{animation:nudge 2.6s var(--spring) 1s infinite}
+.btn.go:hover .ar{animation:none}
+@keyframes nudge{0%,55%,100%{transform:none}70%{transform:translateX(7px)}}
+@media(prefers-reduced-motion:reduce){.btn.go .ar{animation:none}}
 @media print{.present-hud,.ph-hint{display:none}}
 @media(max-width:760px){.present-hud{bottom:10px}.ph-hint{display:none}}
 </style>
@@ -659,7 +668,7 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
       <li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견 (모두 화요일 오전)</li>
       <li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul>
       <div class="days"><span><small>11/3 화</small>발견</span><span><small>11/10 화</small>발견</span><span><small>11/17 화</small>발견</span></div>
-      <div class="rbtns"><a class="btn" href="/report/cigarette/" target="_blank" rel="noopener">담배꽁초 발견 보고서 보기 <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="/report/cigarette/agit-cigarette-report-2026-11.pdf" target="_blank" rel="noopener">PDF 보기</a></div>
+      <div class="rbtns"><a class="btn go" href="/report/cigarette/" target="_blank" rel="noopener"><span class="lb">담배꽁초 발견 보고서 보기</span> <span class="ar" aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -1064,6 +1073,17 @@ $$('.rv').forEach(function(e){io.observe(e)});
  tabs(f,function(i){play(lab[i][0])});
  onView(list,function(){play('all')},.15);
 })();
+
+/* 보고서 버튼: 커서 쪽으로 살짝 끌려와요 */
+$$('.btn.go').forEach(function(b){
+ var X=new S(0).tune(220,.75),Y=new S(0).tune(220,.75);
+ var c=new Comp([X,Y],function(){b.style.translate=X.x.toFixed(1)+'px '+Y.x.toFixed(1)+'px'});
+ b.addEventListener('mousemove',function(e){
+  var r=b.getBoundingClientRect(),z=(r.width/b.offsetWidth)||1;
+  X.go(cl((e.clientX-(r.left+r.width/2))/z*.22,-10,10));Y.go(cl((e.clientY-(r.top+r.height/2))/z*.3,-8,8));c.kick();
+ });
+ b.addEventListener('mouseleave',function(){X.go(0);Y.go(0);c.kick()});
+});
 
 /* 마무리 문장 */
 var q=$('#quote'),words=q.textContent.trim().split(/\s+/);
