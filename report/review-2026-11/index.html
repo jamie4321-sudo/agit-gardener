@@ -397,6 +397,10 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
 .nov-chips span b{font-size:16px;font-variant-numeric:tabular-nums}
 .nov-chips span.dim{opacity:.35}
 .tbl.fin tbody tr:nth-child(-n+3) td.nov{background:var(--accent);font-weight:900;color:#0A0A0A;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn .ar{transition:transform .3s var(--spring)}.btn:hover .ar{transform:translateX(4px)}
 @media print{.present-hud,.ph-hint{display:none}}
 @media(max-width:760px){.present-hud{bottom:10px}.ph-hint{display:none}}
 </style>
@@ -646,6 +650,7 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
       <li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견 (모두 화요일 오전)</li>
       <li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul>
       <div class="days"><span><small>11/3 화</small>발견</span><span><small>11/10 화</small>발견</span><span><small>11/17 화</small>발견</span></div>
+      <div class="rbtns"><a class="btn" href="/report/cigarette/" target="_blank" rel="noopener">담배꽁초 발견 보고서 보기 <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="/report/cigarette/agit-cigarette-report-2026-11.pdf" target="_blank" rel="noopener">PDF 보기</a></div>
     </div>
   </div>
 </section>
