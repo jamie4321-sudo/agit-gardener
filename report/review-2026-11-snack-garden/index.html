@@ -787,6 +787,22 @@ body.presenting .sl-fit.tblfull .wrap{max-width:none!important}
 @media(max-width:900px){.work-grid.four{grid-template-columns:1fr!important}}
 /* 통계 카드: 내용 세로 가운데 정렬 */
 .card.stat{display:flex;flex-direction:column;justify-content:center}
+/* 36페이지 담배꽁초: 글자 크게, 간격 넉넉하게 */
+#req2 .cig{display:grid;grid-template-columns:1.5fr 1fr;grid-template-areas:"list days" "btn btn";gap:28px 40px;padding:36px 40px;align-items:center}
+#req2 .cig ul{grid-area:list;margin:0;display:flex;flex-direction:column;gap:20px}
+#req2 .cig li{font-size:26px!important;line-height:1.5}
+#req2 .days{grid-area:days;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0}
+#req2 .days span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px 8px;font-size:28px!important;font-weight:900;border-radius:20px}
+#req2 .days span small{font-size:19px;font-weight:700}
+#req2 .rbtns{grid-area:btn;margin:0}
+#req2 .rbtns .btn{font-size:22px;padding:16px 30px}
+@media(max-width:900px){#req2 .cig{grid-template-columns:1fr;grid-template-areas:"list" "days" "btn"}}
+#req2 .cig{padding:48px 52px;gap:36px 48px}
+#req2 .cig li{font-size:30px!important}
+#req2 .cig ul{gap:26px}
+#req2 .days span{font-size:34px!important;padding:34px 8px}
+#req2 .days span small{font-size:22px}
+#req2 .rbtns .btn{font-size:24px;padding:20px 36px}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
