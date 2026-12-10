@@ -706,6 +706,10 @@ h2.title,.title{font-size:clamp(2rem,3.4vw,2.9rem)!important;line-height:1.14}
 .pic-row.two figure img{height:auto;max-height:190px;object-fit:contain;background:#fff}
 .pic-row figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
 @media(max-width:900px){.wg1{grid-template-columns:1fr}}
+/* 좌우 모든 영역 사용: 확대해도 화면 폭을 꽉 채우도록 */
+body.presenting .sl-fit .wrap{max-width:min(100%,1840px)!important;padding-left:clamp(28px,3vw,60px)!important;padding-right:clamp(28px,3vw,60px)!important}
+body.presenting .intro-w .wrap{max-width:1040px!important}
+body.presenting .hero .wrap{max-width:1380px!important}
 </style>
 </head>
 <body>
