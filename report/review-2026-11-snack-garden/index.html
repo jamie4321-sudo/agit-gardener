@@ -1843,6 +1843,10 @@ addEventListener('scroll',lit,{passive:true});lit();
     secs.forEach(function(sec){var f=sec.firstChild;
       if(!on||sec.classList.contains('hero')){f.style.removeProperty('--z');return}
       var isT=!!(f.querySelector('.card .scroll .tbl.fin')&&!f.querySelector('svg.chart'));f.classList.toggle('tblfull',isT);
+      var wp=f.querySelector('.wrap');if(wp){wp.style.removeProperty('max-width');wp.style.removeProperty('margin-left');wp.style.removeProperty('margin-right');
+        var g=!isT&&f.querySelector('.work-grid,.wg1,.edu-more,.toc,.wo,.spec-row,#w-gen .two');
+        if(g&&g.children.length>1){var k=g.children,a=k[0],z0=k[k.length-1],gw=0;for(var i=0;i<k.length;i++){gw=Math.max(gw,k[i].offsetLeft+k[i].offsetWidth)}gw-=a.offsetLeft;var cs=getComputedStyle(wp),pd=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
+          var need=Math.max(gw+pd,Math.min(1100,vw));wp.style.setProperty('max-width',need+'px','important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}}
       f.style.setProperty('--z',1);
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
