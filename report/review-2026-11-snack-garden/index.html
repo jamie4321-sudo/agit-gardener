@@ -875,6 +875,47 @@ body.presenting #people2 .spec-row{grid-template-columns:1fr!important;gap:12px!
 .chap .no{display:none!important}
 /* 노란 "11월" 배지 제거 */
 .nbadge{display:none!important}
+/* 총무지원 (D안): 왼쪽 11월 흰 카드, 오른쪽 12월 검은 카드 */
+.gd{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;margin-top:18px;align-items:start}
+.gd .gcol{display:flex;flex-direction:column;gap:14px}
+.gd .gsub{display:flex;align-items:center;gap:12px;margin:0 0 2px}
+.gd .gsub i{width:34px;height:6px;background:#FEE500;border-radius:3px}
+.gd .gsub h3{margin:0;font-size:30px;font-weight:900;letter-spacing:-.03em}
+.gd .card{margin:0}
+.gd .card.dark{background:#0A0A0A!important;color:#fff}
+.gd .card.dark h4{color:#fff}
+.gd .card.dark .chk li{border-color:rgba(255,255,255,.18)!important;color:#fff}
+.gd .card.dark .chk li:before{box-shadow:0 0 0 2px #fff!important}
+@media(max-width:1000px){.gd{grid-template-columns:1fr}}
+/* 첫 페이지: 링키지랩 둥근 로고, 튀어 오르며 등장한 뒤 천천히 떠다녀요 */
+.hero-logo{display:block;width:clamp(190px,17vw,280px);height:auto;margin:0 0 22px;transform-origin:50% 90%;
+ animation:logoPop .95s var(--ease-out-quint,cubic-bezier(.23,1,.32,1)) .15s both,logoFloat 5.2s ease-in-out 1.2s infinite}
+.hero-logo:hover{animation:logoWiggle .7s ease-in-out both}
+@keyframes logoPop{0%{opacity:0;transform:translateY(34px) scale(.55) rotate(-14deg);filter:blur(8px)}55%{opacity:1;transform:translateY(-8px) scale(1.07) rotate(4deg);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-1.6deg)}}
+@keyframes logoWiggle{0%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.05)}55%{transform:rotate(5deg) scale(1.05)}100%{transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none!important}}
+/* 5페이지: 두 표 카드 높이를 같게, 카드 제목 키움 */
+#people2 .ppl3{align-items:stretch!important;grid-template-columns:1.1fr .9fr!important}
+#people2 .ppl3>.card{display:flex;flex-direction:column}
+#people2 .ppl3 .sm{font-size:22px!important;font-weight:900;color:#0A0A0A!important;margin-bottom:6px}
+#people2 .ppl3 .unit{margin-top:auto!important}
+/* 5페이지: 줄 높이를 줄여 글씨를 키울 공간 확보 */
+#people2 .tbl.pt td,#people2 .tbl.pt th{padding-top:5px!important;padding-bottom:5px!important}
+body.presenting #people2 .spec-row{gap:8px!important}
+#people2 .spec{padding-top:9px!important;padding-bottom:9px!important}
+#people2 .spec-h{margin:14px 0 8px!important}
+/* 매입 현황 위 요약 카드: 월평균, 11월, 평균 대비 */
+.avgc{display:flex;align-items:stretch;gap:0;background:#0A0A0A;color:#fff;border-radius:22px;margin-top:20px;overflow:hidden}
+.avgc>div{padding:16px 34px;display:flex;flex-direction:column;gap:2px;flex:1 1 0;border-right:1px solid rgba(255,255,255,.14)}
+.avgc>div:last-child{border:0}
+.avgc span{font-size:15px;font-weight:800;color:#bdbab2}
+.avgc b{font-size:38px;letter-spacing:-.03em;font-weight:900}
+.avgc b small{font-size:16px;font-weight:700;margin-left:6px;color:#bdbab2}
+.avgc .ac-n b{color:#FEE500}
+.avgc .ac-p{background:#FEE500;color:#0A0A0A}.avgc .ac-p span{color:#0A0A0A}.avgc .ac-p.dn{background:#fff}
+/* 22페이지: 문장이 줄바꿈되지 않게 한 줄로 */
+#w-ora .chk li{white-space:nowrap}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1073,6 +1114,14 @@ var replays={};
 var NUM=function(v){return v?fmt(v):'-'};
 var H=[];
 function sec(id,cls,inner){H.push('<section id="'+id+'"'+(cls?' class="'+cls+'"':'')+'><div class="wrap">'+inner+'</div></section>')}
+function avgCard(rows){
+  var tot=[];for(var i=0;i<11;i++)tot.push(0);
+  rows.forEach(function(r){if(r.cells[1]==='소계'){for(var i=0;i<11;i++){tot[i]+=parseInt(String(r.cells[2+i]).replace(/,/g,''),10)||0}}});
+  var sum=tot.reduce(function(a,b){return a+b},0),avg=sum/11,last=tot[10],p=(last-avg)/avg*100,up=p>=0;
+  return '<div class="avgc rv"><div class="ac-a"><span>월평균 (1~11월)</span><b>'+fmt(Math.round(avg))+'<small>천원</small></b></div>'+
+   '<div class="ac-n"><span>11월</span><b>'+fmt(last)+'<small>천원</small></b></div>'+
+   '<div class="ac-p '+(up?'up':'dn')+'"><span>평균 대비</span><b>'+(up?'▲ +':'▼ −')+Math.abs(p).toFixed(1)+'%</b></div></div>';
+}
 var POP={};
 function popsec(id,inner){POP[id]=inner}
 function ul(a){return '<ul class="chk">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
@@ -1125,7 +1174,7 @@ function mrow(cat,item,vals,extra){var c=[cat,item].concat(vals.map(NUM));if(ext
 /* ===== 슬라이드 만들기 ===== */
 /* 1 표지 */
 H.push('<section class="hero" id="top"><div class="hero-bg" aria-hidden="true"><span class="hero-big">11</span></div>'+
- '<div class="wrap"><span class="tag">Linkagelab 2026.11</span><h1>링키지랩 월간 리뷰<br><em>스낵 &amp; 가든</em></h1>'+
+ '<div class="wrap"><img class="hero-logo" src="/report/review-2026-11-snack-garden/img/logo-arc.png" alt="LINKAGE LAB 로고" width="450" height="175"><span class="tag">Linkagelab 2026.11</span><h1>링키지랩 월간 리뷰<br><em>스낵 &amp; 가든</em></h1>'+
  '<p class="sub">링키지랩 복지 서비스 월간 리뷰</p>'+
  '<div class="chips"><span>오아시스</span><span>라면존</span><span>조경</span><span>총무지원</span></div></div></section>');
 
@@ -1161,20 +1210,21 @@ var PH=['','스팟','유형','TO','실 근무 인원','M/M','영입 필요','비
 function prow(a){return {cells:a.map(function(x){return String(x)}),left:false}}
 sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원')+
  '<div class="ppl3"><div class="card rv"><h3 class="sm">Kakao 근무 인원</h3><div class="scroll"><table class="tbl pt">'+
- mkTable(['','스팟','유형','TO','실 근무 인원','M/M','영입 필요','비고'],[
-  prow(['카카오','오아시스','장애',13,13,6.5,'','']),prow(['','','비장애',10,10,10,'','']),
-  prow(['','라면존','장애',2,2,1,'','']),prow(['','','비장애',1,1,1,'','']),
-  prow(['','가드너','장애',3,3,3,'','']),prow(['','','비장애',1,1,1,'','']),
-  prow(['총 인원','','','',30,'22.5MM','',''])],{nc:3,merge:2})+
+ mkTable(['','스팟','유형','TO','실 근무 인원','M/M'],[
+  prow(['카카오','오아시스','장애',13,13,6.5]),prow(['','','비장애',10,10,10]),
+  prow(['','라면존','장애',2,2,1]),prow(['','','비장애',1,1,1]),
+  prow(['','가드너','장애',3,3,3]),prow(['','','비장애',1,1,1]),
+  prow(['총 인원','','','',30,'22.5MM'])],{nc:3,merge:2})+
  '</table></div><p class="unit" style="margin-top:8px">* 실근무 기준 : 2026. 11월 말</p></div>'+
  '<div class="card rv"><h3 class="sm">공동체 근무 인원</h3><div class="scroll"><table class="tbl pt">'+
- mkTable(['','스팟','유형','TO','실 근무 인원','M/M','영입 필요','비고'],[
-  prow(['공동체','게임즈 가드너','장애',1,1,0.5,'','']),prow(['','모빌리티 가드너','장애',1,1,0.5,'','']),
-  prow(['','VX 총무지원','장애',2,2,2,'','']),prow(['','','비장애',1,1,1,'','']),
-  prow(['총 인원','','','',5,'4MM','',''])],{nc:3,merge:2})+
+ mkTable(['','스팟','유형','TO','실 근무 인원','M/M'],[
+  prow(['공동체','게임즈 가드너','장애',1,1,0.5]),prow(['','모빌리티 가드너','장애',1,1,0.5]),
+  prow(['','VX 총무지원','장애',2,2,2]),prow(['','','비장애',1,1,1]),
+  prow(['총 인원','','','',5,'4MM'])],{nc:3,merge:2})+
  '</table></div></div></div>'+
  '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="spec-row rv">'+
  '<div class="spec"><span class="tg">가드너</span><p>단기 가드너 <b>에드윈</b> : 11/2 계약 종료</p></div>'+
+ '<div class="spec"><span class="tg">가드너</span><p><b>엘리</b> : 12/3 퇴사 채용 진행 중</p></div>'+
  '<div class="spec"><span class="tg">스낵</span><p><b>아셀라</b> 퇴직 8h 대체 채용 완료 <i class="ar">→</i> <b>리스</b> 11/16 입사 (수습 중)</p></div>'+
  '<div class="spec"><span class="tg">스낵</span><p><b>페스</b> 퇴직 4h 대체 채용 완료 <i class="ar">→</i> <b>헤나</b> 11/23 입사 (수습 중)</p></div></div>');
 /* ===== 운영 현황 공통 조각 ===== */
@@ -1209,24 +1259,24 @@ sec('oasis','alt',head('02 운영 현황 – 오아시스','오아시스 판교 
  '<div class="grid-2 rv">'+lineCard('ln-oasis','판교 아지트 운영비 청구 금액','(단위:천원)')+
  why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 단백질쉐이크 등 간편식 매입 증가']]})+'</div>');
 /* 6 오아시스 판교: 매입 표 */
-sec('oasis2','alt',head('02 운영 현황 – 오아시스','오아시스 판교 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
+sec('oasis2','alt',head('02 운영 현황 – 오아시스','오아시스 판교 매입 현황')+avgCard(DATA.oasis.rows)+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
 /* 7 제주 */
 sec('jeju','',head('02 운영 현황 – 오아시스','오아시스 제주 오피스','카카오 오아시스 제주 오피스의 월별 매입 현황을 공유드립니다.')+
  '<div class="grid-2 rv">'+lineCard('ln-jeju','제주 닷투 운영비 청구 금액','(단위:천원)')+
  why({pct:'3.1',label:'전월 대비 3.1% 증가(소폭)',range:'4,475 → 4,613천원',lines:['과세 스낵 +13.3%, 비과세 -17.0%','부자재 54 → 41천원(-25.0%)']})+'</div>');
-sec('jeju2','',head('02 운영 현황 – 오아시스','오아시스 제주 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.jeju.rows,true)+'<p class="note">'+NOTE1+'</p></div>');
+sec('jeju2','',head('02 운영 현황 – 오아시스','오아시스 제주 매입 현황')+avgCard(DATA.jeju.rows)+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.jeju.rows,true)+'<p class="note">'+NOTE1+'</p></div>');
 /* 8 EG */
 sec('eg','alt',head('02 운영 현황 – 오아시스','오아시스 EG 오피스','카카오 오아시스 EG 오피스의 월별 매입 현황을 공유드립니다.')+
  '<div class="grid-2 rv" style="margin-top:28px">'+lineCard('ln-eg','EG빌딩 운영비 청구 금액','(단위:천원)')+
  why({pct:'41.0',label:'전월 대비 41.0% 증가',range:'244 → 344천원',lines:['음료 매입 +44.6%, 비과세 동일','하늘보리, 블랙빈티 등 발주량 증가','음료 재고 보충에 따른 변동']})+'</div>');
-sec('eg2','alt',head('02 운영 현황 – 오아시스','오아시스 EG 매입 현황')+
+sec('eg2','alt',head('02 운영 현황 – 오아시스','오아시스 EG 매입 현황')+avgCard(DATA.eg.rows)+
  '<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.eg.rows,true)+'<p class="note">* 수리비, 배송비 등 기타비용(부자재)은 기재하지 않음, 천원 미만 반올림으로 합계 ±1 차이 가능'+TRN+'</p></div>');
 /* 9 라면존 그래프 */
 sec('ramen','',head('02 운영 현황 – 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.')+
  '<div class="grid-3 rv" style="margin-top:26px">'+lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+
  why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']})+'</div>');
 /* 10 라면존 표 */
-sec('ramen2','',head('02 운영 현황 – 라면존','라면존 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위, 천원)</h3>'+buyTable(DATA.ramen.rows)+'<p class="note">'+NOTE1+'</p></div>');
+sec('ramen2','',head('02 운영 현황 – 라면존','라면존 매입 현황')+avgCard(DATA.ramen.rows)+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위, 천원)</h3>'+buyTable(DATA.ramen.rows)+'<p class="note">'+NOTE1+'</p></div>');
 
 /* ===== 조경, 총무지원 비용 흐름 ===== */
 var COST={
@@ -1359,14 +1409,15 @@ sec('w-g3','alt',head('03 업무 공유 - 조경관리','12월 업무 계획')+'
 H.push(STATIC['work3']);H.push(STATIC['work3b']);H.push(STATIC['plants']);H.push(STATIC['plants2']);reqSlide('a','');STATIC['req2']=STATIC['req2'].replace('<li>10/20~11/20 관리 화단 꽁초 <b>7회 발견 (13개 이상)</b>, 전 건 발견 당일 수거</li>','<li>10/20~11/20 관리 화단 꽁초 <b>7회 발견</b><span class="ln">(13개 이상),</span><span class="ln">전 건 발견 당일 수거</span></li>').replace('<li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견 (모두 화요일 오전)</li>','<li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견<span class="ln">(모두 화요일 오전)</span></li>');
 H.push(STATIC['req2']);
 /* 총무지원 업무 */
-sec('w-gen','',head('03 업무 공유 – VX 총무 지원','11월 정기 업무')+
- '<div class="work-grid rv" style="margin-top:28px">'+
+sec('w-gen','',head('03 업무 공유 – VX 총무 지원','총무지원 업무')+
+ '<div class="gd rv">'+
+ '<div class="gcol"><div class="gsub"><i></i><h3>11월 정기 업무</h3></div>'+
  card('우편 및 법인차량 지원',['등기, 택배 발신 및 우편물 인계 절차 점검','법인차량 정기관리 지원'])+
  card('전산 및 자산관리 지원',['11/2~27 주간보고 기준 전산 처리 82건','PC 지급, 반납, 설치, 트러블슈팅 대응','하반기 자산실사 지원 및 불일치 내역 확인'])+
  card('사무실 현장 운영',['탕비실, 회의실 및 소모품 관리','플랜트박스 27포트 보식 (테이블야자 14, 스킨답서스 13)','명함, 사물함 등 정기 요청 대응'])+'</div>'+
- '<div class="sub-h rv"><h3>12월 주요 업무 계획</h3></div><div class="two rv">'+
- card('사무실 운영 관리',['탕비실, 회의실, 소모품 관리 지속','재고 불일치 항목 재확인','락커 접근 및 자산 보안 기준 점검'])+
- card('자산실사 및 인수인계',['태블릿 분실 건 추가 확인 및 검토','찰스 → 애셔 업무 인수인계(12/14~)','출입증 및 업무별 대무 체계 점검','2027년 1월 매니저 변경 대비 운영 점검'])+'</div>');
+ '<div class="gcol"><div class="gsub"><i></i><h3>12월 주요 업무 계획</h3></div>'+
+ card('사무실 운영 관리',['탕비실, 회의실, 소모품 관리 지속','재고 불일치 항목 재확인','락커 접근 및 자산 보안 기준 점검'],'dark')+
+ card('자산실사 및 인수인계',['태블릿 분실 건 추가 확인 및 검토','찰스 → 애셔 업무 인수인계(12/14~)','출입증 및 업무별 대무 체계 점검','2027년 1월 매니저 변경 대비 운영 점검'],'dark')+'</div></div>');
 /* 마무리 */
 H.push('<section class="close dark" id="end"><div class="wrap"><blockquote id="quote" hidden>.</blockquote>'+
  '<div class="endvid" id="endBox"><video id="endVid" src="/report/review-2026-11-snack-garden/img/end.mp4" poster="img/end-poster.jpg" playsinline loop preload="none" aria-label="링키지랩 두두와 페피 모션"></video><button class="endsnd" id="endSnd" type="button" aria-pressed="false">소리 켜기</button></div>'+
@@ -1870,7 +1921,7 @@ addEventListener('scroll',lit,{passive:true});lit();
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
         ts.push({f:f,need:need,pad:pad,C:C,T:T,wp:wp})}
-      else{var z=1.5;if(sec.id==='people2'||sec.id==='req'){var lo=.5,hi=1.5;for(var bi=0;bi<9;bi++){var mid=(lo+hi)/2;f.style.setProperty('--z',mid.toFixed(3));if(f.offsetHeight*mid<=vh-160)lo=mid;else hi=mid}z=lo}else for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if((sec.id==='people2'||sec.id==='req')){f._own=z}else{zs.push(z);su.push(f)}}});
+      else{var z=1.5;if(sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'){var lo=.5,hi=1.5;for(var bi=0;bi<9;bi++){var mid=(lo+hi)/2;f.style.setProperty('--z',mid.toFixed(3));if(f.offsetHeight*mid<=vh-160)lo=mid;else hi=mid}z=lo}else for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if((sec.id==='people2'||sec.id==='req'||sec.id==='w-gen')){f._own=z}else{zs.push(z);su.push(f)}}});
     var ZU=Math.min.apply(null,zs.concat([1.5]));for(var k=0;k<6;k++){su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});var w=9;su.forEach(function(f){var q=(vh-160)/(f.offsetHeight*ZU);if(q<w)w=q});if(w>=.99&&w<=1.02)break;ZU=Math.max(.5,Math.min(1.5,ZU*w*.995))}su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});
     
     var fsv=ts.map(function(t){return 20*Math.min((Math.min(vw,1720)-t.pad*ZU-6)/t.need,(vh-168-t.C*ZU)/t.T)});var F=Math.max(15,Math.min(26,Math.min.apply(null,fsv.concat([26]))));ts.forEach(function(t){t.f.style.setProperty('--z',ZU.toFixed(3));t.f.style.setProperty('--tf',(F/ZU).toFixed(2)+'px');t.wp.style.setProperty('max-width',(1720/ZU).toFixed(0)+'px','important');t.wp.style.setProperty('margin-left','auto','important');t.wp.style.setProperty('margin-right','auto','important')});ss.forEach(function(f){if(f._own){f.style.setProperty('--z',Math.min(ZU,f._own).toFixed(3))}});document.body.classList.remove('fitting');
