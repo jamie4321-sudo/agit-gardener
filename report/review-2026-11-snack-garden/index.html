@@ -734,37 +734,22 @@ body.presenting #end .wrap{max-width:1380px!important}
 #end blockquote{font-size:clamp(1.5rem,2.6vw,2.2rem)!important;max-width:none!important;margin-top:8px}
 #end .btns{margin-top:18px}
 
-/* ===== 페이지 가득 사용: 글자 크기는 그대로, 내용 영역이 화면 높이만큼 늘어나요 ===== */
-body.presenting main > section:not(.hero) > .sl-fit{display:flex;flex-direction:column;min-height:calc((100svh - 110px) / var(--z,1))}
-body.presenting main > section:not(.hero) > .sl-fit > .wrap{flex:1 1 auto;display:flex;flex-direction:column;width:100%}
-body.fitting main > section > .sl-fit{min-height:0!important}
-body.presenting .sl-fit .wrap > .kicker,body.presenting .sl-fit .wrap > .nbadge{align-self:flex-start;width:auto}
-body.presenting main > section:not(.hero):not(#end):not(#intro) > .sl-fit > .wrap > *:last-child{flex:1 1 auto;min-height:0}
-/* 늘어난 칸 안에서 내용을 고르게 */
-body.presenting .card .chk{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around}
-body.presenting .work-grid>.card,body.presenting .wg1>.card,body.presenting .wo>.card,body.presenting .ppl2>.card,body.presenting .ppl3>.card,body.presenting .three>.card,body.presenting .two>.card{display:flex;flex-direction:column}
-body.presenting .card > .scroll{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-body.presenting .card > .scroll > .tbl{flex:1 1 auto;height:100%}
-body.presenting .card:has(> .scroll){display:flex;flex-direction:column}
-body.presenting .toc{align-items:stretch}
-body.presenting .toc a{display:flex;flex-direction:column;justify-content:center}
-body.presenting .toc ul{display:flex;flex-direction:column;gap:10px}
-body.presenting .issues{grid-auto-rows:1fr}
-body.presenting .iss{align-items:center}
-body.presenting .spec-row{align-items:stretch}
-body.presenting .spec{display:flex;flex-direction:column;justify-content:center}
-body.presenting .grid-3>.why,body.presenting .grid-2>.why{justify-content:center}
-body.presenting .kpi>div{display:flex;flex-direction:column;justify-content:center}
-body.presenting .dcharts>div,body.presenting .ana>div{display:flex;flex-direction:column;justify-content:center}
-body.presenting .req{display:flex;flex-direction:column}
-body.presenting .req>.rq:not(.head){flex:1 1 0;align-items:center}
-body.presenting .edu-tl{align-items:stretch}
+/* 4페이지(운영 현황) 구성처럼: 제목과 큰 장 번호, 그 아래 카드들이 자기 높이로 가운데에 놓여요. 억지로 늘리지 않아요 */
+body.presenting .sl-fit .wrap > .kicker,body.presenting .sl-fit .wrap > .nbadge{align-self:flex-start}
 .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:26px;align-items:stretch}
 .grid-3>.lc{display:flex;flex-direction:column}
 .grid-3>.lc .chart-box{flex:1;display:flex;align-items:center}
 @media(max-width:1100px){.grid-3{grid-template-columns:1fr}}
-.spec{min-height:300px}
-.spec p{font-size:30px!important}
+.spec{min-height:0!important;padding:26px 30px}
+.spec p{font-size:28px!important;margin-top:14px}
+.cf{min-height:0!important}
+.flowc,.cf .why{justify-content:flex-start}
+.grid-2>.why,.grid-3>.why{justify-content:center}
+.chap{margin-bottom:6px}
+.chap .no{font-size:clamp(4.5rem,9vw,7.5rem)}
+.chap .lead{max-width:760px}
+body.presenting .sl-fit .wrap{max-width:1380px!important;padding-left:clamp(28px,3.4vw,56px)!important;padding-right:clamp(28px,3.4vw,56px)!important}
+body.presenting .hero .wrap{max-width:1380px!important}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -779,6 +764,13 @@ body.presenting .edu-tl{align-items:stretch}
 .er-stop b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em;margin-top:8px}
 .er-stop span{display:block;font-size:21px;color:var(--ink-2);font-weight:700;margin-top:4px}
 @media(max-width:900px){.edu-rail{grid-template-columns:1fr;padding-top:0}.er-line,.er-cart{display:none}.er-stop{opacity:1;margin-bottom:14px;padding-top:0}}
+
+/* 상단 메뉴: 바탕 투명 */
+.nav,.nav.solid{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.nav .brand,.nav .brand small,.nav-links a{transition:color .3s ease}
+.nav.on-dark .brand,.nav.on-dark .nav-links a{color:#F5F5F7}
+.nav.on-dark .brand small{color:#A1A1A6}
+.nav.on-dark .nind{background:#FEE500}
 </style>
 </head>
 <body>
@@ -957,7 +949,11 @@ function sec(id,cls,inner){H.push('<section id="'+id+'"'+(cls?' class="'+cls+'"'
 function ul(a){return '<ul class="chk">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
 function card(h,a,cls){return '<div class="card rv'+(cls?' '+cls:'')+'"><h4>'+h+'</h4>'+ul(a)+'</div>'}
 function kick(t){return '<span class="kicker">'+t+'</span>'}
-function head(k,t,lead){return kick(k)+((/^0[23] /.test(k))?'<b class="nbadge rv">11월</b>':'')+'<h2 class="title">'+t+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'')}
+function head(k,t,lead){
+  var m=/^0([123]) /.exec(k),h=kick(k)+((/^0[23] /.test(k))?'<b class="nbadge rv">11월</b>':'')+'<h2 class="title">'+t+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'');
+  /* 4페이지(운영 현황)처럼: 왼쪽에 제목, 오른쪽에 큰 장 번호 */
+  return m?'<div class="chap">'+'<div>'+h+'</div><span class="no" aria-hidden="true">0'+m[1]+'</span></div>':h;
+}
 var MN=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'];
 
 /* 표: 앞쪽 같은 칸은 세로로 합쳐요 */
@@ -1054,7 +1050,7 @@ sec('people3','alt',head('01 인력 현황','인원 특이현황')+'<div class="
  '<div class="spec"><span class="tg">스낵</span><p><b>페스</b> 퇴직 4h 대체 채용 완료 <i class="ar">→</i> <b>헤나</b> 11/23 입사 (수습 중)</p></div></div>');
 
 /* ===== 운영 현황 공통 조각 ===== */
-function lineH(id){return /ramen/.test(id)?235:/eg/.test(id)?290:370}
+function lineH(id){return /ramen/.test(id)?250:/eg/.test(id)?260:290}
 function lineCard(id,title,unit){return '<div class="card rv lc"><div class="bar-head"><h3 style="font-size:20px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 520 '+lineH(id)+'" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
 function why(o){
   return '<div class="why rv"><span class="sm">주요 변동 요인 및 특이사항</span><div class="big" data-pct="'+o.pct+'">'+(o.sign||'+')+o.pct+'%</div><div class="from">'+o.label+'</div><div class="rng">'+o.range+'</div><ul>'+
@@ -1153,7 +1149,7 @@ function costSlide(o,cls){
    '<div class="cf rv"><div class="card"><div class="bar-head"><div class="tabs" id="tabs-'+o.id+'" role="tablist" aria-label="비용 항목 보기"><i class="ind"></i><button type="button" role="tab" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">인건비</button><button type="button" role="tab" aria-selected="false">부자재</button><button type="button" role="tab" aria-selected="false">기타</button></div><button class="rp" type="button" data-rp="bars-'+o.id+'">다시 보기</button></div>'+
    '<div class="leg"><span><i style="background:#0A0A0A"></i>인건비</span><span><i style="background:#FEE500;box-shadow:0 0 0 1px rgba(0,0,0,.3)"></i>부자재</span><span><i style="background:#A8A39A"></i>기타</span><span class="unit" style="margin-left:auto">월별 청구 구성 (단위: 천원)</span></div>'+
    '<div class="nov-chips" id="chips-'+o.id+'"><b class="nv">11월</b><span data-k="0"><i style="background:#0A0A0A"></i>인건비 <b>'+NUM(o.labor[10])+'</b></span><span data-k="1"><i style="background:#FEE500;box-shadow:0 0 0 1px #0A0A0A"></i>부자재 <b>'+NUM(o.mat[10])+'</b></span><span data-k="2"><i style="background:#A8A39A"></i>기타 <b>'+NUM(o.etc[10])+'</b></span></div>'+
-   '<div class="chart-box" id="cb-'+o.id+'"><svg class="chart" id="bars-'+o.id+'" viewBox="0 0 760 400" role="img" aria-label="월별 청구 구성. 11월 소계 '+fmt(o.sub[10])+'천원"></svg><div class="tip" id="tip-'+o.id+'"></div></div></div>'+
+   '<div class="chart-box" id="cb-'+o.id+'"><svg class="chart" id="bars-'+o.id+'" viewBox="0 0 760 330" role="img" aria-label="월별 청구 구성. 11월 소계 '+fmt(o.sub[10])+'천원"></svg><div class="tip" id="tip-'+o.id+'"></div></div></div>'+
    '<div class="cf-r">'+flow+facts+'</div></div>';
 }
 function costTable(o){
@@ -1284,7 +1280,7 @@ reqInit('a');reqInit('b');
 
 /* ===== 월별 청구 구성 막대 (탭으로 항목 전환) ===== */
 function bars(o){
- var id=o.id,s=$('#bars-'+id),W=760,Ht=400,L=50,Rr=8,B=36,Tp=26,ch=Ht-B-Tp,n=11,bw=(W-L-Rr)/n;
+ var id=o.id,s=$('#bars-'+id),W=760,Ht=330,L=50,Rr=8,B=36,Tp=26,ch=Ht-B-Tp,n=11,bw=(W-L-Rr)/n;
  var T=tipper($('#cb-'+id),$('#tip-'+id));
  var data=[o.labor,o.mat,o.etc],cols=['#0A0A0A','#FEE500','#A8A39A'],names=['인건비','부자재','기타'];
  var mode=0,hover=-1,sps=[];
@@ -1428,6 +1424,16 @@ $$('.tbl.fin').forEach(function(tb){
  comp.render();
  onView(rail,run,.5);
  addEventListener('resize',function(){X.snap(X.t<0?X.t:pos(stops.length-1));comp.render()});
+})();
+
+/* 상단 메뉴 바탕은 투명, 어두운 장에서는 글자만 밝게 */
+(function(){
+ var nav=document.getElementById('nav');if(!nav)return;
+ var dark=[].slice.call(document.querySelectorAll('main > section.dark'));
+ var on={};
+ function paint(){nav.classList.toggle('on-dark',Object.keys(on).some(function(k){return on[k]}))}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.id]=e.isIntersecting;paint()})},{rootMargin:'-8% 0px -88% 0px'});
+ dark.forEach(function(s){io.observe(s)});
 })();
 /* ===== 식물 이슈: 막대, 기둥 스프링 ===== */
 (function(){
