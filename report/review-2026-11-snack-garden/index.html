@@ -838,6 +838,26 @@ body.presenting .work-grid .card,body.presenting .wg1 .card,body.presenting .edu
 body.presenting #w-gen .two .card{padding-right:64px!important}
 body.presenting .toc a{padding-right:64px!important}
 body.presenting .spec{padding-right:48px!important}
+/* 카드 묶음은 화면 가운데 정렬 */
+body.presenting .work-grid,body.presenting .wg1,body.presenting .edu-more,body.presenting .toc,body.presenting .wo,
+body.presenting .spec-row,body.presenting #w-gen .two{justify-content:center!important}
+/* 발표 화면: 글씨를 더 크게 쓰기 위해 그래프 높이를 줄여 전체 확대 비율을 올림 */
+.chart-box svg.chart{max-height:270px!important}
+body.presenting .lc,body.presenting .cf .card{min-height:0!important}
+/* 네모칸 사이 간격을 넓게, 안쪽 여백도 넉넉하게 */
+body.presenting .work-grid,body.presenting .wg1,body.presenting .edu-more,body.presenting .toc,body.presenting .wo,
+body.presenting .spec-row,body.presenting #w-gen .two{gap:32px!important}
+body.presenting .work-grid .card,body.presenting .wg1 .card,body.presenting .edu-more .card,body.presenting .wo .card,
+body.presenting #w-gen .two .card{padding-top:30px!important;padding-bottom:30px!important;padding-left:34px!important}
+body.presenting .chk li{padding-top:9px!important;padding-bottom:9px!important}
+body.presenting .grid-2,body.presenting .grid-3,body.presenting .cf,body.presenting .ppl2,body.presenting .ppl3{gap:28px!important}
+/* 디자인 스킬 적용: 간격 토큰, 버튼 눌림, 자연스러운 이징 */
+:root{--ease-out-quint:cubic-bezier(.23,1,.32,1);--sp-card-gap:32px}
+.btn,.rp,.tabs button,.gtabs button{transition:transform .16s var(--ease-out-quint),box-shadow .2s var(--ease-out-quint),background-color .2s var(--ease-out-quint),color .2s var(--ease-out-quint)}
+.btn:hover,.rp:hover{transform:translateY(-2px)}
+.btn:active,.rp:active,.tabs button:active,.gtabs button:active{transform:scale(.97);transition-duration:.09s}
+.card{transition:box-shadow .25s var(--ease-out-quint),transform .25s var(--ease-out-quint)}
+@media(prefers-reduced-motion:reduce){.btn,.rp,.card{transition:none!important}.btn:hover,.rp:hover,.btn:active,.rp:active{transform:none!important}}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1819,18 +1839,18 @@ addEventListener('scroll',lit,{passive:true});lit();
     sec.appendChild(w);
   });
   function fit(){
-    var vh=innerHeight,vw=innerWidth,ss=[],ts=[],fs=[],zs=[];document.body.classList.add('fitting');
+    var vh=innerHeight,vw=innerWidth,ss=[],ts=[],fs=[],zs=[],su=[];document.body.classList.add('fitting');
     secs.forEach(function(sec){var f=sec.firstChild;
       if(!on||sec.classList.contains('hero')){f.style.removeProperty('--z');return}
       var isT=!!(f.querySelector('.card .scroll .tbl.fin')&&!f.querySelector('svg.chart'));f.classList.toggle('tblfull',isT);
       f.style.setProperty('--z',1);
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
-        fs.push(20*Math.min((vw-pad-6)/need,(vh-196-C)/T));ts.push(f)}
-      else{var z=1.5;for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-196)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);zs.push(z)}});
-    var ZU=Math.min.apply(null,zs.concat([1.5]));for(var k=0;k<6;k++){ss.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});var w=9;ss.forEach(function(f){var q=(vh-196)/(f.offsetHeight*ZU);if(q<w)w=q});if(w>=.99&&w<=1.02)break;ZU=Math.max(.5,Math.min(1.5,ZU*w*.995))}ss.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});
+        fs.push(20*Math.min((vw-pad-6)/need,(vh-176-C)/T));ts.push(f)}
+      else{var z=1.5;for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if(sec.id==='people2'){f._own=z}else{zs.push(z);su.push(f)}}});
+    var ZU=Math.min.apply(null,zs.concat([1.5]));for(var k=0;k<6;k++){su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});var w=9;su.forEach(function(f){var q=(vh-160)/(f.offsetHeight*ZU);if(q<w)w=q});if(w>=.99&&w<=1.02)break;ZU=Math.max(.5,Math.min(1.5,ZU*w*.995))}su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});
     var F=Math.max(15,Math.min(26,Math.min.apply(null,fs.concat([26]))));
-    ts.forEach(function(f){f.style.setProperty('--z',1);f.style.setProperty('--tf',F.toFixed(2)+'px')});document.body.classList.remove('fitting');
+    ts.forEach(function(f){f.style.setProperty('--z',1);f.style.setProperty('--tf',F.toFixed(2)+'px')});ss.forEach(function(f){if(f._own){f.style.setProperty('--z',Math.min(ZU,f._own).toFixed(3))}});document.body.classList.remove('fitting');
   }
   function build(){
     fit();
