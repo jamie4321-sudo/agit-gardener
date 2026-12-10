@@ -858,6 +858,8 @@ body.presenting .grid-2,body.presenting .grid-3,body.presenting .cf,body.present
 .btn:active,.rp:active,.tabs button:active,.gtabs button:active{transform:scale(.97);transition-duration:.09s}
 .card{transition:box-shadow .25s var(--ease-out-quint),transform .25s var(--ease-out-quint)}
 @media(prefers-reduced-motion:reduce){.btn,.rp,.card{transition:none!important}.btn:hover,.rp:hover,.btn:active,.rp:active{transform:none!important}}
+/* 숫자 표: 줄 간격을 조금 줄여 글씨를 더 크게 */
+body.presenting .tbl.fin th,body.presenting .tbl.fin td{padding-top:4px!important;padding-bottom:4px!important}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1846,15 +1848,16 @@ addEventListener('scroll',lit,{passive:true});lit();
       var wp=f.querySelector('.wrap');if(wp){wp.style.removeProperty('max-width');wp.style.removeProperty('margin-left');wp.style.removeProperty('margin-right');
         var g=!isT&&f.querySelector('.work-grid,.wg1,.edu-more,.toc,.wo,.spec-row,#w-gen .two');
         if(g&&g.children.length>1){var k=g.children,a=k[0],z0=k[k.length-1],gw=0;for(var i=0;i<k.length;i++){gw=Math.max(gw,k[i].offsetLeft+k[i].offsetWidth)}gw-=a.offsetLeft;var cs=getComputedStyle(wp),pd=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
-          var need=Math.max(gw+pd,Math.min(1100,vw));wp.style.setProperty('max-width',need+'px','important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}}
+          var need=Math.max(gw+pd,Math.min(1100,vw));wp.style.setProperty('max-width',need+'px','important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}
+        else if(!isT&&sec.id!=='intro'&&sec.id!=='end'&&sec.id!=='contents'){wp.style.setProperty('max-width','1560px','important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}}
       f.style.setProperty('--z',1);
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
-        fs.push(20*Math.min((vw-pad-6)/need,(vh-176-C)/T));ts.push(f)}
+        ts.push({f:f,need:need,pad:pad,C:C,T:T,wp:wp})}
       else{var z=1.5;for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if(sec.id==='people2'){f._own=z}else{zs.push(z);su.push(f)}}});
     var ZU=Math.min.apply(null,zs.concat([1.5]));for(var k=0;k<6;k++){su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});var w=9;su.forEach(function(f){var q=(vh-160)/(f.offsetHeight*ZU);if(q<w)w=q});if(w>=.99&&w<=1.02)break;ZU=Math.max(.5,Math.min(1.5,ZU*w*.995))}su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});
-    var F=Math.max(15,Math.min(26,Math.min.apply(null,fs.concat([26]))));
-    ts.forEach(function(f){f.style.setProperty('--z',1);f.style.setProperty('--tf',F.toFixed(2)+'px')});ss.forEach(function(f){if(f._own){f.style.setProperty('--z',Math.min(ZU,f._own).toFixed(3))}});document.body.classList.remove('fitting');
+    
+    var fsv=ts.map(function(t){return 20*Math.min((Math.min(vw,1720)-t.pad*ZU-6)/t.need,(vh-168-t.C*ZU)/t.T)});var F=Math.max(15,Math.min(26,Math.min.apply(null,fsv.concat([26]))));ts.forEach(function(t){t.f.style.setProperty('--z',ZU.toFixed(3));t.f.style.setProperty('--tf',(F/ZU).toFixed(2)+'px');t.wp.style.setProperty('max-width',(1720/ZU).toFixed(0)+'px','important');t.wp.style.setProperty('margin-left','auto','important');t.wp.style.setProperty('margin-right','auto','important')});ss.forEach(function(f){if(f._own){f.style.setProperty('--z',Math.min(ZU,f._own).toFixed(3))}});document.body.classList.remove('fitting');
   }
   function build(){
     fit();
