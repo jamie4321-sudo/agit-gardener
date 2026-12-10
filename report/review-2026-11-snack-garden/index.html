@@ -751,6 +751,23 @@ body.presenting .sl-fit .wrap > .kicker,body.presenting .sl-fit .wrap > .nbadge{
 body.presenting .sl-fit .wrap{max-width:1380px!important;padding-left:clamp(28px,3.4vw,56px)!important;padding-right:clamp(28px,3.4vw,56px)!important}
 body.presenting .hero .wrap{max-width:1380px!important}
 
+/* 숫자 많은 표: 가로로 밀지 않고 한눈에 */
+.tbl.fin th,.tbl.fin td,.cost th,.cost td{padding:9px 6px!important;white-space:nowrap}
+.tbl.fin .tr{margin-right:3px}
+.tbl.fin td.cat,.tbl.fin th:first-child{padding-left:12px!important;padding-right:12px!important}
+
+/* 가로 스크롤 막대는 어떤 상황에서도 보이지 않게 */
+.scroll,.tbl-wrap,main,html,body{scrollbar-width:none;-ms-overflow-style:none}
+.scroll::-webkit-scrollbar,main::-webkit-scrollbar{display:none;width:0;height:0}
+body.presenting .scroll{overflow:hidden}
+/* 표 글자는 크게: 전월 대비 화살표는 칸 모서리에 아주 작게 붙여서 폭을 아껴요 */
+.tbl.fin th,.tbl.fin td,.cost th,.cost td{font-size:20px!important;padding:10px 7px!important}
+.tbl.fin td{position:relative}
+.tbl.fin .tr{position:absolute;left:3px;top:50%;transform:translateY(-52%);margin:0;font-size:8px}
+.tbl.fin td.nov .tr{font-size:9px}
+.tbl.fin .tr{position:static!important;transform:none!important;margin-right:3px!important}
+.tbl.fin th,.tbl.fin td,.cost th,.cost td{padding:10px 6px!important}
+
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .er-line{position:absolute;left:0;right:0;top:232px;height:6px;border-radius:6px;background:var(--line-2)}
@@ -1729,12 +1746,15 @@ addEventListener('scroll',lit,{passive:true});lit();
     sec.appendChild(w);
   });
   function fit(){
-    var vh=innerHeight,rs=[],ss=[];document.body.classList.add('fitting');
+    var vh=innerHeight,rs=[],ss=[],ts=[];document.body.classList.add('fitting');
     secs.forEach(function(sec){var f=sec.firstChild;
       if(!on||sec.classList.contains('hero')){f.style.removeProperty('--z');return}
-      f.style.setProperty('--z',1);rs.push(Math.min(1.5,(vh-110)/f.offsetHeight));ss.push(f)});
+      f.style.setProperty('--z',1);var r=(vh-136)/f.offsetHeight;
+      if(f.querySelector('.card .scroll .tbl.fin')&&!f.querySelector('svg.chart')){var sc=f.querySelector('.scroll'),wr=sc?sc.clientWidth/Math.max(sc.scrollWidth,1):1;ts.push([f,Math.max(.7,Math.min(1.28,r,wr*.985))])}
+      else{rs.push(Math.min(1.5,r));ss.push(f)}});
     var Z=Math.max(.55,Math.min.apply(null,rs.concat([1.5])));
-    ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3))});document.body.classList.remove('fitting');
+    ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3))});
+    ts.forEach(function(t){t[0].style.setProperty('--z',t[1].toFixed(3))});document.body.classList.remove('fitting');
   }
   function build(){
     fit();
