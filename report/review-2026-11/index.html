@@ -362,6 +362,43 @@ footer b{color:#fff}
 .hero-bg::after{display:none}
 .hero-big{position:absolute;right:max(24px,3vw);top:62px;font-size:clamp(12rem,34vw,30rem);font-weight:900;letter-spacing:-.08em;line-height:.8;color:var(--accent);-webkit-text-stroke:3px var(--ink)}
 @media(max-width:760px){.hero-big{font-size:46vw;top:76px}}
+
+/* ===== 한 장씩 넘기기 (발표 모드) ===== */
+.present-hud{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:8px}
+.ph-count{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:1px solid var(--line-2);font-size:13.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ph-count b{color:var(--ink)}
+.ph-btn{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.9);backdrop-filter:blur(14px);color:var(--ink-2);font:800 13px var(--font);cursor:pointer;transition:background-color .2s,transform .12s}
+.ph-btn:hover{background:#fff;color:var(--ink)}.ph-btn:active{transform:scale(.95)}
+.ph-btn[aria-pressed="true"]{background:var(--accent);color:#0A0A0A;border-color:var(--accent)}
+.ph-hint{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid var(--line-2);font-size:13.5px;font-weight:800;color:var(--ink-2);transition:opacity .6s ease;pointer-events:none;white-space:nowrap}
+.ph-hint.hide{opacity:0}
+body.presenting{cursor:pointer}
+body.presenting a,body.presenting button,body.presenting [role="button"],body.presenting .chart-box,body.presenting .scroll,body.presenting .donut-box{cursor:pointer}
+body.presenting .chart-box{cursor:crosshair}
+body.presenting main > section{height:100svh;min-height:0;padding:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+body.presenting main > section > .sl-fit{width:100%;zoom:var(--z,1);display:flow-root}
+body.presenting main > section.hero > .sl-fit{height:100%;display:flex;flex-direction:column;justify-content:flex-end;zoom:1}
+body.presenting .sl-fit .wrap{max-width:1380px}
+body.presenting .sl-fit .wrap>.sub-h:first-child{margin-top:0}
+body.presenting .close{padding:0}
+body.presenting .rq{padding:11px 0;gap:6px 18px}
+body.presenting .iss{padding:16px 22px}
+body.presenting .iss h4{margin-bottom:8px}
+body.presenting .issues{gap:8px}
+body.presenting .sl-fit .lead{margin-top:10px}
+body.presenting #req .cnt,body.presenting #req .tabs{margin-top:16px!important}
+body.presenting #people .ppl{margin-top:24px}
+body.presenting .bud-top{margin-top:24px}
+body.presenting .edu-more,body.presenting .plan{margin-top:12px}
+.nov-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.nov-chips .nv{background:var(--accent);padding:3px 14px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 0 0 1.5px var(--ink)}
+.nov-chips span{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line-2);font-size:14px;font-weight:800;transition:opacity .25s ease}
+.nov-chips span i{width:11px;height:11px;border-radius:4px}
+.nov-chips span b{font-size:16px;font-variant-numeric:tabular-nums}
+.nov-chips span.dim{opacity:.35}
+.tbl.fin tbody tr:nth-child(-n+3) td.nov{background:var(--accent);font-weight:900;color:#0A0A0A;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@media print{.present-hud,.ph-hint{display:none}}
+@media(max-width:760px){.present-hud{bottom:10px}.ph-hint{display:none}}
 </style>
 </head>
 <body>
@@ -380,7 +417,7 @@ footer b{color:#fff}
   <div class="wrap">
     <span class="tag">Linkagelab 2026.11</span>
     <h1>판교아지트<br><em>가든 관리</em></h1>
-    <p class="sub">링키지랩 복지 서비스 월간 리뷰, 가든 관리</p>
+    <p class="sub">링키지랩 월간 리뷰 (아지트 가든 관리)</p>
     <div class="hero-stats">
       <div><b data-to="4">4<small>명</small></b><span>근무 인원 (장애 3, 비장애 1)</span></div>
       <div><b data-to="17507">17,507<small>천원</small></b><span>11월 소계, 전월 대비 -8.2%</span></div>
@@ -446,6 +483,7 @@ footer b{color:#fff}
       <div class="card rv">
         <div class="bar-head"><div class="tabs" id="tabsBars" role="tablist" aria-label="비용 항목 보기"><i class="ind"></i><button type="button" role="tab" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">인건비</button><button type="button" role="tab" aria-selected="false">부자재</button><button type="button" role="tab" aria-selected="false">기타</button></div><button class="rp" type="button" data-rp="bars">다시 보기</button></div>
         <div class="leg"><span><i style="background:#0A0A0A"></i>인건비</span><span><i style="background:#FEE500;box-shadow:0 0 0 1px rgba(0,0,0,.3)"></i>부자재</span><span><i style="background:#A8A39A"></i>기타</span><span class="unit" style="margin-left:auto">(단위, 천원)</span></div>
+        <div class="nov-chips" id="novChips"><b class="nv">11월</b><span data-k="0"><i style="background:#0A0A0A"></i>인건비 <b>15,272</b></span><span data-k="1"><i style="background:#FEE500;box-shadow:0 0 0 1px #0A0A0A"></i>부자재 <b>2,234</b></span><span data-k="2"><i style="background:#A8A39A"></i>기타 <b>-</b></span></div>
         <div class="chart-box" id="cbBars"><svg class="chart" id="bars" viewBox="0 0 760 340" role="img" aria-label="월별 조경관리 비용. 11월 소계 17,507천원"></svg><div class="tip" id="tip1"></div></div>
       </div>
       <div class="why rv" style="position:relative"><span class="sm">주요 변동 요인 및 특이사항</span>
@@ -460,6 +498,13 @@ footer b{color:#fff}
       </div>
     </div>
 
+      </div>
+</section>
+
+<section class="alt" id="ops2">
+  <div class="wrap">
+    <span class="kicker">Operations 2 / 2</span>
+    <h2 class="title">판교아지트 운영비 청구 금액</h2>
     <div class="bud-2">
       <div class="card rv">
         <div class="bar-head"><h3 style="font-size:18px;font-weight:900">누적 예산 흐름 <span class="unit">(단위, 천원)</span></h3><button class="rp" type="button" data-rp="acc">다시 보기</button></div>
@@ -493,6 +538,12 @@ footer b{color:#fff}
         <ul class="chk"><li>조경수 보온 작업 <b>11/27 완료</b></li><li>외부 관수주기 조정 <b>(주 1회)</b></li><li>연간리뷰 및 계획 송부</li><li>화단 담배꽁초 발견 보고서 공유 (7건)</li></ul></div>
     </div>
 
+  </div>
+</section>
+
+<section id="work1b" class="alt">
+  <div class="wrap">
+    <span class="kicker">Work report</span>
     <div class="sub-h rv"><h3>3. 교육</h3></div>
     <div class="card rv" style="padding-top:8px">
       <div class="edu-tl">
@@ -508,16 +559,28 @@ footer b{color:#fff}
       <div class="card msds"><img src="/report/review-2026-11/img/msds.png" alt="월간알림 11월호 물질안전보건자료 MSDS 및 유해, 위험물질 안전관리 교육 자료" width="412" height="232" loading="lazy"><div><span class="sm">MSDS 교육 (11/27)</span></div></div>
     </div>
 
+      </div>
+</section>
+
+<section id="work2">
+  <div class="wrap">
+    <span class="kicker">Work report</span>
     <div class="sub-h rv"><h3>12월 업무 계획</h3><span>판교 아지트</span></div>
     <div class="plan rv">
-      <div class="head"><small>12월 업무 계획</small><h3>판교 아지트<br>동절기 대응 및<br>운영 안정화</h3></div>
+      <div class="head"><small>12월 업무 계획</small><h3>동절기 대응 및<br>운영 안정화</h3></div>
       <div class="grid2">
         <div class="card"><h4>안전 및 생육 관리</h4><ul class="chk"><li>외부 수도 중단 대응, 에스원 협의</li><li>해충 반복 구역 배양토 교체, 외부 자문 확인</li><li>5층 경사턱 사이니지 위치, 이미지 공유</li><li>식물 조명 교체 계획 재확인</li></ul></div>
         <div class="card"><h4>인력 조정 및 관리 기준 정비</h4><ul class="chk"><li>엘리 12/3 퇴직, 파인 현장 리딩</li><li>대체 매니저 채용 및 1월 입사 일정 조율</li><li>2027년 운영계획 후속 검토</li><li>SLA 평가기간 관련 회신</li></ul></div>
       </div>
     </div>
 
-    <div class="sub-h rv"><h3>11월 이슈 사항</h3><span>현장 이슈는 선조치 후 원인과 후속 계획을 함께 공유드립니다.</span></div>
+      </div>
+</section>
+
+<section class="alt" id="work3">
+  <div class="wrap">
+    <span class="kicker">Work report</span>
+    <div class="sub-h rv"><h3>11월 이슈 사항</h3></div>
     <div class="issues">
       <article class="iss rv"><div><div class="when">11/2~23</div><div class="where">A동 11, 13층<br>오아시스 공용부 2층</div></div><div><h4>깍지벌레 11건, 응애, 총채벌레 각 2건 (동일 구역 재발 6건)</h4><div class="flow3"><div><small>선조치</small><span>접수 당일 약품 방제 (일부 익일 완료)</span></div><div class="nx"><small>후속 계획 / 현황</small><span>반복 구역 배양토 교체 검토, 외부 자문 검토</span></div></div></div></article>
       <article class="iss rv"><div><div class="when">11/13~20</div><div class="where">A동 12, 13층<br>라이언, 조르디</div></div><div><h4>뿌리파리 5건 (11/13 3건, 11/17, 11/20 재발)</h4><div class="flow3"><div><small>선조치</small><span>뿌리파리약 상토 방제</span></div><div class="nx"><small>후속 계획 / 현황</small><span>재발 구역 상토 상태 점검</span></div></div></div></article>
@@ -545,6 +608,13 @@ footer b{color:#fff}
       <div><h4>병해충 종류별 건수</h4><div id="hb"></div></div>
       <div><h4>월별 이슈 건수</h4><div class="cols" id="cols"></div></div>
     </div>
+      </div>
+</section>
+
+<section class="dark" id="plants2">
+  <div class="wrap">
+    <span class="kicker" style="color:#FEE500">Plant issues</span>
+    <h2 class="title">주요 분석 및 후속 조치</h2>
     <div class="ana rv">
       <div><h4>주요 분석 및 후속 조치</h4><ul>
         <li><b>깍지벌레 재발 (11건)</b> A동 11, 13층 반복, 12/7 13층 재발</li>
@@ -565,7 +635,14 @@ footer b{color:#fff}
     <p class="lead rv">카카오 담당자 피드백(이슈, 운영계획, 월례회의 F/U) 대응 현황입니다.</p>
     <div class="tabs rv" id="flt" role="tablist" aria-label="상태 보기" style="margin-top:28px"></div>
     <div class="req rv" id="reqList"></div>
-    <div class="cig rv" style="position:relative"><h4>담배꽁초 발견 기록</h4>
+      </div>
+</section>
+
+<section id="req2">
+  <div class="wrap">
+    <span class="kicker">Follow up</span>
+    <h2 class="title">담배꽁초 발견 기록</h2>
+    <div class="cig rv" style="position:relative">
       <ul><li>10/20~11/20 관리 화단 꽁초 <b>7회 발견 (13개 이상)</b>, 전 건 발견 당일 수거</li>
       <li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견 (모두 화요일 오전)</li>
       <li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul>
@@ -578,12 +655,14 @@ footer b{color:#fff}
 <section class="close dark" id="end">
   <div class="wrap">
     <span class="kicker" style="color:#FEE500">12월 업무 계획</span>
-    <blockquote id="quote">판교 아지트, 동절기 대응 및 운영 안정화</blockquote>
+    <blockquote id="quote">동절기 대응 및 운영 안정화</blockquote>
     
     <div class="btns"><a class="btn" href="#top">처음으로 <span aria-hidden="true">↑</span></a></div>
   </div>
 </section>
 </main>
+<div class="present-hud" id="phHud"><span class="ph-count" id="phCount" aria-live="polite"><b>1</b>&nbsp;/ 1</span><button class="ph-btn" id="phToggle" type="button" aria-pressed="true">발표 모드</button></div>
+<div class="ph-hint" id="phHint">클릭, Enter, 방향키 → 다음&nbsp;&nbsp;|&nbsp;&nbsp;Backspace, ← 이전</div>
 <footer><div class="wrap"><span><b>링키지랩</b>, a kakao company</span><span>2026.11 가든관리 월간 리뷰</span></div></footer>
 
 <script>
@@ -659,8 +738,8 @@ function tipper(box,tip){
   return {
     show:function(e,html){
       if(tip._h!==html){tip.innerHTML=html;tip._h=html}
-      var b=box.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
-      var x=cl(e.clientX-b.left-w/2,6,Math.max(6,b.width-w-6)),y=Math.max(0,e.clientY-b.top-h-16);
+      var b=box.getBoundingClientRect(),z=(b.width/box.offsetWidth)||1,w=tip.offsetWidth,h=tip.offsetHeight,bw=b.width/z;
+      var x=cl((e.clientX-b.left)/z-w/2,6,Math.max(6,bw-w-6)),y=Math.max(0,(e.clientY-b.top)/z-h-16);
       if(O.t<.5){X.snap(x);Y.snap(y)}
       X.go(x);Y.go(y);O.go(1);c.kick();
     },
@@ -741,7 +820,7 @@ var replays={};
  var mx=new S(24000).tune(110,.9);sps.push(mx);
  var gl=[];
  for(var k=0;k<=4;k++){var y=Tp+ch-ch*k/4;el('line',{x1:L,x2:W-Rr,y1:y,y2:y,stroke:'#D7D3CB'},s);var t=el('text',{x:L-8,y:y+4,'text-anchor':'end','font-size':11,fill:'#847F77','font-weight':700},s);gl.push(t)}
- var segs=[],ops=[],rects=[],labs=[],groups=[];
+ var segs=[],ops=[],rects=[],labs=[],groups=[],nov=[];
  M.forEach(function(m,i){
   var g=el('g',{tabindex:0},s),cur=i==10;groups.push(g);
   segs.push([0,1,2].map(function(){var q=new S(0).tune(150,.78);sps.push(q);return q}));
@@ -759,13 +838,14 @@ var replays={};
   hit.addEventListener('mousemove',function(e){T.show(e,html())});
   hit.addEventListener('mouseleave',function(){hover=-1;focus();T.hide()});
  });
+ [0,1,2].forEach(function(j){nov.push(el('text',{x:L+10*bw+bw/2,y:0,'text-anchor':'middle','font-size':11,'font-weight':900,fill:j===0?'#fff':'#0A0A0A','pointer-events':'none'},groups[10]))});
  function focus(){ops.forEach(function(o,i){o.go(hover<0||hover===i?1:.3)});comp.kick()}
  var comp=new Comp(sps,function(){
   var m=Math.max(1,mx.x);
   gl.forEach(function(t,k){t.textContent=fmt(Math.round(m*k/4/100)*100)});
   M.forEach(function(_,i){
    var y=Tp+ch,sum=0;
-   segs[i].forEach(function(q,j){var h=Math.max(0,ch*q.x/m);y-=h;sum+=q.x;var r=rects[i][j];r.setAttribute('y',y.toFixed(2));r.setAttribute('height',h.toFixed(2));r.style.visibility=h<.6?'hidden':'visible'});
+   segs[i].forEach(function(q,j){var h=Math.max(0,ch*q.x/m);y-=h;sum+=q.x;var r=rects[i][j];r.setAttribute('y',y.toFixed(2));r.setAttribute('height',h.toFixed(2));r.style.visibility=h<.6?'hidden':'visible';if(i===10){var t=nov[j];t.setAttribute('y',(y+h/2+4).toFixed(1));t.textContent=(h>17&&q.x>1)?fmt(Math.round(q.x)):''}});
    labs[i].setAttribute('y',(y-8).toFixed(2));labs[i].textContent=sum<30?'':(sum/1000).toFixed(1);
    groups[i].style.opacity=cl(ops[i].x,0,1);
   });
@@ -778,7 +858,7 @@ var replays={};
   M.forEach(function(_,i){setTimeout(function(){keys.forEach(function(k,j){segs[i][j].go(vis[j]?D[k][i]:0)});comp.kick()},reduce?0:i*stag)});
   comp.kick();
  }
- tabs($('#tabsBars'),function(i){mode=i;targets(26)});
+ tabs($('#tabsBars'),function(i){mode=i;targets(26);$$('#novChips span').forEach(function(c){c.classList.toggle('dim',i!==0&&+c.dataset.k!==i-1)})});
  function intro(){targets(55)}
  replays.bars=function(){segs.forEach(function(a){a.forEach(function(q){q.snap(0)})});mx.snap(nice(Math.max.apply(null,D.sub)));comp.render();intro()};
  comp.render();
@@ -901,7 +981,7 @@ onView($('#plants .kpi'),function(n){$$('b[data-to]',n).forEach(function(b,i){va
   var a=links[i],pad=parseFloat(getComputedStyle(a).paddingLeft)||12;
   ind.style.opacity=1;mv(a.offsetLeft+pad,a.offsetLeft+a.offsetWidth-pad);
  }
- var map={top:-1,contents:-1,people:0,ops:1,work:2,plants:2,req:3,end:-1};
+ var map={top:-1,contents:-1,people:0,ops:1,ops2:1,work:2,work1b:2,work2:2,work3:2,plants:2,plants2:2,req:3,req2:3,end:-1};
  Object.keys(map).forEach(function(id){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setNav(map[id])})},{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id));
  });
@@ -980,5 +1060,88 @@ function lit(){var r=q.getBoundingClientRect(),k=cl((innerHeight*.85-r.top)/(inn
 addEventListener('scroll',lit,{passive:true});lit();
 })();
 </script>
+<script>
+/* 한 장씩 넘기기: 기준 사이트(about)의 발표 모드와 같은 방식 */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var on=innerWidth>760,stops=[],cur=0,raf=null,target=null,lastWheel=0;
+  var cnt=document.getElementById('phCount'),tog=document.getElementById('phToggle'),hint=document.getElementById('phHint');
+  var secs=[].slice.call(document.querySelectorAll('main > section'));
+  secs.forEach(function(sec){
+    var w=document.createElement('div');w.className='sl-fit';
+    while(sec.firstChild)w.appendChild(sec.firstChild);
+    sec.appendChild(w);
+  });
+  function fit(){
+    var vh=innerHeight;
+    secs.forEach(function(sec){
+      var f=sec.firstChild;
+      if(!on||sec.classList.contains('hero')){f.style.removeProperty('--z');return}
+      f.style.setProperty('--z',1);
+      var h=f.offsetHeight,avail=vh-140;
+      f.style.setProperty('--z',Math.max(.5,Math.min(1,avail/h)).toFixed(3));
+    });
+  }
+  function build(){
+    fit();
+    var max=document.documentElement.scrollHeight-innerHeight;
+    stops=secs.map(function(sec){return Math.min(Math.round(sec.getBoundingClientRect().top+scrollY),max)});
+    sync();
+  }
+  function idxNow(){var y=scrollY+12,i=0;for(var k=0;k<stops.length;k++)if(stops[k]<=y)i=k;return i}
+  function sync(){cur=target!=null?target:idxNow();cnt.innerHTML='<b>'+(cur+1)+'</b>&nbsp;/ '+stops.length}
+  function go(i){
+    i=Math.max(0,Math.min(stops.length-1,i));target=i;
+    var from=scrollY,to=stops[i],dur=reduce?0:Math.min(950,520+Math.abs(to-from)*.12),t0=performance.now();
+    document.documentElement.style.scrollBehavior='auto';
+    if(raf)cancelAnimationFrame(raf);
+    (function step(now){
+      var k=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-k,4);
+      scrollTo(0,from+(to-from)*e);
+      if(k<1)raf=requestAnimationFrame(step);else{raf=null;target=null;document.documentElement.style.scrollBehavior='';sync()}
+    })(t0);
+    sync();
+  }
+  function now(){return target!=null?target:idxNow()}
+  function next(){go(now()+1)}
+  function prev(){var i=now();if(target==null&&scrollY>stops[i]+12)go(i);else go(i-1)}
+  function isUI(el){return el&&el.closest&&el.closest('a,button,input,textarea,select,label,[role="button"],.tabs,.chart-box,.scroll,.donut-box,.present-hud')}
+  document.addEventListener('click',function(e){if(!on||e.button!==0||isUI(e.target))return;if(String(getSelection())!=='')return;next()});
+  addEventListener('keydown',function(e){
+    if(!on||e.altKey||e.ctrlKey||e.metaKey)return;
+    var t=e.target;if(t&&t.closest&&t.closest('.tabs'))return;
+    if(e.key==='Enter'&&isUI(t))return;
+    var k=e.key;
+    if(k==='Enter'||k===' '||k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'){e.preventDefault();next()}
+    else if(k==='Backspace'||k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prev()}
+    else if(k==='Home'){e.preventDefault();go(0)}
+    else if(k==='End'){e.preventDefault();go(stops.length-1)}
+  });
+  /* 마우스 휠, 터치 스와이프도 한 장씩 */
+  addEventListener('wheel',function(e){
+    if(!on||e.ctrlKey||Math.abs(e.deltaY)<18)return;
+    if(e.target.closest&&e.target.closest('.scroll')&&Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    e.preventDefault();
+    var t=performance.now();if(t-lastWheel<850)return;lastWheel=t;
+    if(e.deltaY>0)next();else prev();
+  },{passive:false});
+  var ty=null;
+  addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){if(!on||ty==null)return;var d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>60){if(d>0)next();else prev()}},{passive:true});
+  tog.addEventListener('click',function(){
+    on=!on;tog.setAttribute('aria-pressed',on?'true':'false');tog.textContent=on?'발표 모드':'발표 모드 꺼짐';
+    document.body.classList.toggle('presenting',on);build();
+  });
+  document.body.classList.toggle('presenting',on);
+  addEventListener('scroll',function(){if(target==null)sync()},{passive:true});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var was=on;on=innerWidth>760&&tog.getAttribute('aria-pressed')==='true';document.body.classList.toggle('presenting',on);build()},120)});
+  addEventListener('load',build);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  [].forEach.call(document.querySelectorAll('main img'),function(im){if(!im.complete)im.addEventListener('load',function(){setTimeout(build,100)})});
+  build();setTimeout(build,600);setTimeout(build,1800);
+  setTimeout(function(){hint.classList.add('hide')},4500);
+})();
+</script>
+
 </body>
 </html>
