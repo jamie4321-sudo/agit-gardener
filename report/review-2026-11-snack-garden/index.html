@@ -767,6 +767,8 @@ body.presenting .scroll{overflow:hidden}
 .tbl.fin td.nov .tr{font-size:9px}
 .tbl.fin .tr{position:static!important;transform:none!important;margin-right:3px!important}
 .tbl.fin th,.tbl.fin td,.cost th,.cost td{padding:10px 6px!important}
+.work-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.work-grid.two{grid-template-columns:1fr}}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1207,11 +1209,10 @@ function reqInit(k){
 
 /* ===== 업무 공유 ===== */
 sec('w-ora','',head('03 업무 공유 – 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>11월 주요 대응 실적</h3></div>'+
- '<div class="work-grid rv">'+
+ '<div class="work-grid two rv">'+
  card('1. 오아시스 큐레이션',['11월 신규 품목 진열 및 대체품 운영','빼빼로데이 이벤트 진행','7A, 8A 라이언 설비 이슈 2건 확인'])+
  card('1. 품질 이슈 및 보상',['하늘보리 이취: 49,973원 차감','구운란 곰팡이: 비타민C 젤리 1,120개 보상(201.6만원)','품질 이슈 2개 품목 변경'])+
  card('2. 공동체 스낵바 제안',['KEP 음료 진열 및 운영안 협의','스낵바와 카페 연계 운영 수정안 11/23 송부','총무지원 업무 제안 범위 추가'])+
- card('3. 인력 및 운영 관리',['리스(8h) 11/16 입사','헤나(4h) 11/23 입사','페스 11/30 퇴직','8h 전체 회의 진행(11/26)'])+
  '<div class="card rv stat"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div></div>');
 sec('w-ora3','alt',head('03 업무 공유 – 오아시스&amp;라면존','2. 라면존 프로모션 및 설비 관리')+
  '<div class="wo rv"><div class="card"><h4>11월 주요 대응 실적</h4>'+ul(['무파마탕면 프로모션 운영(11/3~)','11/6 라면기기 컨트롤보드 교체(미청구)','11/27 라면 조리기 고장, 12/3 수리 완료','포충기 교체 완료'])+'</div>'+
