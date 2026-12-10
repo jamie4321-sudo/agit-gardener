@@ -583,11 +583,20 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
 <section class="alt" id="work3">
   <div class="wrap">
     <span class="kicker">Work report</span>
-    <div class="sub-h rv"><h3>11월 이슈 사항</h3></div>
+    <div class="sub-h rv"><h3>11월 이슈 사항</h3><span>1 / 2</span></div>
     <div class="issues">
       <article class="iss rv"><div><div class="when">11/2~23</div><div class="where">A동 11, 13층<br>오아시스 공용부 2층</div></div><div><h4>깍지벌레 11건, 응애, 총채벌레 각 2건 (동일 구역 재발 6건)</h4><div class="flow3"><div><small>선조치</small><span>접수 당일 약품 방제 (일부 익일 완료)</span></div><div class="nx"><small>후속 계획 / 현황</small><span>반복 구역 배양토 교체 검토, 외부 자문 검토</span></div></div></div></article>
       <article class="iss rv"><div><div class="when">11/13~20</div><div class="where">A동 12, 13층<br>라이언, 조르디</div></div><div><h4>뿌리파리 5건 (11/13 3건, 11/17, 11/20 재발)</h4><div class="flow3"><div><small>선조치</small><span>뿌리파리약 상토 방제</span></div><div class="nx"><small>후속 계획 / 현황</small><span>재발 구역 상토 상태 점검</span></div></div></div></article>
       <article class="iss rv"><div><div class="when">11/3~20</div><div class="where">2층 아지뜰 맞은편 화단<br>1층 정원, 5층 브릿지</div></div><div><h4>담배꽁초 발견 (10/20~11/20 7건), 2층 화단 3주 연속</h4><div class="flow3"><div><small>선조치</small><span>발견 당일 수거, 사진, 위치 기록, 보고서 공유</span></div><div class="nx"><small>후속 계획 / 현황</small><span>지속 모니터링 후 사이니지 설치 검토</span></div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="work3b">
+  <div class="wrap">
+    <span class="kicker">Work report</span>
+    <div class="sub-h rv"><h3>11월 이슈 사항</h3><span>2 / 2</span></div>
+    <div class="issues">
       <article class="iss rv"><div><div class="when">11/18, 11/23</div><div class="where">1층 후문 플랜트박스<br>3층 카페 앞</div></div><div><h4>밟힘으로 식물, 지지대 손상, 켄티아야자 기울어짐</h4><div class="flow3"><div><small>선조치</small><span>손상 잎 정리, 수형 재정리, 지지대로 수형 고정</span></div><div class="nx"><small>후속 계획 / 현황</small><span>동일 위치 재발 여부 모니터링</span></div></div></div></article>
       <article class="iss rv"><div><div class="when">11/27</div><div class="where">외부 화단, 조경수</div></div><div><h4>동절기 저온 고사 위험, 옥외 수도 공급 중단 예정</h4><div class="flow3"><div><small>선조치</small><span>조경수 보온 작업 완료, 관수주기 1회 조정</span></div><div class="nx"><small>후속 계획 / 현황</small><span>경사턱 사이니지 위치, 이미지 공유</span></div></div></div></article>
     </div>
@@ -985,7 +994,7 @@ onView($('#plants .kpi'),function(n){$$('b[data-to]',n).forEach(function(b,i){va
   var a=links[i],pad=parseFloat(getComputedStyle(a).paddingLeft)||12;
   ind.style.opacity=1;mv(a.offsetLeft+pad,a.offsetLeft+a.offsetWidth-pad);
  }
- var map={top:-1,contents:-1,people:0,ops:1,ops2:1,work:2,work1b:2,work2:2,work3:2,plants:2,plants2:2,req:3,req2:3,end:-1};
+ var map={top:-1,contents:-1,people:0,ops:1,ops2:1,work:2,work1b:2,work2:2,work3:2,work3b:2,plants:2,plants2:2,req:3,req2:3,end:-1};
  Object.keys(map).forEach(function(id){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setNav(map[id])})},{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id));
  });
