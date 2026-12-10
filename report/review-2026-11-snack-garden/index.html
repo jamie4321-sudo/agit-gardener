@@ -1619,9 +1619,9 @@ onView($('#plants .kpi'),function(n){$$('b[data-to]',n).forEach(function(b,i){va
   var a=links[i],pad=parseFloat(getComputedStyle(a).paddingLeft)||12;
   ind.style.opacity=1;mv(a.offsetLeft+pad,a.offsetLeft+a.offsetWidth-pad);
  }
- var map={top:-1,intro:-1,contents:-1,people:0,people2:0,people3:0,oasis:1,oasis2:1,jeju:1,jeju2:1,eg:1,eg2:1,ramen:1,ramen2:1,g1:1,g1t:1,g2:1,g2t:1,g3:1,g3t:1,gen:1,gent:1,'w-ora':2,'w-ora3':2,'w-ora2':2,'w-g1':2,'w-g1b':2,work1b:2,'w-g3':2,work3:2,work3b:2,plants:2,plants2:2,'w-gen':2,req:3,req1b:3,req2:3,end:-1};
+ var map={top:-1,intro:-1,contents:-1,people:0,people2:0,oasis:1,jeju:1,eg:1,ramen:1,g1:1,g1t:1,g2:1,g2t:1,g3:1,g3t:1,gen:1,gent:1,'w-ora':2,'w-ora3':2,'w-ora2':2,'w-g1':2,'w-g1b':2,work1b:2,'w-g3':2,work3:2,work3b:2,plants:2,plants2:2,'w-gen':2,req:3,req1b:3,req2:3,end:-1};
  Object.keys(map).forEach(function(id){
-  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setNav(map[id])})},{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id));
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setNav(map[id])})},{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id)||document.body);
  });
  addEventListener('resize',function(){var k=cur;cur=-2;setNav(k)});
 })();
