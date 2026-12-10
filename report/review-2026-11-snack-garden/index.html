@@ -929,6 +929,17 @@ body.presenting #people2 .spec-row{gap:8px!important}
 /* 27페이지: 카트 캐릭터는 작게, MSDS 캡쳐는 조금 크게 */
 .er-cart{height:135px!important;top:60px!important}
 .msds img{width:250px!important}
+/* 12페이지(라면존): 검은 카드를 가로로 늘려 문단이 끊기지 않게 */
+body.presenting #ramen .grid-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content!important}
+#ramen .why li,#ramen .why .from,#ramen .why .rng{white-space:nowrap}
+/* 5페이지 인원 특이현황 (B안): 사람 카드 4장, 가든/스낵 태그는 글자에 맞는 작은 버튼 */
+.sbs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sb{background:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.sb .tg{font-style:normal;font-size:13px;font-weight:900;padding:3px 12px;border-radius:99px;line-height:1.5}
+.sb .tg.g{background:#FEE500;color:#0A0A0A}.sb .tg.s{background:#0A0A0A;color:#fff}
+.sb b{font-size:26px;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.sb p{margin:0;font-size:16px;color:#666;white-space:nowrap}
+.sb u{text-decoration:none;font-size:17px;font-weight:900;background:#f3f1ec;border-radius:10px;padding:7px 12px;margin-top:4px;white-space:nowrap}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1235,11 +1246,8 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
   prow(['','VX 총무지원','장애',2,2,2]),prow(['','','비장애',1,1,1]),
   prow(['총 인원','','','',5,'4MM'])],{nc:3,merge:2})+
  '</table></div></div></div>'+
- '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="spec-row rv">'+
- '<div class="spec"><span class="tg">가드너</span><p>단기 가드너 <b>에드윈</b> : 11/2 계약 종료</p></div>'+
- '<div class="spec"><span class="tg">가드너</span><p><b>엘리</b> : 12/3 퇴사 채용 진행 중</p></div>'+
- '<div class="spec"><span class="tg">스낵</span><p><b>아셀라</b> 퇴직 8h 대체 채용 완료 <i class="ar">→</i> <b>리스</b> 11/16 입사 (수습 중)</p></div>'+
- '<div class="spec"><span class="tg">스낵</span><p><b>페스</b> 퇴직 4h 대체 채용 완료 <i class="ar">→</i> <b>헤나</b> 11/23 입사 (수습 중)</p></div></div>');
+ '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="sbs rv"><div class="sb"><i class="tg g">가든</i><b>에드윈</b><p>단기 가드너</p><u>11/2 계약 종료</u></div><div class="sb"><i class="tg g">가든</i><b>엘리</b><p>가드너</p><u>12/3 퇴사, 채용 진행 중</u></div><div class="sb"><i class="tg s">스낵</i><b>아셀라 → 리스</b><p>8h 퇴직 후 대체 채용 완료</p><u>11/16 입사, 수습 중</u></div><div class="sb"><i class="tg s">스낵</i><b>페스 → 헤나</b><p>4h 퇴직 후 대체 채용 완료</p><u>11/23 입사, 수습 중</u></div></div>');
+
 /* ===== 운영 현황 공통 조각 ===== */
 function lineH(id){return /ramen/.test(id)?250:/eg/.test(id)?260:290}
 function lineCard(id,title,unit){return '<div class="card rv lc"><div class="bar-head"><h3 style="font-size:20px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 520 '+lineH(id)+'" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
