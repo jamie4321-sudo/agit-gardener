@@ -803,6 +803,25 @@ body.presenting .sl-fit.tblfull .wrap{max-width:none!important}
 #req2 .days span{font-size:34px!important;padding:34px 8px}
 #req2 .days span small{font-size:22px}
 #req2 .rbtns .btn{font-size:24px;padding:20px 36px}
+/* 5페이지: 표 아래 인원 특이현황 */
+#people2 .spec-h{margin:22px 0 12px}
+#people2 .spec-h h3{font-size:2rem!important}
+#people2 .spec{padding:20px 24px}
+#people2 .spec p{font-size:22px!important;margin-top:10px}
+/* 매입표 페이지처럼 가로를 넓게: 지정한 슬라이드는 화면 폭 전체 사용 */
+body.presenting #oasis .wrap,body.presenting #jeju .wrap,body.presenting #eg .wrap,body.presenting #ramen .wrap,
+body.presenting #g1 .wrap,body.presenting #g2 .wrap,body.presenting #g3 .wrap,body.presenting #gen .wrap,
+body.presenting #w-ora .wrap,body.presenting #w-ora3 .wrap,body.presenting #w-ora2 .wrap,body.presenting #w-g1 .wrap,
+body.presenting #w-g1b .wrap,body.presenting #work1b .wrap,body.presenting #w-g3 .wrap,body.presenting #work3 .wrap,
+body.presenting #work3b .wrap,body.presenting #plants .wrap,body.presenting #plants2 .wrap,body.presenting #req .wrap,
+body.presenting #req1b .wrap,body.presenting #req2 .wrap,body.presenting #w-gen .wrap{max-width:none!important}
+/* 2페이지: 모션만 크게, 바깥 네모와 점 표시 없음 */
+.mo-stage{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.mo-dots{display:none!important}
+.mo-hold{max-width:1320px!important;margin-top:0!important}
+body.presenting .intro-w .wrap{max-width:none!important}
+/* 3, 4, 5페이지도 가로를 넓게 */
+body.presenting #contents .wrap,body.presenting #people .wrap,body.presenting #people2 .wrap{max-width:none!important}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -826,6 +845,25 @@ body.presenting .sl-fit.tblfull .wrap{max-width:none!important}
 .nav.on-dark .nind{background:#FEE500}
 /* 메뉴를 눌렀을 때 생기는 테두리 없음 */
 .nav a,.nav a:focus,.nav a:focus-visible,.nav .brand,.nav .brand:focus,.nav .brand:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+/* 매입 현황 팝업 */
+.pop{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:3vh 2.5vw}
+.pop.show{display:flex}
+.pop-bd{position:absolute;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .38s cubic-bezier(.22,.61,.36,1)}
+.pop.in .pop-bd{opacity:1}
+.pop-dlg{position:relative;width:min(1760px,100%);max-height:94vh;overflow:hidden;background:#F4F2EE;border-radius:28px;padding:30px 36px 26px;box-shadow:0 30px 90px rgba(0,0,0,.28);opacity:0;transform:translateY(26px) scale(.965);transition:opacity .38s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.pop.in .pop-dlg{opacity:1;transform:none}
+.pop-x{position:absolute;top:18px;right:22px;border:0;background:#0A0A0A;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:9px 18px;border-radius:999px;cursor:pointer;outline:none}
+.pop-body .wrap{max-width:none!important;padding:0!important}
+.pop-body .pop-t{font-size:34px;font-weight:900;letter-spacing:-.04em;margin:0 120px 14px 0}
+.pop-body .card{margin:0!important;box-shadow:none}
+.pop-body .scroll{overflow:hidden}
+.pop-body .tbl.fin th,.pop-body .tbl.fin td{font-size:var(--tf,20px)!important}
+.pop-body .pop-c{opacity:.25;transition:opacity .5s ease}
+.pop-body .pop-c.pop-in{opacity:1}
+
+.pop-bar{margin-top:18px}
+.pop-bar .btn{font-size:20px;padding:14px 26px}
+@media(prefers-reduced-motion:reduce){.pop-bd,.pop-dlg{transition:none}}
 </style>
 </head>
 <body>
@@ -1001,6 +1039,8 @@ var replays={};
 var NUM=function(v){return v?fmt(v):'-'};
 var H=[];
 function sec(id,cls,inner){H.push('<section id="'+id+'"'+(cls?' class="'+cls+'"':'')+'><div class="wrap">'+inner+'</div></section>')}
+var POP={};
+function popsec(id,inner){POP[id]=inner}
 function ul(a){return '<ul class="chk">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
 function card(h,a,cls){return '<div class="card rv'+(cls?' '+cls:'')+'"><h4>'+h+'</h4>'+ul(a)+'</div>'}
 function kick(t){return '<span class="kicker">'+t+'</span>'}
@@ -1056,7 +1096,7 @@ H.push('<section class="hero" id="top"><div class="hero-bg" aria-hidden="true"><
  '<div class="chips"><span>오아시스</span><span>라면존</span><span>조경</span><span>총무지원</span></div></div></section>');
 
 /* 팀 소개 모션 */
-sec('intro','intro-w',kick('스낵 &amp; 가든사업팀')+
+sec('intro','intro-w',
  '<div class="mo-hold" id="moHold"><div class="mo-stage" id="moStage" aria-label="스낵 &amp; 가든사업팀 35명, 스낵큐레이션파트 26명, 조경관리 6명, 총무지원 3명을 소개하는 움직임">'+
  '<div class="mo-shape" id="moShape"></div>'+
  '<div class="mo-ring" id="moRing"></div>'+
@@ -1098,12 +1138,11 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
   prow(['공동체','게임즈 가드너','장애',1,1,0.5,'','']),prow(['','모빌리티 가드너','장애',1,1,0.5,'','']),
   prow(['','VX 총무지원','장애',2,2,2,'','']),prow(['','','비장애',1,1,1,'','']),
   prow(['총 인원','','','',5,'4MM','',''])],{nc:3,merge:2})+
- '</table></div></div></div>');
-sec('people3','alt',head('01 인력 현황','인원 특이현황')+'<div class="spec-row rv" style="margin-top:34px">'+
+ '</table></div></div></div>'+
+ '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="spec-row rv">'+
  '<div class="spec"><span class="tg">가드너</span><p>단기 가드너 <b>에드윈</b> : 11/2 계약 종료</p></div>'+
  '<div class="spec"><span class="tg">스낵</span><p><b>아셀라</b> 퇴직 8h 대체 채용 완료 <i class="ar">→</i> <b>리스</b> 11/16 입사 (수습 중)</p></div>'+
  '<div class="spec"><span class="tg">스낵</span><p><b>페스</b> 퇴직 4h 대체 채용 완료 <i class="ar">→</i> <b>헤나</b> 11/23 입사 (수습 중)</p></div></div>');
-
 /* ===== 운영 현황 공통 조각 ===== */
 function lineH(id){return /ramen/.test(id)?250:/eg/.test(id)?260:290}
 function lineCard(id,title,unit){return '<div class="card rv lc"><div class="bar-head"><h3 style="font-size:20px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 520 '+lineH(id)+'" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
@@ -1134,26 +1173,26 @@ function buyTable(rows,extra){
 /* 5 오아시스 판교: 그래프와 변동 요인 */
 sec('oasis','alt',head('02 운영 현황 – 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
  '<div class="grid-2 rv">'+lineCard('ln-oasis','판교 아지트 운영비 청구 금액','(단위:천원)')+
- why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 요거트 등 간편식 매입 증가']]})+'</div>');
+ why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 요거트 등 간편식 매입 증가']]})+'</div><div class="pop-bar rv"><button class="btn go pop-open" type="button" data-pop="oasis"><span class="lb">매입 현황 표 보기</span> <span class="ar" aria-hidden="true">→</span></button></div>');
 /* 6 오아시스 판교: 매입 표 */
-sec('oasis2','alt',head('02 운영 현황 – 오아시스','오아시스 판교 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
+popsec('oasis',head('02 운영 현황 – 오아시스','오아시스 판교 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
 /* 7 제주 */
 sec('jeju','',head('02 운영 현황 – 오아시스','오아시스 제주 오피스','카카오 오아시스 제주 오피스의 월별 매입 현황을 공유드립니다.')+
  '<div class="grid-2 rv">'+lineCard('ln-jeju','제주 닷투 운영비 청구 금액','(단위:천원)')+
- why({pct:'3.1',label:'전월 대비 3.1% 증가(소폭)',range:'4,475 → 4,613천원',lines:['과세 스낵 +13.3%, 비과세 -17.0%','부자재 54 → 41천원(-25.0%)']})+'</div>');
-sec('jeju2','',head('02 운영 현황 – 오아시스','오아시스 제주 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.jeju.rows,true)+'<p class="note">'+NOTE1+'</p></div>');
+ why({pct:'3.1',label:'전월 대비 3.1% 증가(소폭)',range:'4,475 → 4,613천원',lines:['과세 스낵 +13.3%, 비과세 -17.0%','부자재 54 → 41천원(-25.0%)']})+'</div><div class="pop-bar rv"><button class="btn go pop-open" type="button" data-pop="jeju"><span class="lb">매입 현황 표 보기</span> <span class="ar" aria-hidden="true">→</span></button></div>');
+popsec('jeju',head('02 운영 현황 – 오아시스','오아시스 제주 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.jeju.rows,true)+'<p class="note">'+NOTE1+'</p></div>');
 /* 8 EG */
 sec('eg','alt',head('02 운영 현황 – 오아시스','오아시스 EG 오피스','카카오 오아시스 EG 오피스의 월별 매입 현황을 공유드립니다.')+
  '<div class="grid-2 rv" style="margin-top:28px">'+lineCard('ln-eg','EG빌딩 운영비 청구 금액','(단위:천원)')+
- why({pct:'41.0',label:'전월 대비 41.0% 증가',range:'244 → 344천원',lines:['음료 매입 +44.6%, 비과세 동일','하늘보리, 블랙빈티 등 발주량 증가','음료 재고 보충에 따른 변동']})+'</div>');
-sec('eg2','alt',head('02 운영 현황 – 오아시스','오아시스 EG 매입 현황')+
+ why({pct:'41.0',label:'전월 대비 41.0% 증가',range:'244 → 344천원',lines:['음료 매입 +44.6%, 비과세 동일','하늘보리, 블랙빈티 등 발주량 증가','음료 재고 보충에 따른 변동']})+'</div><div class="pop-bar rv"><button class="btn go pop-open" type="button" data-pop="eg"><span class="lb">매입 현황 표 보기</span> <span class="ar" aria-hidden="true">→</span></button></div>');
+popsec('eg',head('02 운영 현황 – 오아시스','오아시스 EG 매입 현황')+
  '<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.eg.rows,true)+'<p class="note">* 수리비, 배송비 등 기타비용(부자재)은 기재하지 않음, 천원 미만 반올림으로 합계 ±1 차이 가능'+TRN+'</p></div>');
 /* 9 라면존 그래프 */
 sec('ramen','',head('02 운영 현황 – 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.')+
  '<div class="grid-3 rv" style="margin-top:26px">'+lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+
- why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']})+'</div>');
+ why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']})+'</div><div class="pop-bar rv"><button class="btn go pop-open" type="button" data-pop="ramen"><span class="lb">매입 현황 표 보기</span> <span class="ar" aria-hidden="true">→</span></button></div>');
 /* 10 라면존 표 */
-sec('ramen2','',head('02 운영 현황 – 라면존','라면존 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위, 천원)</h3>'+buyTable(DATA.ramen.rows)+'<p class="note">'+NOTE1+'</p></div>');
+popsec('ramen',head('02 운영 현황 – 라면존','라면존 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위, 천원)</h3>'+buyTable(DATA.ramen.rows)+'<p class="note">'+NOTE1+'</p></div>');
 
 /* ===== 조경, 총무지원 비용 흐름 ===== */
 var COST={
@@ -1297,7 +1336,7 @@ sec('w-gen','',head('03 업무 공유 – VX 총무 지원','11월 정기 업무
 H.push('<section class="close dark" id="end"><div class="wrap"><blockquote id="quote" hidden>.</blockquote>'+
  '<div class="endvid" id="endBox"><video id="endVid" src="/report/review-2026-11-snack-garden/img/end.mp4" poster="img/end-poster.jpg" playsinline loop preload="none" aria-label="링키지랩 두두와 페피 모션"></video><button class="endsnd" id="endSnd" type="button" aria-pressed="false">소리 켜기</button></div>'+
  '<div class="btns"><a class="btn" href="#top" data-goto="top">처음으로 <span aria-hidden="true">↑</span></a></div></div></section>');
-$('main').innerHTML=H.join('\n');
+$('main').innerHTML=H.join('\n')+Object.keys(POP).map(function(k){return '<template id="pop-'+k+'"><div class="wrap">'+POP[k]+'</div></template>'}).join('');
 reqInit('a');reqInit('b');
 
 /* ===== 도넛 ===== */
@@ -1488,6 +1527,50 @@ $$('.tbl.fin').forEach(function(tb){
  function paint(){nav.classList.toggle('on-dark',Object.keys(on).some(function(k){return on[k]}))}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.id]=e.isIntersecting;paint()})},{rootMargin:'-8% 0px -88% 0px'});
  dark.forEach(function(s){io.observe(s)});
+})();
+
+/* ===== 매입 현황 팝업: 페이드 인/아웃 ===== */
+(function(){
+ var open=null,last=null,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var root=document.createElement('div');root.className='pop';root.setAttribute('aria-hidden','true');
+ root.innerHTML='<div class="pop-bd"></div><div class="pop-dlg" role="dialog" aria-modal="true" aria-label="매입 현황"><button class="pop-x" type="button" aria-label="닫기">닫기 ✕</button><div class="pop-body"></div></div>';
+ document.body.appendChild(root);
+ var dlg=root.querySelector('.pop-dlg'),body=root.querySelector('.pop-body');
+ function fitTbl(){
+  var tb=body.querySelector('.tbl.fin');if(!tb)return;
+  body.style.setProperty('--tf','20px');var sc=body.querySelector('.scroll');tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width='';
+  var maxW=dlg.clientWidth-80,rest=dlg.scrollHeight-tb.offsetHeight,maxH=innerHeight*.92-rest-40,h=tb.offsetHeight;
+  var F=20*Math.min(maxW/need,maxH/h);F=Math.max(14,Math.min(26,F));body.style.setProperty('--tf',F.toFixed(2)+'px');
+ }
+ function show(id){
+  var t=document.getElementById('pop-'+id);if(!t)return;last=document.activeElement;
+  var w=t.content.cloneNode(true);body.innerHTML='';body.appendChild(w);
+  var h=body.querySelector('.title');if(h){var k=body.querySelector('.chap');}
+  body.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+  var ch=body.querySelector('.chap'),ti=body.querySelector('.title');
+  if(ch&&ti){var h2=document.createElement('h2');h2.className='pop-t';h2.textContent=ti.textContent;ch.parentNode.replaceChild(h2,ch)}
+  root.classList.add('show');root.setAttribute('aria-hidden','false');document.body.classList.add('pop-on');open=id;
+  fitTbl();
+  var th=body.querySelector('th.nov'),cells=[].slice.call(body.querySelectorAll('td.nov'));
+  cells.forEach(function(c){c.classList.add('pop-c')});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   root.classList.add('in');
+   if(th)th.classList.add('npop');
+   cells.forEach(function(c,i){setTimeout(function(){c.classList.add('pop-in')},reduce?0:380+i*55)});
+  })});
+  root.querySelector('.pop-x').focus({preventScroll:true});
+ }
+ function hide(){
+  if(!open)return;root.classList.remove('in');open=null;
+  setTimeout(function(){if(!open){root.classList.remove('show');root.setAttribute('aria-hidden','true');document.body.classList.remove('pop-on');body.innerHTML='';if(last&&last.focus)last.focus({preventScroll:true})}},reduce?0:380);
+ }
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pop]');if(b){e.stopPropagation();e.preventDefault();show(b.dataset.pop)}},true);
+ /* 열려 있는 동안 슬라이드 이동 막기 */
+ addEventListener('click',function(e){if(!open)return;e.stopImmediatePropagation();if(e.target.closest('.pop-x')||e.target.classList.contains('pop-bd')||(!e.target.closest('.pop-dlg')))hide()},true);
+ addEventListener('keydown',function(e){if(!open)return;e.stopImmediatePropagation();if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();hide()}},true);
+ addEventListener('wheel',function(e){if(!open)return;e.stopImmediatePropagation();e.preventDefault()},{capture:true,passive:false});
+ addEventListener('touchend',function(e){if(open)e.stopImmediatePropagation()},{capture:true,passive:true});
+ addEventListener('resize',function(){if(open)fitTbl()});
 })();
 /* ===== 식물 이슈: 막대, 기둥 스프링 ===== */
 (function(){
@@ -1756,7 +1839,7 @@ addEventListener('scroll',lit,{passive:true});lit();
   window.moSeek=seek;
 
   /* 화면 크기 맞추기 */
-  function fitStage(){var s=Math.min(1,hold.clientWidth/960);stage.style.transform='scale('+s+')';hold.style.height=(540*s)+'px'}
+  function fitStage(){var s=Math.min(1.4,hold.clientWidth/960);stage.style.transform='scale('+s+')';stage.style.left=Math.max(0,(hold.clientWidth-960*s)/2)+'px';hold.style.height=(540*s)+'px'}
   fitStage();addEventListener('resize',fitStage);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitStage);
 
@@ -1790,10 +1873,12 @@ addEventListener('scroll',lit,{passive:true});lit();
       f.style.setProperty('--z',1);
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
-        fs.push(20*Math.min((vw-pad-6)/need,(vh-136-C)/T));ts.push(f)}
-      else{rs.push(Math.min(1.5,(vh-136)/f.offsetHeight));ss.push(f)}});
+        fs.push(20*Math.min((vw-pad-6)/need,(vh-196-C)/T));ts.push(f)}
+      else{rs.push(Math.min(1.5,(vh-196)/f.offsetHeight));ss.push(f)}});
     var Z=Math.max(.55,Math.min.apply(null,rs.concat([1.5])));
     var F=Math.max(15,Math.min(26,Math.min.apply(null,fs.concat([26]))));
+    ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3))});
+    for(var it=0;it<5;it++){var worst=1;ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3));var q=(vh-196)/(f.offsetHeight*Z);if(q<worst)worst=q});if(worst>=.995)break;Z=Math.max(.5,Z*worst*.995)}
     ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3))});
     ts.forEach(function(f){f.style.setProperty('--z',1);f.style.setProperty('--tf',F.toFixed(2)+'px')});document.body.classList.remove('fitting');
   }
