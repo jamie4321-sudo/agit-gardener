@@ -667,35 +667,49 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
 .wo .card.stat .st-big{font-size:clamp(1.8rem,3vw,2.4rem)}
 @media(max-width:900px){.wo{grid-template-columns:1fr}.work-grid.two-col{grid-template-columns:1fr}}
 
-/* ===== 글자 크기 통일: 모든 장이 같은 글자 크기와 같은 확대 비율을 써요 ===== */
-.kicker{font-size:14px}
-h2.title,.title{font-size:clamp(2rem,3.4vw,2.9rem)!important;line-height:1.14}
-.lead{font-size:18px}
-.sub-h h3{font-size:26px}
-.card h4,.work-grid .card h4,.wo .card h4{font-size:19px!important;margin-bottom:8px}
-.chk li,.wo .chk li,.toc li{font-size:16.5px!important}
-.chk li{padding-top:7px;padding-bottom:7px}
-.chk li::before{top:1.1em}
-.card.stat .st-big,.wo .card.stat .st-big{font-size:2.3rem}
-.tbl th,.tbl td,.tbl.fin th,.tbl.fin td,.tbl.pt th,.tbl.pt td,.cost th,.cost td{font-size:15px!important;padding:8px 9px!important}
-.tbl.fin td.cat,.tbl.fin td.it{font-size:15px!important}
-.note{font-size:13.5px}
-.unit{font-size:13.5px}
-.why .sm{font-size:15px}
-.why .big,.why.wide .big{font-size:4.2rem!important}
-.why .from,.cf .why .from{font-size:22px!important}
-.why .rng{font-size:18px!important}
-.why li,.cf .why li,.why.wide li{font-size:18px!important;padding-top:11px;padding-bottom:11px}
-.why li em,.cf .why li em{font-size:15px!important}
-.cf .meter .row{font-size:14px}
-.fl-box small{font-size:15px}.fl-box b{font-size:30px}.fl-step{font-size:17px}.flowc .sm{font-size:15px}
-.nov-chips span{font-size:14px}.nov-chips span b{font-size:16px}
-.rq p{font-size:16.5px}.rq .g{font-size:16px}
-.iss h4{font-size:19px}.iss .when{font-size:22px}.iss .where{font-size:14.5px}.flow3 span{font-size:16px}
-.spec p{font-size:22px!important}
-.kpi b{font-size:3rem}.kpi span{font-size:15px}
-.edu-tl b{font-size:17px}
-.m-btn{font-size:22px}
+/* ===== 글자 크게, 모든 장 같은 기준 (발표 화면에서 멀리서도 읽히게) ===== */
+.kicker{font-size:16px}
+h2.title,.title{font-size:clamp(2.3rem,3.9vw,3.5rem)!important;line-height:1.12}
+.lead{font-size:21px;margin-top:10px}
+.sub-h h3{font-size:30px}
+.card h4,.work-grid .card h4,.wo .card h4{font-size:25px!important;margin-bottom:10px}
+.chk li,.wo .chk li,.toc li{font-size:21px!important;line-height:1.4}
+.toc b{font-size:30px}.toc i{font-size:17px}
+.chk li{padding-top:8px;padding-bottom:8px}
+.chk li::before{top:1.15em}
+.card.stat .st-big,.wo .card.stat .st-big{font-size:2.8rem}
+.tbl th,.tbl td,.tbl.fin th,.tbl.fin td,.tbl.pt th,.tbl.pt td,.cost th,.cost td{font-size:18px!important;padding:9px 10px!important}
+.tbl.fin td.cat,.tbl.fin td.it{font-size:18px!important}
+.note{font-size:15.5px}
+.unit{font-size:15.5px}
+.why .sm{font-size:17px}
+.why .big,.why.wide .big{font-size:5rem!important}
+.why .from,.cf .why .from{font-size:27px!important}
+.why .rng{font-size:21px!important}
+.why li,.cf .why li,.why.wide li{font-size:22px!important;padding-top:12px;padding-bottom:12px;line-height:1.38}
+.why li em,.cf .why li em{font-size:17px!important}
+.cf .meter .row{font-size:16px}
+.fl-box small{font-size:17px}.fl-box b{font-size:36px}.fl-step{font-size:20px}.flowc .sm{font-size:17px}.fl-box.end em{font-size:18px}
+.nov-chips span{font-size:17px}.nov-chips span b{font-size:19px}.nov-chips .nv{font-size:17px}
+.gtabs a,.gtabs span{font-size:18px;min-height:42px}
+.tabs button{font-size:18px;min-height:46px}
+.rp{font-size:15px}
+.rq p{font-size:20px}.rq .g{font-size:19px}.rq small{font-size:14px}
+.iss h4{font-size:23px}.iss .when{font-size:27px}.iss .where{font-size:17px}.flow3 span{font-size:19px}.flow3 small{font-size:15px}
+.spec p{font-size:26px!important}.spec .tg{font-size:18px}.spec-h h3{font-size:2.6rem}
+.kpi b{font-size:3.6rem}.kpi span{font-size:18px}.kpi small{font-size:16px}
+.edu-tl b{font-size:20px}.edu-tl span{font-size:17px}.edu-tl small{font-size:16px}
+.nums span{font-size:16px}.nums b{font-size:34px}
+.hbar{font-size:20px}.cols b{font-size:22px}.cols span{font-size:17px}
+.ana li{font-size:21px}.ana h4{font-size:23px}.zones span{font-size:16px}.zones b{font-size:32px}
+.legend li{font-size:19px}
+.ratio{height:52px;font-size:19px}
+.ot-node b{font-size:34px}.ot-node span{font-size:19px}.ot-leaves b{font-size:26px}.ot-leaves span{font-size:16px}.ot-root span{font-size:18px}
+.fg-n b{font-size:30px}.fg-n span{font-size:16px}
+.poster figcaption{font-size:22px}
+.days span{font-size:19px}.cig li{font-size:20px}
+.btn{font-size:19px}.btn.go{font-size:20px}
+.nbadge{font-size:16px}
 /* 사진은 글자 옆에 */
 .wg1{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:stretch}
 .wg1 .card{display:flex;flex-direction:column}
@@ -704,12 +718,68 @@ h2.title,.title{font-size:clamp(2rem,3.4vw,2.9rem)!important;line-height:1.14}
 .pic-row figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg-2);flex:1 1 0;min-width:0}
 .pic-row figure img{width:100%;height:96px;object-fit:cover;display:block}
 .pic-row.two figure img{height:auto;max-height:190px;object-fit:contain;background:#fff}
-.pic-row figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}
+.pic-row figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;border-radius:99px;padding:2px 10px;font-size:14px;font-weight:800}
 @media(max-width:900px){.wg1{grid-template-columns:1fr}}
-/* 좌우 모든 영역 사용: 확대해도 화면 폭을 꽉 채우도록 */
+/* 좌우 모든 영역 사용 */
 body.presenting .sl-fit .wrap{max-width:min(100%,1840px)!important;padding-left:clamp(28px,3vw,60px)!important;padding-right:clamp(28px,3vw,60px)!important}
 body.presenting .intro-w .wrap{max-width:1040px!important}
 body.presenting .hero .wrap{max-width:1380px!important}
+
+/* 마지막 장 영상 */
+.endvid{position:relative;width:min(100%,calc((100svh - 330px) * 1.7778),1120px);margin:20px auto 0;border-radius:var(--r-lg);overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1.5px #2A2A2E}
+.endvid video{width:100%;height:100%;display:block;object-fit:cover}
+.endsnd{position:absolute;right:14px;bottom:14px;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#FEE500;color:#0A0A0A;font:800 14px/1 var(--font);cursor:pointer;transition:transform .2s var(--spring)}
+.endsnd:hover{transform:translateY(-2px)}.endsnd:active{transform:scale(.96)}
+body.presenting #end .wrap{max-width:1380px!important}
+#end blockquote{font-size:clamp(1.5rem,2.6vw,2.2rem)!important;max-width:none!important;margin-top:8px}
+#end .btns{margin-top:18px}
+
+/* ===== 페이지 가득 사용: 글자 크기는 그대로, 내용 영역이 화면 높이만큼 늘어나요 ===== */
+body.presenting main > section:not(.hero) > .sl-fit{display:flex;flex-direction:column;min-height:calc((100svh - 110px) / var(--z,1))}
+body.presenting main > section:not(.hero) > .sl-fit > .wrap{flex:1 1 auto;display:flex;flex-direction:column;width:100%}
+body.fitting main > section > .sl-fit{min-height:0!important}
+body.presenting .sl-fit .wrap > .kicker,body.presenting .sl-fit .wrap > .nbadge{align-self:flex-start;width:auto}
+body.presenting main > section:not(.hero):not(#end):not(#intro) > .sl-fit > .wrap > *:last-child{flex:1 1 auto;min-height:0}
+/* 늘어난 칸 안에서 내용을 고르게 */
+body.presenting .card .chk{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around}
+body.presenting .work-grid>.card,body.presenting .wg1>.card,body.presenting .wo>.card,body.presenting .ppl2>.card,body.presenting .ppl3>.card,body.presenting .three>.card,body.presenting .two>.card{display:flex;flex-direction:column}
+body.presenting .card > .scroll{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.presenting .card > .scroll > .tbl{flex:1 1 auto;height:100%}
+body.presenting .card:has(> .scroll){display:flex;flex-direction:column}
+body.presenting .toc{align-items:stretch}
+body.presenting .toc a{display:flex;flex-direction:column;justify-content:center}
+body.presenting .toc ul{display:flex;flex-direction:column;gap:10px}
+body.presenting .issues{grid-auto-rows:1fr}
+body.presenting .iss{align-items:center}
+body.presenting .spec-row{align-items:stretch}
+body.presenting .spec{display:flex;flex-direction:column;justify-content:center}
+body.presenting .grid-3>.why,body.presenting .grid-2>.why{justify-content:center}
+body.presenting .kpi>div{display:flex;flex-direction:column;justify-content:center}
+body.presenting .dcharts>div,body.presenting .ana>div{display:flex;flex-direction:column;justify-content:center}
+body.presenting .req{display:flex;flex-direction:column}
+body.presenting .req>.rq:not(.head){flex:1 1 0;align-items:center}
+body.presenting .edu-tl{align-items:stretch}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:26px;align-items:stretch}
+.grid-3>.lc{display:flex;flex-direction:column}
+.grid-3>.lc .chart-box{flex:1;display:flex;align-items:center}
+@media(max-width:1100px){.grid-3{grid-template-columns:1fr}}
+.spec{min-height:300px}
+.spec p{font-size:30px!important}
+
+/* 교육: 카트 캐릭터 이동 */
+.edu-rail{position:relative;margin-top:34px;padding-top:190px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.er-line{position:absolute;left:0;right:0;top:230px;height:6px;border-radius:6px;background:var(--line-2)}
+.er-line i{display:block;height:100%;width:0;background:#0A0A0A;border-radius:6px}
+.er-cart{position:absolute;left:0;top:30px;height:190px;width:auto;pointer-events:none;z-index:3;transform:translate(-200px,0) scaleX(-1)}
+.er-stop{position:relative;z-index:2;text-align:center;padding-top:0;opacity:.5;transition:opacity .5s ease}
+.er-stop.lit{opacity:1}
+.er-dot{display:block;width:34px;height:34px;border-radius:50%;margin:-14px auto 0;border:4px solid #0A0A0A;background:#fff;transition:background-color .25s ease}
+.er-dot.on{background:#0A0A0A}
+.er-stop small{display:block;margin-top:18px;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.er-stop b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:4px}
+.er-stop span{display:block;font-size:19px;color:var(--ink-2);font-weight:700;margin-top:2px}
+.er-stop.lit small{background:var(--accent);display:inline-block;padding:2px 14px;border-radius:99px}
+@media(max-width:900px){.edu-rail{grid-template-columns:1fr;padding-top:0}.er-line,.er-cart{display:none}.er-stop{opacity:1;margin-bottom:14px}.er-dot{display:none}}
 </style>
 </head>
 <body>
@@ -978,8 +1048,8 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
   prow(['공동체','게임즈 가드너','장애',1,1,0.5,'','']),prow(['','모빌리티 가드너','장애',1,1,0.5,'','']),
   prow(['','VX 총무지원','장애',2,2,2,'','']),prow(['','','비장애',1,1,1,'','']),
   prow(['총 인원','','','',5,'4MM','',''])],{nc:3,merge:2})+
- '</table></div></div></div>'+
- '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="spec-row rv">'+
+ '</table></div></div></div>');
+sec('people3','alt',head('01 인력 현황','인원 특이현황')+'<div class="spec-row rv" style="margin-top:34px">'+
  '<div class="spec"><span class="tg">가드너</span><p>단기 가드너 <b>에드윈</b> : 11/2 계약 종료</p></div>'+
  '<div class="spec"><span class="tg">스낵</span><p><b>아셀라</b> 퇴직 8h 대체 채용 완료 <i class="ar">→</i> <b>리스</b> 11/16 입사 (수습 중)</p></div>'+
  '<div class="spec"><span class="tg">스낵</span><p><b>페스</b> 퇴직 4h 대체 채용 완료 <i class="ar">→</i> <b>헤나</b> 11/23 입사 (수습 중)</p></div></div>');
@@ -1030,8 +1100,8 @@ sec('eg2','alt',head('02 운영 현황 – 오아시스','오아시스 EG 매입
  '<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+buyTable(DATA.eg.rows,true)+'<p class="note">* 수리비, 배송비 등 기타비용(부자재)은 기재하지 않음, 천원 미만 반올림으로 합계 ±1 차이 가능'+TRN+'</p></div>');
 /* 9 라면존 그래프 */
 sec('ramen','',head('02 운영 현황 – 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.')+
- '<div class="grid-2 rv" style="margin-top:28px">'+lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+'</div>'+
- '<div class="why wide rv" style="margin-top:12px"><span class="sm">주요 변동 요인 및 특이사항</span><div class="wrow"><div><div class="big" data-pct="8.5">+8.5%</div><div class="from">전월 대비 8.5% 증가</div><div class="rng">4,166 → 4,519천원</div></div><ul><li>라면(+11.4%), 과세(+7.8%) 증가</li><li>부자재 소계 -4.8%, 매출 +13.4%</li></ul></div></div>');
+ '<div class="grid-3 rv" style="margin-top:26px">'+lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+
+ why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']})+'</div>');
 /* 10 라면존 표 */
 sec('ramen2','',head('02 운영 현황 – 라면존','라면존 매입 현황')+'<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">(단위, 천원)</h3>'+buyTable(DATA.ramen.rows)+'<p class="note">'+NOTE1+'</p></div>');
 
@@ -1094,15 +1164,45 @@ function costTable(o){
 }
 ['g1','g2','g3','gen'].forEach(function(k){sec(k,'alt',costSlide(COST[k]));sec(k+'t','',costTable(COST[k]))});
 
+
+/* ===== 요청사항 대응 현황: 두 장 ===== */
+var RQ=[
+ ['이슈 사항 피드백','어린이집 화단 근처 꽁초 사진 공유, 사이니지 문구 순화안','꽁초 발견 보고서 공유 (10/20~11/20, 7건). 11/19 이후 발견 건이 없어, 지속 모니터링 후 재논의 필요','wait','대기'],
+ ['','식물 벌레 발생 약품 교체 이견 없음(MSDS), 배양토 추적 관리','11월 병해충 방제 20건 전건 완료. 반복 구역 배양토 교체, 외부 자문 검토','go','진행 중'],
+ ['','조명 교체 작업 내부 사정으로 미진행','12월 내 교체계획 재수립 후 공유 예정. 공유 수령 후 후속 일정 협의','wait','대기'],
+ ['운영계획 피드백','동절기 대비 관리, 옥외 수도 중단 예정, 에스원 협의','조경수 보온 작업 11/27 완료, 관수주기 1회 조정. 외부 수도 중단 일정 확인','ok','완료'],
+ ['기타 사항','5층 옥외 테라스 경사턱 사이니지 제작용 위치, 예상 이미지','현장 사진, 위치, 예시이미지 공유 완료','ok','완료'],
+ ['','SLA 평가기간 변경, 인적분할 연기(27년 2월)에 따른 기준 회신','타 사업부(카페/스낵/헬스키퍼)와 동일 기준으로 진행','ok','완료'],
+ ['월례회의 F/U','어린이집 아삭존','12월 수경 식물로 교체','ok','완료']];
+function reqSlide(k){
+  var first=k==='a';
+  sec(first?'req':'req1b',first?'':'alt',kick('Follow up')+'<b class="nbadge rv">11월</b><h2 class="title">요청사항 대응 현황</h2>'+(first?'<p class="lead">카카오 담당자 피드백(이슈, 운영계획, 월례회의 F/U) 대응 현황입니다.</p>':'')+
+    '<div class="tabs rv" id="rf-'+k+'" role="tablist" aria-label="상태 보기" style="margin-top:22px"></div><div class="req rv" id="rl-'+k+'"></div>');
+}
+function reqInit(k){
+  var rows=k==='a'?RQ.slice(0,3):RQ.slice(3),list=$('#rl-'+k),f=$('#rf-'+k),g='';
+  var h='<div class="rq head"><span>구분</span><span>요청 사항</span><span>대응 현황</span><span style="justify-self:end">상태</span></div>';
+  rows.forEach(function(r){if(r[0])g=r[0];h+='<div class="rq" data-s="'+r[3]+'"><div class="g">'+g+'</div><div><small>요청 사항</small><p>'+r[1]+'</p></div><div><small>대응 현황</small><p>'+r[2]+'</p></div><div class="st"><span class="pill '+r[3]+'">'+r[4]+'</span></div></div>'});
+  list.innerHTML=h;
+  var cnt={all:rows.length,ok:0,go:0,wait:0};rows.forEach(function(r){cnt[r[3]]++});
+  f.innerHTML='<i class="ind"></i>';
+  var lab=[['all','전체'],['ok','완료'],['go','진행 중'],['wait','대기']];
+  lab.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.innerHTML=l[1]+' <em>'+cnt[l[0]]+'</em>';f.appendChild(b)});
+  function play(key){var n=0;$$('.rq[data-s]',list).forEach(function(r){var show=key==='all'||r.dataset.s===key;r.hidden=!show;if(show){r.classList.remove('re');void r.offsetWidth;r.style.setProperty('--i',n++);r.classList.add('re')}})}
+  tabs(f,function(i){play(lab[i][0])});
+  onView(list,function(){play('all')},.15);
+}
+
 /* ===== 업무 공유 ===== */
 sec('w-ora','',head('03 업무 공유 – 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>11월 주요 대응 실적</h3></div>'+
- '<div class="wo rv"><div class="work-grid two-col">'+
+ '<div class="work-grid rv">'+
  card('1. 오아시스 큐레이션',['11월 신규 품목 진열 및 대체품 운영','빼빼로데이 이벤트 진행','7A, 8A 라이언 설비 이슈 2건 확인'])+
  card('1. 품질 이슈 및 보상',['하늘보리 이취: 49,973원 차감','구운란 곰팡이: 비타민C 젤리 1,120개 보상(201.6만원)','품질 이슈 2개 품목 변경'])+
- card('2. 라면존 프로모션 및 설비 관리',['무파마탕면 프로모션 운영(11/3~)','11/6 라면기기 컨트롤보드 교체(미청구)','11/27 라면 조리기 고장, 12/3 수리 완료','포충기 교체 완료'])+
  card('2. 공동체 스낵바 제안',['KEP 음료 진열 및 운영안 협의','스낵바와 카페 연계 운영 수정안 11/23 송부','총무지원 업무 제안 범위 추가'])+
  card('3. 인력 및 운영 관리',['리스(8h) 11/16 입사','헤나(4h) 11/23 입사','페스 11/30 퇴직','8h 전체 회의 진행(11/26)'])+
- '<div class="card rv stat"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div></div>'+
+ '<div class="card rv stat"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div></div>');
+sec('w-ora3','alt',head('03 업무 공유 – 오아시스&amp;라면존','2. 라면존 프로모션 및 설비 관리')+
+ '<div class="wo rv"><div class="card"><h4>11월 주요 대응 실적</h4>'+ul(['무파마탕면 프로모션 운영(11/3~)','11/6 라면기기 컨트롤보드 교체(미청구)','11/27 라면 조리기 고장, 12/3 수리 완료','포충기 교체 완료'])+'</div>'+
  '<figure class="poster"><img src="/report/review-2026-11-snack-garden/img/mupama.png" alt="무파마탕면 프로모션 안내 이미지" width="529" height="393" loading="lazy"><figcaption>무파마탕면 프로모션 운영(11/3~)</figcaption></figure></div>');
 sec('w-ora2','alt',head('03 업무 공유 – 오아시스&amp;라면존','12월 주요 업무 계획')+
  '<div class="work-grid four rv" style="margin-top:28px">'+
@@ -1116,18 +1216,25 @@ sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<di
  '<div class="card"><h4>1. 판교아지트 정기 관리</h4>'+ul(['긴급방제 5건 조치','10층 스킨답서스 500포트 입고 및 보식','식물 이슈 28건 전건 완료(방제 20건)','방제 약품 교체 카카오 확인(MSDS)'])+
   '<div class="fg-n"><b>500포트</b><span>스킨답서스 입고 및 보식</span></div></div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','식물원 벤치마킹 및 연간계획 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
-  '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon2.jpg" alt="보온 작업 전 화단" width="209" height="134" loading="lazy"></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div>'+
+  '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon2.jpg" alt="보온 작업 전 화단" width="209" height="134" loading="lazy"></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div></div>');
+sec('w-g1b','alt',head('03 업무 공유 - 조경관리','공동체와 연간계획')+
+ '<div class="wg1 rv" style="margin-top:26px">'+
  '<div class="card"><h4>공동체 | 게임즈 및 모빌리티</h4>'+ul(['게임즈: 임원실 화분 이동 및 상태 확인','모빌리티: 아레카야자 7포트 보식(11/16~20), 잔여 식재 검토','AI캠퍼스: 기존 업체 유지로 금번 제안 미진행'])+'</div>'+
  '<div class="card"><h4>식물원 벤치마킹 및 연간계획 송부</h4>'+
   '<div class="pic-row two"><figure><img src="/report/review-2026-11-snack-garden/img/annual-numbers.png" alt="숫자로 보는 2026년 연간리뷰 자료" width="1082" height="602" loading="lazy"></figure><figure><img src="/report/review-2026-11-snack-garden/img/annual-common.png" alt="공용부 관리 현황 연간리뷰 자료" width="1046" height="582" loading="lazy"></figure></div></div></div>');
-H.push(STATIC['work1b']);
+sec('work1b','alt',head('03 업무 공유 - 조경관리','3. 교육')+
+ '<div class="edu-rail rv" id="eduRail"><div class="er-line"><i id="erProg"></i></div>'+
+ '<img class="er-cart" id="erCart" src="/report/review-2026-11-snack-garden/img/cart.png" alt="" aria-hidden="true" width="168" height="190">'+
+ [['11/13','전지 교육','진행'],['11/27','MSDS 교육','진행'],['11/27','서비스마인드 교육','진행'],['12/7','법정의무교육','이수 완료'],['전달','합동점검','전달 완료']].map(function(e){return '<div class="er-stop"><i class="er-dot"></i><small>'+e[0]+'</small><b>'+e[1]+'</b><span>'+e[2]+'</span></div>'}).join('')+'</div>'+
+ '<div class="edu-more rv" style="margin-top:26px"><div class="card"><h4>합동점검 전달 내용</h4>'+ul(['1층 조경석 위에서 발을 털지 않고 <b>브러쉬 사용</b>','<b>고장 매트 수리</b> 완료'])+'</div>'+
+ '<div class="card msds"><img src="/report/review-2026-11-snack-garden/img/msds.png" alt="월간알림 11월호 물질안전보건자료 MSDS 및 유해, 위험물질 안전관리 교육 자료" width="412" height="232" loading="lazy"><div><span class="sm">MSDS 교육 (11/27)</span><button class="rp" id="eduReplay" type="button" style="margin-top:14px">다시 보기</button></div></div></div>');
 /* 12월 업무 계획 */
 sec('w-g3','alt',head('03 업무 공유 - 조경관리','12월 업무 계획')+'<div class="sub-h rv"><h3>동절기 대응 및 운영 안정화</h3></div>'+
  '<div class="work-grid rv">'+
  card('판교아지트 | 안전 및 생육 관리',['외부 수도 중단 대응, 에스원 협의','해충 반복 구역 배양토 교체, 외부 자문','5층 경사턱 사이니지 위치, 이미지 공유','식물 조명 교체계획 재수립','B동 5층 카페 플랜트박스 보식, 조명 설치'])+
  card('인력 조정 및 관리 기준 정비',['엘리 12/3 퇴직, 파인 현장 리딩','대체 매니저 채용 및 1월 입사 일정 조율','2027년 운영계획 후속 검토','꽁초 사이니지 순화 문구 확인, 회신','SLA 평가기간 변경 회신(27년 2월)'])+
  card('공동체 | 게임즈 및 모빌리티',['게임즈 12월 교체 식물 검토','모빌리티 교체 식물 검토 및 구매','클로버 2h 아지트 지원 운영안 협의'])+'</div>');
-H.push(STATIC['work3']);H.push(STATIC['work3b']);H.push(STATIC['plants']);H.push(STATIC['plants2']);H.push(STATIC['req']);H.push(STATIC['req2']);
+H.push(STATIC['work3']);H.push(STATIC['work3b']);H.push(STATIC['plants']);H.push(STATIC['plants2']);reqSlide('a','');reqSlide('b','');H.push(STATIC['req2']);
 /* 총무지원 업무 */
 sec('w-gen','',head('03 업무 공유 – VX 총무 지원','11월 정기 업무')+
  '<div class="work-grid rv" style="margin-top:28px">'+
@@ -1138,8 +1245,11 @@ sec('w-gen','',head('03 업무 공유 – VX 총무 지원','11월 정기 업무
  card('사무실 운영 관리',['탕비실, 회의실, 소모품 관리 지속','재고 불일치 항목 재확인','락커 접근 및 자산 보안 기준 점검'])+
  card('자산실사 및 인수인계',['태블릿 분실 건 추가 확인 및 검토','찰스 → 애셔 업무 인수인계(12/14~)','출입증 및 업무별 대무 체계 점검','2027년 1월 매니저 변경 대비 운영 점검'])+'</div>');
 /* 마무리 */
-H.push('<section class="close dark" id="end"><div class="wrap"><span class="kicker" style="color:#FEE500">12월 업무 계획</span><blockquote id="quote">동절기 대응 및 운영 안정화</blockquote><div class="btns"><a class="btn" href="#top" data-goto="top">처음으로 <span aria-hidden="true">↑</span></a></div></div></section>');
+H.push('<section class="close dark" id="end"><div class="wrap"><span class="kicker" style="color:#FEE500">12월 업무 계획</span><blockquote id="quote">동절기 대응 및 운영 안정화</blockquote>'+
+ '<div class="endvid" id="endBox"><video id="endVid" src="/report/review-2026-11-snack-garden/img/end.mp4" poster="img/end-poster.jpg" playsinline loop preload="none" aria-label="링키지랩 두두와 페피 모션"></video><button class="endsnd" id="endSnd" type="button" aria-pressed="false">소리 켜기</button></div>'+
+ '<div class="btns"><a class="btn" href="#top" data-goto="top">처음으로 <span aria-hidden="true">↑</span></a></div></div></section>');
 $('main').innerHTML=H.join('\n');
+reqInit('a');reqInit('b');
 
 /* ===== 도넛 ===== */
 (function(){
@@ -1272,6 +1382,49 @@ $$('.tbl.fin').forEach(function(tb){
   });
  },.4);
 });
+
+/* ===== 마지막 장: 두두와 페피 모션 (이 장에 도착하면 재생, 벗어나면 멈춤) ===== */
+(function(){
+ var v=document.getElementById('endVid'),b=document.getElementById('endSnd');if(!v||!b)return;
+ var want=false;
+ function label(){b.textContent=v.muted?'소리 켜기':'소리 끄기';b.setAttribute('aria-pressed',v.muted?'false':'true')}
+ v.muted=true;label();
+ if(reduce){v.controls=true;b.hidden=true;return}
+ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';o.disconnect()}})},{rootMargin:'150% 0px'}).observe(v);
+ new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){v.muted=!want;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;label();var q=v.play();if(q&&q.catch)q.catch(function(){})});label()}
+  else{v.pause()}
+ })},{threshold:.5}).observe(v);
+ b.addEventListener('click',function(e){e.stopPropagation();want=v.muted;v.muted=!want;label();if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+})();
+
+/* ===== 교육: 카트를 끄는 캐릭터가 이동하면서 교육마다 검은 원이 켜져요 ===== */
+(function(){
+ var rail=document.getElementById('eduRail');if(!rail)return;
+ var cart=$('#erCart'),prog=$('#erProg'),stops=$$('.er-stop',rail),dots=stops.map(function(s){return $('.er-dot',s)});
+ var X=new S(-120).tune(48,.88),D=stops.map(function(){return new S(0).tune(240,.55)}),timers=[];
+ function pos(i){return rail.clientWidth*(i+.5)/stops.length}
+ var comp=new Comp([X].concat(D),function(){
+  var bob=Math.abs(Math.sin(X.x*.075))*Math.min(9,Math.abs(X.v)*.018);
+  cart.style.transform='translate('+(X.x-cart.offsetWidth/2).toFixed(1)+'px,'+(-bob).toFixed(1)+'px) scaleX(-1)';
+  prog.style.width=cl(X.x,0,rail.clientWidth)+'px';
+  dots.forEach(function(d,i){var k=D[i].x;d.style.transform='scale('+(1+.38*cl(k,0,1.3)).toFixed(3)+')';d.classList.toggle('on',k>.5);stops[i].classList.toggle('lit',k>.5)});
+ });
+ function reset(){timers.forEach(clearTimeout);timers=[];X.snap(-120);D.forEach(function(d){d.snap(0)});comp.render()}
+ function run(){
+  reset();var t=500;
+  stops.forEach(function(_,i){
+   timers.push(setTimeout(function(){X.go(pos(i));comp.kick()},reduce?0:t));
+   timers.push(setTimeout(function(){D[i].go(1);comp.kick()},reduce?0:t+950));
+   t+=1500;
+  });
+  if(reduce){X.snap(pos(stops.length-1));D.forEach(function(d){d.snap(1)});comp.render()}
+ }
+ var rp=$('#eduReplay');if(rp)rp.addEventListener('click',run);
+ comp.render();
+ onView(rail,run,.5);
+ addEventListener('resize',function(){X.snap(X.t<0?X.t:pos(stops.length-1));comp.render()});
+})();
 /* ===== 식물 이슈: 막대, 기둥 스프링 ===== */
 (function(){
  var hb=$('#hb'),P=[['깍지벌레',11],['뿌리파리',5],['총채벌레',2],['응애',2]];
@@ -1319,7 +1472,7 @@ onView($('#plants .kpi'),function(n){$$('b[data-to]',n).forEach(function(b,i){va
   var a=links[i],pad=parseFloat(getComputedStyle(a).paddingLeft)||12;
   ind.style.opacity=1;mv(a.offsetLeft+pad,a.offsetLeft+a.offsetWidth-pad);
  }
- var map={top:-1,intro:-1,contents:-1,people:0,people2:0,oasis:1,oasis2:1,jeju:1,jeju2:1,eg:1,eg2:1,ramen:1,ramen2:1,g1:1,g1t:1,g2:1,g2t:1,g3:1,g3t:1,gen:1,gent:1,'w-ora':2,'w-ora2':2,'w-g1':2,work1b:2,'w-g3':2,work3:2,work3b:2,plants:2,plants2:2,'w-gen':2,req:3,req2:3,end:-1};
+ var map={top:-1,intro:-1,contents:-1,people:0,people2:0,people3:0,oasis:1,oasis2:1,jeju:1,jeju2:1,eg:1,eg2:1,ramen:1,ramen2:1,g1:1,g1t:1,g2:1,g2t:1,g3:1,g3t:1,gen:1,gent:1,'w-ora':2,'w-ora3':2,'w-ora2':2,'w-g1':2,'w-g1b':2,work1b:2,'w-g3':2,work3:2,work3b:2,plants:2,plants2:2,'w-gen':2,req:3,req1b:3,req2:3,end:-1};
  Object.keys(map).forEach(function(id){
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setNav(map[id])})},{rootMargin:'-45% 0px -50% 0px'}).observe(document.getElementById(id));
  });
@@ -1359,35 +1512,6 @@ $$('.rv').forEach(function(e){io.observe(e)});
  seq.forEach(function(s){var n=$(s[0]);n.classList.add('rv');n.style.transitionDelay=s[1]+'ms'});
  $$('.hero-stats div').forEach(function(d,i){d.classList.add('rv');d.style.transitionDelay=(680+i*90)+'ms'});
  requestAnimationFrame(function(){requestAnimationFrame(function(){$$('.hero .rv,.hero .sw').forEach(function(n){n.classList.add('in')})})});
-})();
-
-/* ===== 요청사항 ===== */
-(function(){
- var R=[
- ['이슈 사항 피드백','어린이집 화단 근처 꽁초 사진 공유, 사이니지 문구 순화안','꽁초 발견 보고서 공유 (10/20~11/20, 7건). 11/19 이후 발견 건이 없어, 지속 모니터링 후 재논의 필요','wait','대기'],
- ['','식물 벌레 발생 약품 교체 이견 없음(MSDS), 배양토 추적 관리','11월 병해충 방제 20건 전건 완료. 반복 구역 배양토 교체, 외부 자문 검토','go','진행 중'],
- ['','조명 교체 작업 내부 사정으로 미진행','12월 내 교체계획 재수립 후 공유 예정. 공유 수령 후 후속 일정 협의','wait','대기'],
- ['운영계획 피드백','동절기 대비 관리, 옥외 수도 중단 예정, 에스원 협의','조경수 보온 작업 11/27 완료, 관수주기 1회 조정. 외부 수도 중단 일정 확인','ok','완료'],
- ['기타 사항','5층 옥외 테라스 경사턱 사이니지 제작용 위치, 예상 이미지','현장 사진, 위치, 예시이미지 공유 완료','ok','완료'],
- ['','SLA 평가기간 변경, 인적분할 연기(27년 2월)에 따른 기준 회신','타 사업부(카페/스낵/헬스키퍼)와 동일 기준으로 진행','ok','완료'],
- ['월례회의 F/U','어린이집 아삭존','12월 수경 식물로 교체','ok','완료']];
- var list=$('#reqList'),g='';
- var h='<div class="rq head"><span>구분</span><span>요청 사항</span><span>대응 현황</span><span style="justify-self:end">상태</span></div>';
- R.forEach(function(r){if(r[0])g=r[0];h+='<div class="rq" data-s="'+r[3]+'"><div class="g">'+g+'</div><div><small>요청 사항</small><p>'+r[1]+'</p></div><div><small>대응 현황</small><p>'+r[2]+'</p></div><div class="st"><span class="pill '+r[3]+'">'+r[4]+'</span></div></div>'});
- list.innerHTML=h;
- var cnt={all:R.length,ok:0,go:0,wait:0};R.forEach(function(r){cnt[r[3]]++});
- var f=$('#flt');f.innerHTML='<i class="ind"></i>';
- var lab=[['all','전체'],['ok','완료'],['go','진행 중'],['wait','대기']];
- lab.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.innerHTML=l[1]+' <em>'+cnt[l[0]]+'</em>';f.appendChild(b)});
- function play(key){
-  var k=0;
-  $$('.rq[data-s]',list).forEach(function(r){
-   var show=key==='all'||r.dataset.s===key;r.hidden=!show;
-   if(show){r.classList.remove('re');void r.offsetWidth;r.style.setProperty('--i',k++);r.classList.add('re')}
-  });
- }
- tabs(f,function(i){play(lab[i][0])});
- onView(list,function(){play('all')},.15);
 })();
 
 /* 보고서 버튼: 커서 쪽으로 살짝 끌려와요 */
@@ -1595,12 +1719,12 @@ addEventListener('scroll',lit,{passive:true});lit();
     sec.appendChild(w);
   });
   function fit(){
-    var vh=innerHeight,rs=[],ss=[];
+    var vh=innerHeight,rs=[],ss=[];document.body.classList.add('fitting');
     secs.forEach(function(sec){var f=sec.firstChild;
       if(!on||sec.classList.contains('hero')){f.style.removeProperty('--z');return}
-      f.style.setProperty('--z',1);rs.push(Math.min(1,(vh-140)/f.offsetHeight));ss.push(f)});
-    var Z=Math.max(.7,Math.min.apply(null,rs.concat([1])));
-    ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3))});
+      f.style.setProperty('--z',1);rs.push(Math.min(1.5,(vh-110)/f.offsetHeight));ss.push(f)});
+    var Z=Math.max(.55,Math.min.apply(null,rs.concat([1.5])));
+    ss.forEach(function(f){f.style.setProperty('--z',Z.toFixed(3))});document.body.classList.remove('fitting');
   }
   function build(){
     fit();
@@ -1627,7 +1751,7 @@ addEventListener('scroll',lit,{passive:true});lit();
   function now(){return target!=null?target:idxNow()}
   function next(){go(now()+1)}
   function prev(){var i=now();if(target==null&&scrollY>stops[i]+12)go(i);else go(i-1)}
-  function isUI(el){return el&&el.closest&&el.closest('a,button,input,textarea,select,label,[role="button"],.tabs,.chart-box,.scroll,.donut-box,.present-hud')}
+  function isUI(el){return el&&el.closest&&el.closest('a,button,input,textarea,select,label,[role="button"],.tabs,.chart-box,.scroll,.donut-box,.present-hud,.endvid')}
   document.addEventListener('click',function(e){if(!on||e.button!==0||isUI(e.target))return;if(String(getSelection())!=='')return;next()});
   addEventListener('keydown',function(e){
     if(!on||e.altKey||e.ctrlKey||e.metaKey)return;
