@@ -782,6 +782,11 @@ body.presenting .sl-fit.tblfull .wrap{max-width:none!important}
 .cf{grid-template-columns:2.3fr .85fr 1.05fr!important}
 @media(max-width:1100px){.cf{grid-template-columns:1fr 1fr!important}.cf .why{grid-column:1/-1}}
 @media(max-width:900px){.cf{grid-template-columns:1fr!important}}
+/* 25페이지: 4열 대신 2x2로 가로를 넓혀 글자가 한 줄에 편하게 */
+.work-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:900px){.work-grid.four{grid-template-columns:1fr!important}}
+/* 통계 카드: 내용 세로 가운데 정렬 */
+.card.stat{display:flex;flex-direction:column;justify-content:center}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1244,7 +1249,7 @@ sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<di
  '<div class="card"><h4>1. 판교아지트 정기 관리</h4>'+ul(['긴급방제 5건 조치','10층 스킨답서스 500포트 입고 및 보식','식물 이슈 28건 전건 완료(방제 20건)','방제 약품 교체 카카오 확인(MSDS)'])+
   '<div class="fg-n"><b>500포트</b><span>스킨답서스 입고 및 보식</span></div></div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','식물원 벤치마킹 및 연간계획 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
-  '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon2.jpg" alt="보온 작업 전 화단" width="209" height="134" loading="lazy"></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div></div>');
+  '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div></div>');
 sec('w-g1b','alt',head('03 업무 공유 - 조경관리','공동체와 연간계획')+
  '<div class="wg1 rv" style="margin-top:26px">'+
  '<div class="card"><h4>공동체 | 게임즈 및 모빌리티</h4>'+ul(['게임즈: 임원실 화분 이동 및 상태 확인','모빌리티: 아레카야자 7포트 보식(11/16~20), 잔여 식재 검토','AI캠퍼스: 기존 업체 유지로 금번 제안 미진행'])+'</div>'+
