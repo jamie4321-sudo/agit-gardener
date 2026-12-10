@@ -543,6 +543,79 @@ body.presenting .edu-more,body.presenting .plan{margin-top:12px}
 .mo-dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
 .mo-dots span{width:8px;height:8px;border-radius:99px;background:#C2BEB5;transition:width .35s var(--spring),background-color .3s}
 .mo-dots span.on{width:26px;background:#0A0A0A}
+
+/* 표 첫 열: 칸마다 흰색/회색이 섞이지 않도록 통일 (구분 칸만 흰 라벨, 항목 칸은 바탕과 같게) */
+.tbl.fin td.it,.tbl.fin tr.sub td.it,.tbl.fin tr.acc td.it{position:static;background:transparent;font-weight:700;color:var(--ink)}
+.tbl.fin tr.sub td.it{font-weight:900}
+.tbl.fin td.cat,.tbl.fin th:first-child{position:static;background:var(--paper)}
+.alt .tbl.fin td.cat,.alt .tbl.fin th:first-child{background:var(--paper)}
+.tbl.fin td.cat{font-weight:900;border-bottom:1.5px solid var(--line)}
+.tbl.fin th:first-child{border-radius:var(--r) 0 0 0}
+.tbl.fin th,.tbl.fin td{border-bottom-color:var(--line)}
+.tbl.fin:not(.cost) tbody tr.sub td{background:transparent}
+.tbl.fin:not(.cost) tbody tr.sub td.nov{background:var(--accent)}
+.tbl.fin tbody tr:last-child td{border-bottom:0}
+
+/* 인원 표: 총 인원 줄은 하나로 이어진 노랑, 표는 작게 */
+.tbl.pt tr.sum td{background:var(--accent);font-weight:900;border-bottom:0}
+.tbl.pt tr.sum td.tot{text-align:left;border-radius:var(--r) 0 0 var(--r)}
+.tbl.pt tr.sum td:last-child{border-radius:0 var(--r) var(--r) 0}
+.tbl.pt th,.tbl.pt td{padding:7px 9px;font-size:14px}
+.tbl.pt td[rowspan]{background:transparent}
+#people2 .ppl3{margin-top:18px}
+#people2 .card{padding:18px 20px}
+/* 인원 특이현황: 이 장에서 가장 중요한 부분 */
+.spec-h{margin:22px 0 12px}
+.spec-h h3{display:inline-block;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:900;letter-spacing:-.04em;box-shadow:inset 0 -.4em 0 var(--accent)}
+.spec-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spec{background:#0A0A0A;color:#fff;border-radius:var(--r-lg);padding:26px 28px;min-height:170px}
+.spec .tg{display:inline-flex;background:var(--accent);color:#0A0A0A;font-weight:900;border-radius:999px;padding:4px 16px;font-size:15px}
+.spec p{font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:16px}
+.spec p b{color:var(--accent);font-weight:900}
+.spec .ar{font-style:normal;color:var(--accent);margin:0 2px;font-weight:900}
+@media(max-width:900px){.spec-row{grid-template-columns:1fr}}
+
+/* 주요 변동 요인 및 특이사항: 크게 */
+.why .sm{font-size:15px}
+.why .from{font-size:clamp(1.3rem,2vw,1.7rem);font-weight:900;margin-top:10px;letter-spacing:-.03em}
+.why .rng{font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:800;margin-top:6px}
+.why li{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:700;padding:14px 0 14px 20px;line-height:1.4;color:#fff}
+.why li::before{top:1.35em;width:9px;height:3px}
+.why li em{font-size:clamp(.95rem,1.25vw,1.1rem);color:#C9C9CE;margin-top:4px}
+.why.wide{padding:30px 36px}
+.why.wide .wrow{gap:56px}
+.why.wide .big{font-size:clamp(3.6rem,7vw,5.6rem)}
+.why.wide ul{border-top:0}
+.why.wide li{font-size:clamp(1.3rem,2.1vw,1.7rem);padding:16px 0 16px 24px}
+.why.wide li::before{top:1.45em;width:11px;height:4px}
+.cf .why li{font-size:16.5px;padding-top:9px;padding-bottom:9px}
+.cf .why li em{font-size:14.5px}
+.cf .why .from{font-size:19px}
+
+/* 표 줄과 색 통일: 줄은 모두 같은 가는 회색, 구분 칸은 투명, 합계 줄은 연한 회색 띠, 11월 열은 한 가지 노랑 */
+.tbl.fin th,.tbl.fin td{border-bottom:1px solid var(--line)!important;border-top:0!important}
+.tbl.fin thead th{border-bottom:1.5px solid var(--ink)!important}
+.tbl.fin tbody tr:last-child td{border-bottom:1px solid var(--line)!important}
+.tbl.fin th:first-child,.tbl.fin td.cat,.alt .tbl.fin td.cat,.alt .tbl.fin th:first-child{background:transparent!important;border-radius:0}
+.tbl.fin td.cat{font-weight:900}
+.tbl.fin tr.sub td,.tbl.fin tr.sub td.cat,.tbl.fin tr.sub td.it{background:rgba(10,10,10,.05)!important}
+.tbl.fin tr.acc td{background:transparent}
+.tbl.fin th.nov{background:var(--accent)!important;color:#0A0A0A;border-radius:10px 10px 0 0}
+.tbl.fin td.nov{background:var(--accent-soft)!important;box-shadow:none!important;font-weight:700;color:#0A0A0A}
+.tbl.fin tr.sub td.nov{background:var(--accent)!important;font-weight:900}
+.tbl.fin.cost td.nov{background:var(--accent)!important;font-weight:900}
+.tbl.fin tbody tr:last-child td.nov{border-radius:0 0 10px 10px}
+
+/* ===== 11월 강조 모션 ===== */
+.nbadge{display:inline-flex;align-items:center;min-height:26px;padding:0 12px;margin-left:12px;border-radius:999px;background:var(--accent);color:#0A0A0A;font-size:14px;font-weight:900;box-shadow:inset 0 0 0 1.5px #0A0A0A;vertical-align:1px}
+.nbadge.rv.in{animation:npop .9s var(--spring) .35s both}
+.rv.in .nov-chips .nv{animation:npop .9s var(--spring) .8s both}
+@keyframes npop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
+.tbl.fin th.nov.npop{transform-origin:50% 100%;animation:npop .9s var(--spring) .3s both}
+.tbl.fin tbody tr td.npre,.tbl.fin tbody tr.sub td.npre,.tbl.fin.cost tbody tr td.npre{color:transparent!important;background:transparent!important;opacity:0}
+.tbl.fin tbody tr td.nin{animation:ncell .7s var(--spring) both}
+@keyframes ncell{from{opacity:0;transform:translateY(-8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.nbadge.rv.in,.rv.in .nov-chips .nv,.tbl.fin th.nov.npop,.tbl.fin td.nin{animation:none}}
 </style>
 </head>
 <body>
@@ -662,6 +735,7 @@ function line(cfg){
  function X(i){return L+cw*i/(N-1)}
  function Y(v){return Tp+ch-ch*v/cfg.max}
  cfg.ticks.forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#D7D3CB'},s)});
+ var band=el('rect',{x:X(D1.length-1)-20,y:Tp-6,width:40,height:ch+6,rx:12,fill:'#FEE500','fill-opacity':0},s);
  var cid=cfg.svg.slice(1)+'-clip',defs=el('defs',{},s),cp=el('clipPath',{id:cid},defs),crect=el('rect',{x:0,y:0,width:0,height:H},cp);
  var d='M'+D1.map(function(v,i){return X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join(' L');
  if(cfg.area)el('path',{d:d+' L'+X(n-1)+' '+(Tp+ch)+' L'+X(0)+' '+(Tp+ch)+'Z',fill:'#FEE500','fill-opacity':.55,'clip-path':'url(#'+cid+')'},s);
@@ -674,22 +748,25 @@ function line(cfg){
   var big=i===cfg.peak||i===n-1;
   dots.push(el('circle',{cx:X(i),cy:Y(v),r:0,fill:big?'#FEE500':'#fff',stroke:'#0A0A0A','stroke-width':2},s));
   var q=new S(0).tune(280,.7);pop.push(q);sps.push(q);shown.push(false);
-  if(cfg.labels===undefined||i%cfg.labelEvery===0||i===n-1){var t=el('text',{x:X(i),y:H-12,'text-anchor':'middle','font-size':11.5,fill:'#847F77','font-weight':700},s);t.textContent=cfg.xlab(i)}
+  if(cfg.labels===undefined||i%cfg.labelEvery===0||i===n-1){var last=i===n-1;if(last)el('rect',{x:X(i)-17,y:H-8,width:34,height:3,fill:'#FEE500'},s);var t=el('text',{x:X(i),y:H-12,'text-anchor':'middle','font-size':last?14:11.5,fill:last?'#0A0A0A':'#847F77','font-weight':last?900:700},s);t.textContent=cfg.xlab(i)}
  });
  if(cfg.xextra)cfg.xextra.forEach(function(e){var t=el('text',{x:X(e.i),y:H-12,'text-anchor':e.anchor||'middle','font-size':11.5,fill:'#847F77','font-weight':700},s);t.textContent=e.text});
- var marks=(cfg.marks||[]).map(function(m){var t=el('text',{x:X(m.i)+(m.dx||0),y:Y(D1[m.i])-14,'text-anchor':m.anchor||'middle','font-size':14,'font-weight':900,fill:'#0A0A0A',opacity:0},s);t.textContent=m.text;return {t:t,i:m.i}});
+ var marks=(cfg.marks||[]).map(function(m){var t=el('text',{x:X(m.i)+(m.dx||0),y:Y(D1[m.i])-14,'text-anchor':m.anchor||'middle','font-size':(m.i===D1.length-1?19:14),'font-weight':900,fill:'#0A0A0A',opacity:0},s);t.textContent=m.text;return {t:t,i:m.i}});
  var note=cfg.note?(function(){var t=el('text',{x:X(N-1),y:Tp+ch-10,'text-anchor':'end','font-size':11.5,fill:'#847F77','font-weight':700,opacity:0},s);t.textContent=cfg.note;return t})():null;
  var sdot=el('circle',{cx:0,cy:0,r:0,fill:'#FEE500',stroke:'#0A0A0A','stroke-width':2.5},s);
+ var ring=el('circle',{cx:X(n-1),cy:Y(D1[n-1]),r:0,fill:'none',stroke:'#0A0A0A','stroke-width':2.2,opacity:0},s),rs=new S(0).tune(60,.8);sps.push(rs);
  var dx=new S(X(0)).tune(300,.85),dy=new S(Y(D1[0])).tune(300,.85),dop=new S(0).tune(300,1);sps.push(dx,dy,dop);
  var comp=new Comp(sps,function(){
   var p=cl(prog.x,0,1);
   ln.style.strokeDashoffset=(len*(1-p)).toFixed(1);
   crect.setAttribute('width',(L+(X(n-1)-L)*p+2).toFixed(1));
   D1.forEach(function(_,i){
-   if(!shown[i]&&p>=i/(n-1)-.001&&prog.t===1){shown[i]=true;pop[i].go(1)}
-   var big=i===cfg.peak||i===n-1;dots[i].setAttribute('r',Math.max(0,pop[i].x*(big?6:4)).toFixed(2));
+   if(!shown[i]&&p>=i/(n-1)-.001&&prog.t===1){shown[i]=true;pop[i].go(1);if(i===n-1)setTimeout(function(){rs.go(1);comp.kick()},reduce?0:260)}
+   var big=i===cfg.peak||i===n-1;dots[i].setAttribute('r',Math.max(0,pop[i].x*(i===n-1?8:big?6:4)).toFixed(2));
   });
   marks.forEach(function(m){m.t.setAttribute('opacity',cl(pop[m.i].x,0,1))});
+  band.setAttribute('fill-opacity',(.42*cl(pop[n-1].x,0,1)).toFixed(3));
+  ring.setAttribute('r',(9+20*rs.x).toFixed(2));ring.setAttribute('opacity',(cl(rs.x>0?1-rs.x:0,0,1)*.85).toFixed(3));
   if(note)note.setAttribute('opacity',cl(pop[n-1].x,0,1));
   vline.setAttribute('x1',dx.x);vline.setAttribute('x2',dx.x);vline.setAttribute('opacity',cl(dop.x,0,1)*.6);
   sdot.setAttribute('cx',dx.x);sdot.setAttribute('cy',dy.x);sdot.setAttribute('r',Math.max(0,8*dop.x).toFixed(2));
@@ -703,7 +780,7 @@ function line(cfg){
  });
  s.addEventListener('mouseleave',function(){dop.go(0);comp.kick();T.hide()});
  function intro(){prog.go(1);comp.kick()}
- replays[cfg.rp]=function(){prog.snap(0);pop.forEach(function(q){q.snap(0)});shown=shown.map(function(){return false});dop.snap(0);comp.render();intro()};
+ replays[cfg.rp]=function(){prog.snap(0);pop.forEach(function(q){q.snap(0)});shown=shown.map(function(){return false});dop.snap(0);rs.snap(0);comp.render();intro()};
  comp.render();
  onView(s,intro,.35);
 }
@@ -715,7 +792,7 @@ function sec(id,cls,inner){H.push('<section id="'+id+'"'+(cls?' class="'+cls+'"'
 function ul(a){return '<ul class="chk">'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
 function card(h,a,cls){return '<div class="card rv'+(cls?' '+cls:'')+'"><h4>'+h+'</h4>'+ul(a)+'</div>'}
 function kick(t){return '<span class="kicker">'+t+'</span>'}
-function head(k,t,lead){return kick(k)+'<h2 class="title">'+t+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'')}
+function head(k,t,lead){return kick(k)+((/^0[23] /.test(k))?'<b class="nbadge rv">11월</b>':'')+'<h2 class="title">'+t+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'')}
 var MN=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'];
 
 /* 표: 앞쪽 같은 칸은 세로로 합쳐요 */
@@ -729,13 +806,18 @@ function mkTable(headCells,rows,o){
     if(!cls&&(item==='소계'||item==='합계'||r.cells[0]==='총 인원'))cls=(r.cells[0]==='총 인원')?'sum':'sub';
     if(!cls&&item==='누적')cls='acc';
     h+='<tr class="'+cls+'">';
+    var isTot=(r.cells[0]==='총 인원'),nc1=(o.nc||1);
     r.cells.forEach(function(c,ci){
+      if(isTot&&ci<=nc1){
+        if(ci===0)h+='<td class="tot" colspan="'+(nc1+1)+'"><b>'+c+'</b></td>';
+        return;
+      }
       if(ci<merge){
         if(c===''&&ri>0)return;
         var span=1;for(var k=ri+1;k<rows.length&&rows[k].cells[ci]==='';k++)span++;
-        h+='<td'+(span>1?' rowspan="'+span+'"':'')+'><b>'+c+'</b></td>';
+        h+='<td class="cat"'+(span>1?' rowspan="'+span+'"':'')+'><b>'+c+'</b></td>';
       }else{
-        h+='<td class="'+((ci>=(o.nc||1))&&!r.left?'r':'')+((o.nov!=null&&ci===o.nov)?' nov':'')+'">'+c+'</td>';
+        h+='<td class="'+((ci>=(o.nc||1))&&!r.left?'r':'')+((o.nov!=null&&ci===o.nov)?' nov':'')+(ci===merge?' it':'')+'">'+c+'</td>';
       }
     });
     h+='</tr>';
@@ -766,7 +848,7 @@ sec('contents','alt',kick('Contents')+'<div class="toc">'+
 
 /* 3 인력 1: 팀 구성, 장애 유형 */
 var DIS=[['발달',14],['정신',2],['청각',2],['지체',1],['심장',1],['간',1],['뇌병변',1]];
-sec('people','',head('01 인력 현황','스낵&amp;가든팀 인력 현황')+
+sec('people','',head('01 인력 현황','스낵&amp;가든사업팀')+
  '<div class="ppl2"><div class="card rv"><h3 class="sm">서비스별</h3><div class="org">'+
  '<div class="ot-root"><b data-to="35">35<small>명</small></b><span>스낵 &amp; 가든사업팀</span></div>'+
  '<div class="ot-kids">'+
@@ -795,10 +877,10 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
   prow(['','VX 총무지원','장애',2,2,2,'','']),prow(['','','비장애',1,1,1,'','']),
   prow(['총 인원','','','',5,'4MM','',''])],{nc:3,merge:2})+
  '</table></div></div></div>'+
- '<div class="sub-h rv"><h3>인원 특이현황</h3></div><div class="three rv">'+
- '<div class="card"><h4>가드너</h4>'+ul(['단기 가드너 에드윈 : 11/2 계약 종료'])+'</div>'+
- '<div class="card"><h4>스낵</h4>'+ul(['아셀라 퇴직 8h 대체 채용 완료 → 리스 11/16 입사 (수습 중)'])+'</div>'+
- '<div class="card"><h4>스낵</h4>'+ul(['페스 퇴직 4h 대체 채용 완료 → 헤나 11/23 입사 (수습 중)'])+'</div></div>');
+ '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="spec-row rv">'+
+ '<div class="spec"><span class="tg">가드너</span><p>단기 가드너 <b>에드윈</b> : 11/2 계약 종료</p></div>'+
+ '<div class="spec"><span class="tg">스낵</span><p><b>아셀라</b> 퇴직 8h 대체 채용 완료 <i class="ar">→</i> <b>리스</b> 11/16 입사 (수습 중)</p></div>'+
+ '<div class="spec"><span class="tg">스낵</span><p><b>페스</b> 퇴직 4h 대체 채용 완료 <i class="ar">→</i> <b>헤나</b> 11/23 입사 (수습 중)</p></div></div>');
 
 /* ===== 운영 현황 공통 조각 ===== */
 function lineCard(id,title,unit){return '<div class="card rv"><div class="bar-head"><h3 style="font-size:18px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 520 280" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
@@ -998,10 +1080,11 @@ function bars(o){
  var segs=[],ops=[],rects=[],labs=[],groups=[],nov=[];
  MN.forEach(function(m,i){
   var g=el('g',{tabindex:0},s),cur=i==10;groups.push(g);
-  segs.push([0,1,2].map(function(){var q=new S(0).tune(150,.78);sps.push(q);return q}));
+  if(cur)el('rect',{x:L+i*bw+3,y:Tp-8,width:bw-6,height:ch+8+B-12,rx:12,fill:'#FEE500','fill-opacity':.4},g);
+  segs.push([0,1,2].map(function(){var q=new S(0).tune(cur?105:150,cur?.6:.78);sps.push(q);return q}));
   var op=new S(1).tune(260,.9);ops.push(op);sps.push(op);
   rects.push(cols.map(function(c){return el('rect',{x:L+i*bw+bw*.16,width:bw*.68,height:0,y:Tp+ch,fill:c,stroke:c=='#FEE500'?'#0A0A0A':'none','stroke-width':1},g)}));
-  labs.push(el('text',{x:L+i*bw+bw/2,y:Tp+ch,'text-anchor':'middle','font-size':cur?15:12.5,'font-weight':cur?900:700,fill:'#0A0A0A'},g));
+  labs.push(el('text',{x:L+i*bw+bw/2,y:Tp+ch,'text-anchor':'middle','font-size':cur?19:12.5,'font-weight':cur?900:700,fill:'#0A0A0A'},g));
   var lb=el('text',{x:L+i*bw+bw/2,y:Ht-12,'text-anchor':'middle','font-size':13,'font-weight':cur?900:700,fill:cur?'#0A0A0A':'#847F77'},g);lb.textContent=m;
   if(cur)el('rect',{x:L+i*bw+bw*.16-2,y:Ht-B+2,width:bw*.68+4,height:3,fill:'#FEE500'},g);
   var hit=el('rect',{x:L+i*bw,y:0,width:bw,height:Ht-B,fill:'transparent'},g);
@@ -1014,7 +1097,7 @@ function bars(o){
   hit.addEventListener('mouseleave',function(){hover=-1;focus();T.hide()});
  });
  [0,1,2].forEach(function(j){nov.push(el('text',{x:L+10*bw+bw/2,y:0,'text-anchor':'middle','font-size':11,'font-weight':900,fill:j===0?'#fff':'#0A0A0A','pointer-events':'none'},groups[10]))});
- function focus(){ops.forEach(function(op,i){op.go(hover<0||hover===i?1:.3)});comp.kick()}
+ function focus(){ops.forEach(function(op,i){op.go(hover<0?(i===10?1:.55):(hover===i?1:.3))});comp.kick()}
  var comp=new Comp(sps,function(){
   var m=Math.max(1,mx.x);
   gl.forEach(function(t,k){t.textContent=fmt(Math.round(m*k/4/100)*100)});
@@ -1033,8 +1116,8 @@ function bars(o){
   comp.kick();
  }
  tabs($('#tabs-'+id),function(i){mode=i;targets(26);$$('#chips-'+id+' span').forEach(function(c){c.classList.toggle('dim',i!==0&&+c.dataset.k!==i-1)})});
- function intro(){targets(55)}
- replays['bars-'+id]=function(){segs.forEach(function(a){a.forEach(function(q){q.snap(0)})});mx.snap(nice(Math.max.apply(null,o.sub)));comp.render();intro()};
+ function intro(){targets(55);setTimeout(function(){hover=-1;focus()},reduce?0:1500)}
+ replays['bars-'+id]=function(){ops.forEach(function(op){op.snap(1)});segs.forEach(function(a){a.forEach(function(q){q.snap(0)})});mx.snap(nice(Math.max.apply(null,o.sub)));comp.render();intro()};
  comp.render();
  onView(s,intro,.3);
 }
@@ -1065,6 +1148,22 @@ function mk(cfg,labFn){cfg.tipHtml=function(i){return '<b>'+labFn(i)+' '+NUM(cfg
  mk({svg:'#ln-ramen2',box:'#cb-ln-ramen2',tip:'#tip-ln-ramen2',rp:'ln-ramen2',N:11,max:2000,ticks:[0,500,1000,1500,2000],data:DATA.ramen.sales,area:true,peak:7,labelEvery:1,marks:[{i:6,text:'1,557'},{i:10,text:'1,505',dx:-6,anchor:'end'}]},function(i){return MN[i]});
 })();
 
+
+/* ===== 11월이 돋보이게: 표의 11월 열이 위에서 아래로 차례로 켜지며 숫자가 올라가요 ===== */
+$$('.tbl.fin').forEach(function(tb){
+ var cells=$$('td.nov',tb),th=$('th.nov',tb),cache=cells.map(function(c){return c.textContent});
+ if(!reduce)cells.forEach(function(c){c.classList.add('npre')});
+ onView(tb,function(){
+  if(th)th.classList.add('npop');
+  cells.forEach(function(c,i){
+   setTimeout(function(){
+    c.classList.remove('npre');c.classList.add('nin');
+    var v=parseInt(cache[i].replace(/,/g,''),10);
+    if(!isNaN(v)&&v>0&&!reduce){var r=roller(c,v,{unit:'',k:50,fmt:function(x){return fmt(Math.round(x))}});r.go()}
+   },reduce?0:350+i*75);
+  });
+ },.4);
+});
 /* ===== 식물 이슈: 막대, 기둥 스프링 ===== */
 (function(){
  var hb=$('#hb'),P=[['깍지벌레',11],['뿌리파리',5],['총채벌레',2],['응애',2]];
@@ -1220,7 +1319,7 @@ addEventListener('scroll',lit,{passive:true});lit();
   /* 모양의 상태: 버튼, 로더, 체크, 아일랜드, 탭 카드, 차트 카드, 명령 팔레트, 토스트, 다시 버튼 */
   var BK=[0,0,0],WH=[255,255,255],YE=[254,229,0];
   function K(t,w,h,r,c,bd){return {t:t,w:w,h:h,r:r,R:c[0],G:c[1],B:c[2],bd:bd||0}}
-  var KEYS=[K(0,240,68,34,BK),K(1.4,68,68,34,BK),K(2.3,68,68,34,YE),K(3.2,460,76,38,BK),K(5.0,600,300,28,WH,1),K(9.0,600,320,28,WH,1),K(12.0,600,340,24,WH,1),K(14.0,400,64,32,BK),K(15.2,240,68,34,BK)];
+  var KEYS=[K(0,290,68,34,BK),K(1.4,68,68,34,BK),K(2.3,68,68,34,YE),K(3.2,460,76,38,BK),K(5.0,600,300,28,WH,1),K(9.0,600,320,28,WH,1),K(12.0,600,340,24,WH,1),K(14.0,400,64,32,BK),K(15.2,290,68,34,BK)];
   var STARTS=[0,1.4,2.3,3.2,5.0,9.0,12.0,14.0],ENDS=[1.4,2.3,3.2,5.0,9.0,12.0,14.0,15.2];
 
   /* 커서 경로 */
@@ -1231,7 +1330,7 @@ addEventListener('scroll',lit,{passive:true});lit();
   var NAMES=['button','loader','check','island','tabs','chart','palette','toast'];
   var LAY=[];
   function layer(w,h,html){var d=document.createElement('div');d.className='mo-l';d.style.width=w+'px';d.style.height=h+'px';d.innerHTML=html;shape.appendChild(d);LAY.push(d);return d}
-  layer(240,68,'<div class="m-btn"><span>우리 팀 소개</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>');
+  layer(290,68,'<div class="m-btn"><span>스낵&amp;가든사업팀</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>');
   layer(68,68,'<svg id="moSpin" viewBox="0 0 40 40" width="40" height="40" style="position:absolute;left:14px;top:14px" fill="none" stroke-linecap="round" stroke-width="4"><circle cx="20" cy="20" r="15" stroke="rgba(255,255,255,.22)"/><path d="M20 5a15 15 0 0 1 15 15" stroke="#fff"/></svg>');
   layer(68,68,'<svg viewBox="0 0 40 40" width="40" height="40" style="position:absolute;left:14px;top:14px" fill="none" stroke="#0A0A0A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path id="moChk" d="M10 21l7 7 13-15" stroke-dasharray="40" stroke-dashoffset="40"/></svg>');
   layer(460,76,'<div class="m-isl"><span>스낵 &amp; 가든사업팀</span><b><em id="moN">0</em><i>명</i></b></div>');
