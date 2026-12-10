@@ -860,6 +860,10 @@ body.presenting .grid-2,body.presenting .grid-3,body.presenting .cf,body.present
 @media(prefers-reduced-motion:reduce){.btn,.rp,.card{transition:none!important}.btn:hover,.rp:hover,.btn:active,.rp:active{transform:none!important}}
 /* 숫자 표: 줄 간격을 조금 줄여 글씨를 더 크게 */
 body.presenting .tbl.fin th,body.presenting .tbl.fin td{padding-top:4px!important;padding-bottom:4px!important}
+/* 구운란 카드: 글은 왼쪽, 사진은 오른쪽 */
+.card.stat.egg{flex-direction:row!important;align-items:center;justify-content:space-between;gap:28px}
+.card.stat.egg .egg-t{flex:1 1 auto}
+.card.stat.egg img{width:150px;max-width:34%;height:auto;border-radius:16px;margin:0;flex:0 0 auto;object-fit:cover}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1302,12 +1306,12 @@ function reqInit(k){
 }
 
 /* ===== 업무 공유 ===== */
-sec('w-ora','',head('03 업무 공유 – 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>11월 주요 대응 실적</h3></div>'+
+sec('w-ora','',head('03 업무 공유 – 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
  '<div class="work-grid two rv">'+
  card('1. 오아시스 큐레이션',['11월 신규 품목 진열 및 대체품 운영','빼빼로데이 이벤트 진행','7A, 8A 라이언 설비 이슈 2건 확인'])+
  card('1. 품질 이슈 및 보상',['하늘보리 이취: 49,973원 차감','구운란 곰팡이: 비타민C 젤리 1,120개 보상(201.6만원)','품질 이슈 2개 품목 변경'])+
  card('2. 공동체 스낵바 제안',['KEP 음료 진열 및 운영안 협의','스낵바와 카페 연계 운영 수정안 11/23 송부','총무지원 업무 제안 범위 추가'])+
- '<div class="card rv stat"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div></div>');
+ '<div class="card rv stat egg"><div class="egg-t"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div><img src="/report/review-2026-11-snack-garden/img/egg.png" alt="냉장 진열대에 놓인 구운란" width="182" height="232" loading="lazy"></div></div>');
 sec('w-ora3','alt',head('03 업무 공유 – 오아시스&amp;라면존','2. 라면존 프로모션 및 설비 관리')+
  '<div class="wo rv"><div class="card"><h4>11월 주요 대응 실적</h4>'+ul(['무파마탕면 프로모션 운영(11/3~)','11/6 라면기기 컨트롤보드 교체(미청구)','11/27 라면 조리기 고장, 12/3 수리 완료','포충기 교체 완료'])+'</div>'+
  '<figure class="poster"><img src="/report/review-2026-11-snack-garden/img/mupama.png" alt="무파마탕면 프로모션 안내 이미지" width="529" height="393" loading="lazy"><figcaption>무파마탕면 프로모션 운영(11/3~)</figcaption></figure></div>');
