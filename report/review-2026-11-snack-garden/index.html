@@ -1092,6 +1092,55 @@ body.presenting .edu-more{grid-template-columns:fit-content(760px)!important;jus
 /* 이슈사항: 장소 문구가 '맞은편 화단'에서 끊기지 않도록 */
 #work3 .iss{grid-template-columns:210px 1fr!important}
 #work3 .iss .where .nw{white-space:nowrap}
+/* 월평균/11월/평균 대비 요약: 노랑 대신 모두 흰색, 글씨 더 작게 */
+.th-row .avgc .ac-p,.th-row .avgc .ac-p.dn{background:#fff}
+.th-row .avgc>div{padding:5px 14px;gap:6px}
+.th-row .avgc span{font-size:12px}
+.th-row .avgc b{font-size:16px}
+.th-row .avgc b small{font-size:10px;margin-left:2px}
+/* 16페이지(조경 정기 운영): 가로를 넓게 쓰고 자료 송부는 한 줄 배너 */
+body.presenting #w-g1 .wg1{grid-template-columns:1fr 1fr!important;justify-content:stretch!important;gap:22px!important}
+body.presenting #w-g1 .wg1 .card{width:auto!important}
+#w-g1 .wg1 .card h4{font-size:26px}
+#w-g1 .wg1 .card li{font-size:23px}
+#w-g1 .wg1 .card.ann{display:flex!important;flex-direction:row;align-items:center;gap:44px;padding-top:20px;padding-bottom:20px}
+#w-g1 .wg1 .card.ann h4{flex:1 1 auto;margin:0;font-size:30px}
+#w-g1 .wg1 .card.ann .annvid{flex:0 0 auto;width:520px;max-width:520px!important;margin:0}
+/* 보고서 팝업 */
+#rpop{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .22s ease,visibility 0s linear .22s}
+#rpop.on{visibility:visible;opacity:1;transition:opacity .22s ease}
+#rpop .rp-back{position:absolute;inset:0;background:rgba(10,10,10,.55);backdrop-filter:blur(3px)}
+#rpop .rp-card{position:relative;width:min(1180px,86vw);height:min(86vh,860px);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.4);display:flex;flex-direction:column;transform:translateY(18px) scale(.97);transition:transform .32s cubic-bezier(.23,1,.32,1)}
+#rpop.on .rp-card{transform:none}
+#rpop .rp-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 14px 24px;background:#0A0A0A;color:#fff;font-size:17px}
+#rpop .rp-bar b{font-weight:900}
+#rpop .rp-x{border:0;background:#FEE500;color:#0A0A0A;font:800 15px/1 inherit;font-family:inherit;padding:10px 18px;border-radius:99px;cursor:pointer}
+#rpop .rp-fr{flex:1;width:100%;border:0;background:#fff}
+html.rp-lock,html.rp-lock body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#rpop,#rpop .rp-card{transition:none}}
+/* 16페이지 폭 제한 */
+body.presenting #w-g1 .wrap{max-width:1500px!important;margin-left:auto!important;margin-right:auto!important}
+/* 마지막 페이지: 영상 조금 작게, 노란 박스는 라임색 */
+.endvid{width:min(100%,calc(100svh - 300px),640px)!important;margin-top:24px!important}
+#end .endsnd,#end .btns .btn{background:#C6F432!important;color:#0A0A0A!important}
+#end .btns .btn:hover{background:#d4ff4a!important}
+/* 1페이지: 스낵 & 가든 사업팀 줄은 한 단계 작게 */
+.hero h1 em{font-size:.74em;white-space:nowrap}
+/* 다시 보기 버튼 모두 숨김 */
+button.rp,.rp[data-rp],.bar-head .rp{display:none!important}
+/* 16페이지 A안: 네모 3칸 한 줄 */
+body.presenting #w-g1 .wrap{max-width:1560px!important}
+body.presenting #w-g1 .wg1{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:22px!important}
+#w-g1 .wg1 .card.ann{grid-column:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:26px 28px!important}
+#w-g1 .wg1 .card.ann h4{font-size:26px;margin:0 0 12px}
+#w-g1 .wg1 .card.ann .annvid{width:100%!important;max-width:none!important;flex:0 0 auto;margin:6px 0 0}
+#w-g1 .wg1 .card{display:flex;flex-direction:column}
+#w-g1 .wg1 .card .pic-row{margin-top:auto;padding-top:12px}
+#w-g1 .wg1 .card .pic-row img{width:100%;height:150px;object-fit:cover}
+#w-g1 .wg1 .card.ann{justify-content:flex-start!important}
+#w-g1 .wg1 .card.ann .annvid{margin:6px 0 0!important}
+#w-g1 .wg1 .card.ann h4{flex:0 0 auto!important}
+#w-g1 .wg1 .card.ann .annvid{flex:1 1 auto!important;aspect-ratio:auto!important;min-height:230px}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1355,7 +1404,7 @@ function mrow(cat,item,vals,extra){var c=[cat,item].concat(vals.map(NUM));if(ext
 /* ===== 슬라이드 만들기 ===== */
 /* 1 표지 */
 H.push('<section class="hero" id="top"><div class="hero-bg" aria-hidden="true"><span class="hero-big">11</span></div>'+
- '<div class="wrap"><span class="tag">Linkagelab 2026.11</span><h1>링키지랩 월간 <span class="rv-w">리뷰<span class="pc-wrap" aria-hidden="true"><img class="pc-img" src="/report/review-2026-11-snack-garden/img/popcorn.png" alt="" width="320" height="254"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><i class="k k5"></i><i class="k k6"></i><i class="k k7"></i><i class="k k8"></i><i class="k k9"></i><i class="k k10"></i></span></span><br><em>스낵 &amp; 가든</em></h1>'+
+ '<div class="wrap"><span class="tag">Linkagelab 2026.11</span><h1>링키지랩 월간 <span class="rv-w">리뷰<span class="pc-wrap" aria-hidden="true"><img class="pc-img" src="/report/review-2026-11-snack-garden/img/popcorn.png" alt="" width="320" height="254"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><i class="k k5"></i><i class="k k6"></i><i class="k k7"></i><i class="k k8"></i><i class="k k9"></i><i class="k k10"></i></span></span><br><em>스낵 &amp; 가든 사업팀</em></h1>'+
  '<p class="sub">링키지랩 복지 서비스 월간 리뷰</p>'+
  '<div class="chips"><span>오아시스</span><span>라면존</span><span>조경</span><span>총무지원</span></div></div></section>');
 
@@ -1578,10 +1627,10 @@ sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<di
   '</div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','연간 계획 및 리뷰 자료 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
   '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div>'+
- '<div class="card ann"><h4>26년 리뷰, 27년 계획 자료 송부</h4><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
+ '<div class="card ann"><h4>3. 26년 리뷰, 27년 계획 자료 송부</h4><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
 sec('w-g1b','alt',head('03 업무 공유 - 조경관리','주요 대응 실적')+
  '<div class="cg rv"><div class="card cg-card"><div class="cg-hd"><b>카카오게임즈</b><em>11월 운영비 1,945천원 ▼1.8%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg1.jpg" alt="콩고 11/16 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg2.jpg" alt="콩고 11/16 교체 후" loading="lazy"><i>교체 후</i><figcaption>콩고 11/16</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg3.jpg" alt="산세베리아 11/17 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg4.jpg" alt="산세베리아 11/17 교체 후" loading="lazy"><i>교체 후</i><figcaption>산세베리아 11/17</figcaption></figure></div></div><p class="cg-one">임원실 화분 이동 및 상태 확인</p></div><div class="card cg-card"><div class="cg-hd"><b>카카오모빌리티</b><em>11월 운영비 2,870천원 ▼0.7%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg1.jpg" alt="후마타고사리 11/3 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg2.jpg" alt="후마타고사리 11/3 교체 후" loading="lazy"><i>교체 후</i><figcaption>후마타고사리 11/3</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg3.jpg" alt="뱅갈고무나무 11/9 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg4.jpg" alt="뱅갈고무나무 11/9 교체 후" loading="lazy"><i>교체 후</i><figcaption>뱅갈고무나무 11/9</figcaption></figure></div></div><p class="cg-one">아레카야자 7포트 보식(11/16~20), 잔여 식재 검토</p></div><div class="cg-tb"><div class="cg-th"><span></span><span>카카오게임즈</span><span>카카오모빌리티</span></div><div class="cg-tr"><b>식물 교체</b><span>3건 (수종 변경 0건)</span><span>24건 (수종 변경 6건)</span></div><div class="cg-tr"><b>식물 이슈</b><span>4건, 해결 4, 진행 0</span><span>29건, 해결 29, 진행 0</span></div><div class="cg-tr"><b>관리 기록</b><span>19건 (관리한 날 19 / 21일)</span><span>29건 (8·9·13층)</span></div><div class="cg-tr"><b>현장 사진</b><span>62장</span><span>85장</span></div><div class="cg-tr"><b>VOC</b><span>0건</span><span>0건</span></div></div></div>');
-sec('work1b','alt',head('03 업무 공유 - 조경관리','스낵&amp;가드너 교육')+
+sec('work1b','alt',head('03 업무 공유 - 조경관리','크루 교육')+
  '<div class="edu-rail rv" id="eduRail"><div class="er-line"><i id="erProg"></i></div>'+
  '<img class="er-cart" id="erCart" src="/report/review-2026-11-snack-garden/img/cart.png" alt="" aria-hidden="true" width="168" height="190">'+
  [['11/27','MSDS 교육','진행'],['11/27','서비스마인드 교육','진행'],['12/7','법정의무교육','이수 완료']].map(function(e){return '<div class="er-stop"><i class="er-dot"></i><small>'+e[0]+'</small><b>'+e[1]+'</b><span>'+e[2]+'</span></div>'}).join('')+'</div>'+
@@ -1762,6 +1811,33 @@ $$('.tbl.fin').forEach(function(tb){
   else{v.pause()}
  })},{threshold:.5}).observe(v);
  b.addEventListener('click',function(e){e.stopPropagation();want=v.muted;v.muted=!want;label();if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+})();
+/* 보고서 보기: 새 탭 대신 팝업(iframe)으로 */
+(function(){
+var box=null,fr=null,last=null;
+function build(){
+ box=document.createElement('div');box.id='rpop';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','담배꽁초 발견 보고서');
+ box.innerHTML='<div class="rp-back" data-close="1"></div><div class="rp-card"><div class="rp-bar"><b>담배꽁초 발견 보고서</b><button type="button" class="rp-x" data-close="1" aria-label="닫기">닫기 ✕</button></div><iframe class="rp-fr" title="담배꽁초 발견 보고서" loading="lazy"></iframe></div>';
+ document.body.appendChild(box);fr=box.querySelector('iframe');
+ box.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close()});
+}
+function open(href,from){
+ if(!box)build();
+ last=from||null;fr.src=href;
+ box.classList.add('on');document.documentElement.classList.add('rp-lock');
+ var x=box.querySelector('.rp-x');setTimeout(function(){x.focus()},60);
+}
+function close(){
+ if(!box)return;box.classList.remove('on');document.documentElement.classList.remove('rp-lock');
+ setTimeout(function(){if(!box.classList.contains('on'))fr.src='about:blank'},260);
+ if(last&&last.focus)last.focus();
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a.btn.go[href$="/report/cigarette/"]');
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();open(a.getAttribute('href'),a);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box&&box.classList.contains('on')){e.stopPropagation();close()}},true);
 })();
 
 /* ===== 교육: 카트를 끄는 캐릭터가 이동하다 멈추면, 그 교육 글씨가 아래로 눌렸다 되돌아와요 ===== */
