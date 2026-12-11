@@ -726,7 +726,7 @@ body.presenting .intro-w .wrap{max-width:1040px!important}
 body.presenting .hero .wrap{max-width:1380px!important}
 
 /* 마지막 장 영상 */
-.endvid{position:relative;width:min(100%,calc((100svh - 250px) * 1.7778),1120px);margin:46px auto 0;border-radius:var(--r-lg);overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1.5px #2A2A2E}
+.endvid{position:relative;width:min(100%,calc(100svh - 230px),820px);margin:30px auto 0;border-radius:var(--r-lg);overflow:hidden;background:#000;aspect-ratio:1/1;box-shadow:0 0 0 1.5px #2A2A2E}
 .endvid video{width:100%;height:100%;display:block;object-fit:cover}
 .endsnd{position:absolute;right:14px;bottom:14px;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#FEE500;color:#0A0A0A;font:800 14px/1 var(--font);cursor:pointer;transition:transform .2s var(--spring)}
 .endsnd:hover{transform:translateY(-2px)}.endsnd:active{transform:scale(.96)}
@@ -1056,6 +1056,20 @@ body.presenting .work-grid,body.presenting .ppl3,body.presenting .ana,body.prese
 #people2 .ppl3{align-items:start!important}
 .mvg .why{display:flex;flex-direction:column}
 .mvg .why>ul{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
+/* 판교, 제주 표: 왼쪽 열을 좁혀 표에 가로 폭을 더 주고 숫자를 키움 */
+#oasis .mvg,#jeju .mvg{grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr)!important}
+#oasis .mvt td,#oasis .mvt th,#jeju .mvt td,#jeju .mvt th{padding-top:.55em;padding-bottom:.55em}
+/* 가드너 교육: 타임라인 아래 가운데에 MSDS 자료를 크게 */
+body.presenting .edu-more{grid-template-columns:fit-content(760px)!important;justify-content:center!important;margin-top:18px!important}
+.msds{flex-direction:column!important;align-items:center!important;text-align:center;padding:16px!important;gap:10px}
+.msds img{width:640px!important;max-width:100%;height:auto!important;border-radius:14px}
+.msds .sm{font-size:22px!important;font-weight:900}
+/* 1페이지: 팝콘 캐릭터를 작게, 제목 위에 */
+.hero-logo.hero-pop{width:clamp(96px,8vw,132px);margin:14px 0 6px}
+.hero .rv-w{position:relative;display:inline-block}
+.hero .rv-w .hero-logo.hero-pop{position:absolute;left:50%;bottom:100%;margin:0 0 -6px -.7em;width:clamp(86px,7vw,118px);transform-origin:50% 100%}
+#plants .cigp li .ln{display:inline}
+#plants .cigp .days span{background:#fff!important;border:1.5px solid #d9d4c8}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1319,7 +1333,7 @@ function mrow(cat,item,vals,extra){var c=[cat,item].concat(vals.map(NUM));if(ext
 /* ===== 슬라이드 만들기 ===== */
 /* 1 표지 */
 H.push('<section class="hero" id="top"><div class="hero-bg" aria-hidden="true"><span class="hero-big">11</span></div>'+
- '<div class="wrap"><img class="hero-logo" src="/report/review-2026-11-snack-garden/img/logo-arc.png" alt="LINKAGE LAB 로고" width="450" height="175"><span class="tag">Linkagelab 2026.11</span><h1>링키지랩 월간 리뷰<br><em>스낵 &amp; 가든</em></h1>'+
+ '<div class="wrap"><span class="tag">Linkagelab 2026.11</span><h1>링키지랩 월간 <span class="rv-w">리뷰<img class="hero-logo hero-pop" src="/report/review-2026-11-snack-garden/img/popcorn.png" alt="" aria-hidden="true" width="320" height="254"></span><br><em>스낵 &amp; 가든</em></h1>'+
  '<p class="sub">링키지랩 복지 서비스 월간 리뷰</p>'+
  '<div class="chips"><span>오아시스</span><span>라면존</span><span>조경</span><span>총무지원</span></div></div></section>');
 
@@ -1331,11 +1345,6 @@ sec('intro','intro-w',
  '<div class="mo-cursor" id="moCur"><svg viewBox="0 0 26 26" width="26" height="26"><path d="M3 2l17 8.2-7.2 2.2-2.4 7.4z" fill="#0A0A0A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div></div>'+
  '<div class="mo-dots" id="moDots" aria-hidden="true"></div>');
 /* 2 목차 */
-sec('contents','alt',kick('Contents')+'<div class="toc">'+
- '<a href="#people" data-goto="people"><i>01</i><b>인력 현황</b><ul><li>고용 유형 및 서비스별 인력 현황</li><li>장애 구성 비율</li></ul></a>'+
- '<a href="#oasis" data-goto="oasis"><i>02</i><b>운영 현황</b><ul><li>오아시스 매입 및 청구 현황</li><li>라면존 매입 및 청구 현황</li><li>가든관리 매입 및 청구 현황</li><li>총무지원 운영 현황</li></ul></a>'+
- '<a href="#w-ora" data-goto="w-ora"><i>03</i><b>업무 공유</b><ul><li>서비스별 11월 실적과 12월 업무 계획</li><li>주요 이슈 및 후속 조치 공유</li></ul></a></div>');
-
 /* 3 인력 1: 팀 구성, 장애 유형 */
 var DIS=[['발달',14],['정신',2],['청각',2],['지체',1],['심장',1],['간',1],['뇌병변',1]];
 sec('people','',head('01 인력 현황','스낵&amp;가든사업팀')+
@@ -1501,7 +1510,7 @@ var RQ=[
  ['이슈 사항 피드백','어린이집 화단 근처 꽁초 사진 공유, 사이니지 문구 순화안','꽁초 발견 보고서 공유 (10/20~11/20, 7건). 11/19 이후 발견 건이 없어, 지속 모니터링 후 재논의 필요','wait','대기'],
  ['','식물 벌레 발생 약품 교체 이견 없음(MSDS), 배양토 추적 관리','11월 병해충 방제 20건 전건 완료. 반복 구역 배양토 교체, 외부 자문 검토','go','진행 중'],
  ['','조명 교체 작업 내부 사정으로 미진행','12월 내 교체계획 재수립 후 공유 예정. 공유 수령 후 후속 일정 협의','wait','대기'],
- ['운영계획 피드백','동절기 대비 관리, 옥외 수도 중단 예정, 에스원 협의','조경수 보온 작업 11/27 완료, 관수주기 1회 조정. 외부 수도 중단 일정 확인','ok','완료'],
+ ['운영계획 피드백','동절기 대비 관리, 옥외 수도 중단 예정, 에스원 협의','<span style="white-space:nowrap">조경수 보온 작업 11/27 완료, 관수주기 1회 조정. 외부 수도 중단 일정 확인</span>','ok','완료'],
  ['기타 사항','5층 옥외 테라스 경사턱 사이니지 제작용 위치, 예상 이미지','현장 사진, 위치, 예시이미지 공유 완료','ok','완료'],
  ['','SLA 평가기간 변경, 인적분할 연기(27년 2월)에 따른 기준 회신','타 사업부(카페/스낵/헬스키퍼)와 동일 기준으로 진행','ok','완료'],
  ['월례회의 F/U','어린이집 아삭존','12월 수경 식물로 교체','ok','완료']];
@@ -1544,13 +1553,13 @@ sec('w-ora2','alt',head('03 업무 공유 – 오아시스&amp;라면존','12월
 sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
  '<div class="wg1 rv">'+
  '<div class="card"><h4>1. 판교아지트 정기 관리</h4>'+ul(['긴급방제 5건 조치','10층 스킨답서스 500포트 입고 및 보식','식물 이슈 28건 전건 완료(방제 20건)','방제 약품 교체 카카오 확인(MSDS)'])+
-  '<div class="fg-n"><b>500포트</b><span>스킨답서스 입고 및 보식</span></div></div>'+
+  '</div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','연간 계획 및 리뷰 자료 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
   '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div>'+
  '<div class="card ann"><h4>26년 리뷰, 27년 계획 자료 송부</h4><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
 sec('w-g1b','alt',head('03 업무 공유 - 조경관리','주요 대응 실적')+
  '<div class="cg rv"><div class="card cg-card"><div class="cg-hd"><b>카카오게임즈</b><em>11월 운영비 1,945천원 ▼1.8%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg1.jpg" alt="콩고 11/16 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg2.jpg" alt="콩고 11/16 교체 후" loading="lazy"><i>교체 후</i><figcaption>콩고 11/16</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg3.jpg" alt="산세베리아 11/17 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg4.jpg" alt="산세베리아 11/17 교체 후" loading="lazy"><i>교체 후</i><figcaption>산세베리아 11/17</figcaption></figure></div></div><p class="cg-one">임원실 화분 이동 및 상태 확인</p></div><div class="card cg-card"><div class="cg-hd"><b>카카오모빌리티</b><em>11월 운영비 2,870천원 ▼0.7%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg1.jpg" alt="후마타고사리 11/3 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg2.jpg" alt="후마타고사리 11/3 교체 후" loading="lazy"><i>교체 후</i><figcaption>후마타고사리 11/3</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg3.jpg" alt="뱅갈고무나무 11/9 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg4.jpg" alt="뱅갈고무나무 11/9 교체 후" loading="lazy"><i>교체 후</i><figcaption>뱅갈고무나무 11/9</figcaption></figure></div></div><p class="cg-one">아레카야자 7포트 보식(11/16~20), 잔여 식재 검토</p></div><div class="cg-tb"><div class="cg-th"><span></span><span>카카오게임즈</span><span>카카오모빌리티</span></div><div class="cg-tr"><b>식물 교체</b><span>3건 (수종 변경 0건)</span><span>24건 (수종 변경 6건)</span></div><div class="cg-tr"><b>식물 이슈</b><span>4건, 해결 4, 진행 0</span><span>29건, 해결 29, 진행 0</span></div><div class="cg-tr"><b>관리 기록</b><span>19건 (관리한 날 19 / 21일)</span><span>29건 (8·9·13층)</span></div><div class="cg-tr"><b>현장 사진</b><span>62장</span><span>85장</span></div><div class="cg-tr"><b>VOC</b><span>0건</span><span>0건</span></div></div></div>');
-sec('work1b','alt',head('03 업무 공유 - 조경관리','3. 교육')+
+sec('work1b','alt',head('03 업무 공유 - 조경관리','가드너 교육')+
  '<div class="edu-rail rv" id="eduRail"><div class="er-line"><i id="erProg"></i></div>'+
  '<img class="er-cart" id="erCart" src="/report/review-2026-11-snack-garden/img/cart.png" alt="" aria-hidden="true" width="168" height="190">'+
  [['11/13','전지 교육','진행'],['11/27','MSDS 교육','진행'],['11/27','서비스마인드 교육','진행'],['12/7','법정의무교육','이수 완료']].map(function(e){return '<div class="er-stop"><i class="er-dot"></i><small>'+e[0]+'</small><b>'+e[1]+'</b><span>'+e[2]+'</span></div>'}).join('')+'</div>'+
@@ -1558,7 +1567,7 @@ sec('work1b','alt',head('03 업무 공유 - 조경관리','3. 교육')+
  '<div class="card msds"><img src="/report/review-2026-11-snack-garden/img/msds.png" alt="월간알림 11월호 물질안전보건자료 MSDS 및 유해, 위험물질 안전관리 교육 자료" width="412" height="232" loading="lazy"><div><span class="sm">MSDS 교육 (11/27)</span></div></div></div>');
 (function(){var a=STATIC['work3'],b=STATIC['work3b'];var arts=b.slice(b.indexOf('<article'),b.lastIndexOf('</div>\n  </div>\n</section>')>-1?b.lastIndexOf('</div>\n  </div>\n</section>'):b.lastIndexOf('</section>'));
  var m=a.replace('<span>1 / 2</span>','').replace(/<\/div>\s*<\/div>\s*<\/section>\s*$/,arts+'</div></div></section>');H.push(m)})();(function(){var p2=STATIC['plants2'],a=p2.indexOf('<div class="ana rv">'),z=p2.indexOf('<div><h4>구역별 발생</h4>');
- var cig='<div class="cigp"><h4>담배꽁초 발견 기록</h4><ul><li>10/20~11/20 관리 화단 꽁초 <b>7회 발견</b><span class="ln">(13개 이상),</span><span class="ln">전 건 발견 당일 수거</span></li><li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견<span class="ln">(모두 화요일 오전)</span></li><li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul><div class="days"><span><small>11/3 화</small>발견</span><span><small>11/10 화</small>발견</span><span><small>11/17 화</small>발견</span></div><a class="btn go" href="/report/cigarette/" target="_blank" rel="noopener"><span class="lb">담배꽁초 발견 보고서 보기</span> <span class="ar" aria-hidden="true">→</span></a></div>';
+ var cig='<div class="cigp"><h4>담배꽁초 발견 기록</h4><ul><li>10/20~11/20 관리 화단 꽁초 <b>7회 발견</b>(13개 이상), 전 건 발견 당일 수거</li><li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견(모두 화요일 오전)</li><li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul><div class="days"><span><small>11/3 화</small>발견</span><span><small>11/10 화</small>발견</span><span><small>11/17 화</small>발견</span></div><a class="btn go" href="/report/cigarette/" target="_blank" rel="noopener"><span class="lb">보고서 보기</span> <span class="ar" aria-hidden="true">→</span></a></div>';
  var ana=p2.slice(a,z)+cig+'</div>\n';
  var p=STATIC['plants'].replace('조경관리 11월<br>식물 이슈 현황','아지트 가든 11월 식물 이슈 현황').replace(/<\/div>\s*<\/section>\s*$/,ana+'</div></section>');
  H.push(p)})();reqSlide('a','');
@@ -1580,8 +1589,9 @@ sec('w-gen','',head('03 업무 공유 – VX 총무 지원','총무지원 업무
  card('자산실사 및 인수인계',['태블릿 분실 건 추가 확인 및 검토','찰스 → 애셔 업무 인수인계(12/14~)','출입증 및 업무별 대무 체계 점검','2027년 1월 매니저 변경 대비 운영 점검'],'dark')+'</div></div>');
 /* 마무리 */
 H.push('<section class="close dark" id="end"><div class="wrap"><blockquote id="quote" hidden>.</blockquote>'+
- '<div class="endvid" id="endBox"><video id="endVid" src="/report/review-2026-11-snack-garden/img/end.mp4" poster="img/end-poster.jpg" playsinline loop preload="none" aria-label="링키지랩 두두와 페피 모션"></video><button class="endsnd" id="endSnd" type="button" aria-pressed="false">소리 켜기</button></div>'+
+ '<div class="endvid" id="endBox"><video id="endVid" src="/report/review-2026-11-snack-garden/img/company-film.mp4" poster="img/company-film-poster.jpg" playsinline loop preload="none" aria-label="링키지랩 회사 소개 영상"></video><button class="endsnd" id="endSnd" type="button" aria-pressed="false">소리 켜기</button></div>'+
  '<div class="btns"><a class="btn" href="#top" data-goto="top">처음으로 <span aria-hidden="true">↑</span></a></div></div></section>');
+(function(){var mv=['work3','plants','req'],mvH=[];mv.forEach(function(id){for(var i=0;i<H.length;i++){if(new RegExp('^\\s*<section[^>]*\\bid="'+id+'"').test(H[i])){mvH.push(H.splice(i,1)[0]);break}}});for(var j=0;j<H.length;j++){if(/^\s*<section[^>]*\bid="w-g1"/.test(H[j])){Array.prototype.splice.apply(H,[j+1,0].concat(mvH));break}}})();
 $('main').innerHTML=H.join('\n')+Object.keys(POP).map(function(k){return '<template id="pop-'+k+'"><div class="wrap">'+POP[k]+'</div></template>'}).join('');
 reqInit('a');
 
@@ -2096,7 +2106,7 @@ addEventListener('scroll',lit,{passive:true});lit();
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
         ts.push({f:f,need:need,pad:pad,C:C,T:T,wp:wp})}
-      else{var z=1.5;if(sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='w-g1b'||sec.id==='oasis'||sec.id==='work3'||sec.id==='g1'||sec.id==='g2'||sec.id==='g3'||sec.id==='gen'||sec.id==='jeju'||sec.id==='eg'||sec.id==='ramen'||sec.id==='plants'){var lo=.5,hi=1.5;for(var bi=0;bi<9;bi++){var mid=(lo+hi)/2;f.style.setProperty('--z',mid.toFixed(3));if(f.offsetHeight*mid<=vh-160)lo=mid;else hi=mid}z=lo}else for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if((sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='plants'||sec.id==='w-g1b'||sec.id==='oasis'||sec.id==='work3'||sec.id==='g1'||sec.id==='g2'||sec.id==='g3'||sec.id==='gen'||sec.id==='jeju'||sec.id==='eg'||sec.id==='ramen')){f._own=z}else{zs.push(z);su.push(f)}}});
+      else{var z=1.5;if(sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='w-g1b'||sec.id==='oasis'||sec.id==='work3'||sec.id==='g1'||sec.id==='g2'||sec.id==='g3'||sec.id==='gen'||sec.id==='jeju'||sec.id==='eg'||sec.id==='ramen'||sec.id==='plants'){var lo=.5,hi=1.5;for(var bi=0;bi<9;bi++){var mid=(lo+hi)/2;f.style.setProperty('--z',mid.toFixed(3));var okw=true;f.querySelectorAll('table').forEach(function(tb){var sc=tb.parentElement;if(sc&&sc.scrollWidth>sc.clientWidth+1)okw=false});if(f.offsetHeight*mid<=vh-160&&okw)lo=mid;else hi=mid}z=lo}else for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if((sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='plants'||sec.id==='w-g1b'||sec.id==='oasis'||sec.id==='work3'||sec.id==='g1'||sec.id==='g2'||sec.id==='g3'||sec.id==='gen'||sec.id==='jeju'||sec.id==='eg'||sec.id==='ramen')){f._own=z}else{zs.push(z);su.push(f)}}});
     var ZU=Math.min.apply(null,zs.concat([1.5]));for(var k=0;k<6;k++){su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});var w=9;su.forEach(function(f){var q=(vh-160)/(f.offsetHeight*ZU);if(q<w)w=q});if(w>=.99&&w<=1.02)break;ZU=Math.max(.5,Math.min(1.5,ZU*w*.995))}su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});
     
     var fsv=ts.map(function(t){return 20*Math.min((Math.min(vw,1720)-t.pad*ZU-6)/t.need,(vh-168-t.C*ZU)/t.T)});var F=Math.max(15,Math.min(26,Math.min.apply(null,fsv.concat([26]))));ts.forEach(function(t){t.f.style.setProperty('--z',ZU.toFixed(3));t.f.style.setProperty('--tf',(F/ZU).toFixed(2)+'px');t.wp.style.setProperty('max-width',(1720/ZU).toFixed(0)+'px','important');t.wp.style.setProperty('margin-left','auto','important');t.wp.style.setProperty('margin-right','auto','important')});ss.forEach(function(f){if(f._own){f.style.setProperty('--z',Math.min(ZU,f._own).toFixed(3))}});document.body.classList.remove('fitting');
