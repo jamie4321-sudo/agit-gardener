@@ -1032,6 +1032,30 @@ body.presenting .cf{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) max-cont
 #plants .cigp .days span small{font-size:12px;font-weight:700}
 #plants .cigp .btn{display:inline-flex;font-size:15px;padding:9px 16px}
 .chart-box{padding-right:8px}
+/* 빈 공간 줄이기: 조경 비용 흐름의 검은 패널은 열 끝까지 채우고 항목을 고르게 배치 */
+.cm .cf-r>.why{flex:1 1 auto;display:flex;flex-direction:column}
+.cm .cf-r>.why>ul{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;margin:0}
+.cm .cf-r>.flowc{flex:0 0 auto}
+/* EG, 라면존: 표가 짧아서 카드 안이 비지 않게 위(그래프+패널) 아래(표) 구조 */
+#eg .mvg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto}
+#eg .mvl{display:contents!important}
+#eg .mvl>.lc{grid-column:1;grid-row:1}
+#eg .mvl>.why{grid-column:2;grid-row:1}
+#eg .mvt{grid-column:1/-1!important;grid-row:2!important}
+#ramen .mvg{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto}
+#ramen .mvl{display:contents!important}
+#ramen .mvl>.lc:nth-child(1){grid-column:1;grid-row:1}
+#ramen .mvl>.lc:nth-child(2){grid-column:2;grid-row:1}
+#ramen .mvl>.why{grid-column:3;grid-row:1}
+#ramen .mvt{grid-column:1/-1!important;grid-row:2!important}
+/* 제주: 표 카드가 남는 높이를 늘리지 않고 내용 높이로 */
+#jeju .mvt{align-self:start}
+/* 카드 안쪽 빈 공간 없애기: 카드는 내용 높이로 */
+body.presenting .work-grid,body.presenting .ppl3,body.presenting .ana,body.presenting .wg1{align-items:start!important}
+#plants .ana{align-items:start}
+#people2 .ppl3{align-items:start!important}
+.mvg .why{display:flex;flex-direction:column}
+.mvg .why>ul{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1347,7 +1371,7 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
 
 /* ===== 운영 현황 공통 조각 ===== */
 var MVW={A:1000,B:700,C:1000,D:620,E:1300};
-function lineH(id){return (typeof MV!=='undefined'&&MV&&/oasis|jeju|ln-eg|ramen/.test(id))?200:/ramen/.test(id)?250:/eg/.test(id)?260:290}
+function lineH(id){return (typeof MV!=='undefined'&&MV&&/oasis|jeju|ln-eg|ramen/.test(id))?(/ln-eg/.test(id)?300:/ramen/.test(id)?285:200):/ramen/.test(id)?250:/eg/.test(id)?260:290}
 function lineCard(id,title,unit){return '<div class="card rv lc"><div class="bar-head"><h3 style="font-size:20px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 '+((typeof MV!=='undefined'&&MV&&/oasis|jeju|ln-eg|ramen/.test(id))?MVW[MV]:520)+' '+lineH(id)+'" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
 function why(o){
   return '<div class="why rv"><span class="sm">주요 변동 요인 및 특이사항</span><div class="big" data-pct="'+o.pct+'">'+(o.sign||'+')+o.pct+'%</div><div class="from">'+o.label+'</div><div class="rng">'+o.range+'</div><ul>'+
