@@ -1141,6 +1141,10 @@ body.presenting #w-g1 .wg1{grid-template-columns:repeat(3,minmax(0,1fr))!importa
 #w-g1 .wg1 .card.ann .annvid{margin:6px 0 0!important}
 #w-g1 .wg1 .card.ann h4{flex:0 0 auto!important}
 #w-g1 .wg1 .card.ann .annvid{flex:1 1 auto!important;aspect-ratio:auto!important;min-height:230px}
+/* 16페이지 A안: 3번 칸 가로 1.4배 */
+body.presenting #w-g1 .wg1{grid-template-columns:1fr 1fr 1.4fr!important}
+body.presenting #w-g1 .wrap{max-width:1760px!important}
+#w-g1 .wg1 .card li{white-space:nowrap}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
