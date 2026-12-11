@@ -1145,6 +1145,9 @@ body.presenting #w-g1 .wg1{grid-template-columns:repeat(3,minmax(0,1fr))!importa
 body.presenting #w-g1 .wg1{grid-template-columns:1fr 1fr 1.4fr!important}
 body.presenting #w-g1 .wrap{max-width:1760px!important}
 #w-g1 .wg1 .card li{white-space:nowrap}
+#w-g1 .wg1 .card .pic-row.one{display:block}
+#w-g1 .wg1 .card .pic-row.one figure{margin:0;position:relative}
+#w-g1 .wg1 .card .pic-row.one img{width:100%;height:150px;object-fit:cover;object-position:top left;border-radius:14px;background:#efede8}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1628,7 +1631,7 @@ sec('w-ora2','alt',head('03 업무 공유 – 오아시스&amp;라면존','12월
 sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
  '<div class="wg1 rv">'+
  '<div class="card"><h4>1. 판교아지트 정기 관리</h4>'+ul(['긴급방제 5건 조치','10층 스킨답서스 500포트 입고 및 보식','식물 이슈 28건 전건 완료(방제 20건)','방제 약품 교체 카카오 확인(MSDS)'])+
-  '</div>'+
+  '<div class="pic-row one"><figure><img src="/report/review-2026-11-snack-garden/img/msds.png" alt="물질안전보건자료 MSDS 확인 자료" width="412" height="232" loading="lazy"><figcaption>MSDS 확인</figcaption></figure></div></div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','연간 계획 및 리뷰 자료 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
   '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div>'+
  '<div class="card ann"><h4>3. 26년 리뷰, 27년 계획 자료 송부</h4><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
