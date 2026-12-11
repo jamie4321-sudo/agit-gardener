@@ -971,9 +971,70 @@ body.presenting .cf{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) max-cont
 .cg-th{background:#0A0A0A;color:#fff;font-weight:900;font-size:17px}
 .cg-tr b{font-size:16px;color:#666}.cg-tr span{font-size:19px;font-weight:800}
 @media(max-width:1000px){.cg{grid-template-columns:1fr}}
+/* 6·7 합치기 미리보기(?mv=A~E): 기존 부품은 그대로, 위치와 간격만 바꿔요 */
+.mvg{display:grid;gap:14px;margin-top:10px;align-items:stretch}
+.mvg>.card,.mvg>.why{margin:0!important}
+.mvg .th-row{margin-bottom:2px}
+.mvA .mvg{grid-template-columns:1.6fr 1fr}.mvA .mvt{grid-column:1/-1}
+.mvB .mvg{grid-template-columns:.72fr 1.28fr;grid-template-rows:auto auto}.mvB .lc{grid-column:1;grid-row:1}.mvB .why{grid-column:1;grid-row:2}.mvB .mvt{grid-column:2;grid-row:1/span 2}
+.mvC .mvg{grid-template-columns:1.6fr 1fr}.mvC .mvt{order:-1;grid-column:1/-1}
+.mvD .mvg{grid-template-columns:.7fr 1.3fr}.mvD .why{grid-column:1/-1;order:-1}.mvD .lc{grid-column:1}.mvD .mvt{grid-column:2}
+.mvE .mvg{grid-template-columns:.7fr 1.3fr}.mvE .lc{grid-column:1}.mvE .mvt{grid-column:2}.mvE .why{grid-column:1/-1}
+.mvD .why,.mvE .why{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"sm sm sm" "big from ul" "big rng ul";column-gap:28px;align-items:center}
+.mvD .why>.sm,.mvE .why>.sm{grid-area:sm}.mvD .why>.big,.mvE .why>.big{grid-area:big}.mvD .why>.from,.mvE .why>.from{grid-area:from}.mvD .why>.rng,.mvE .why>.rng{grid-area:rng}.mvD .why>ul,.mvE .why>ul{grid-area:ul;margin:0}
+/* 합치기 미리보기: 그래프 높이와 패널 여백을 줄여 글씨 배율을 지켜요 */
+.mvg .chart-box svg.chart{max-height:none!important}
+.mvg .lc{padding-top:12px!important;padding-bottom:12px!important}
+.mvg .why{padding:16px 22px!important}
+.mvg .why .big{font-size:44px!important}
+.mvg .mvt{padding:14px 22px!important}
+.mvg .mvt .note{margin:6px 0 0}
+.mvE .mvg,.mvD .mvg{grid-template-columns:.8fr 1.2fr}
+.mvA .mvg{grid-template-columns:1.5fr 1fr}
+/* E안: 왼쪽에 그래프 위 + 표 아래, 오른쪽에 검은 패널을 세로로 길게 */
+.mvE .mvg{grid-template-columns:2.4fr 1fr!important;grid-template-rows:auto auto}
+.mvE .lc{grid-column:1;grid-row:1}
+.mvE .mvt{grid-column:1;grid-row:2}
+.mvE .why{grid-column:2!important;grid-row:1/span 2;display:block!important}
+.mvE .why>ul{margin:10px 0 0}
+.mvg .chart-box svg.chart{max-height:none!important}
+.mvA .mvg{grid-template-columns:1.25fr 1fr!important}
+.mvD .mvg,.mvB .mvg{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)!important}
+.mvD .mvg{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)!important}
+/* 합친 슬라이드(제주, EG, 라면존): 왼쪽 그래프·패널, 오른쪽 표 */
+.mvB .mvl{display:flex;flex-direction:column;gap:14px;grid-column:1;grid-row:1;min-width:0}
+.mvB .mvl>.lc,.mvB .mvl>.why{margin:0!important}
+/* 조경 비용 흐름 합치기 미리보기(?cm=A~E): 부품은 그대로, 위치와 간격만 */
+.cm{display:grid;gap:14px;margin-top:8px;align-items:stretch}
+.cm>.card,.cm>.cf-r{margin:0!important;min-width:0}
+.cm .cf-r{display:flex;flex-direction:column;gap:14px}
+.cm .cmt{padding:14px 22px!important}
+.cmA .cm{grid-template-columns:1.5fr 1fr}.cmA .cmt{grid-column:1/-1}
+.cmB .cm{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto}.cmB .cm>.card:first-child{grid-column:1;grid-row:1}.cmB .cf-r{grid-column:1;grid-row:2}.cmB .cmt{grid-column:2;grid-row:1/span 2}
+.cmC .cm{grid-template-columns:1.5fr 1fr}.cmC .cmt{order:-1;grid-column:1/-1}
+.cmD .cm{grid-template-columns:1.3fr .7fr 1fr}.cmD .cf-r{display:contents}.cmD .cmt{grid-column:1/-1}
+.cmE .cm{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}.cmE .cm>.card:first-child{grid-column:1;grid-row:1}.cmE .cmt{grid-column:1;grid-row:2}.cmE .cf-r{grid-column:2;grid-row:1/span 2}
+/* 새 배치: H(흐름 띠 가로), C3(표 먼저 + 3열) */
+.cmH .cm{grid-template-columns:1.6fr 1fr}.cmH .cmt{grid-column:1/-1}
+.cmH .cf-r{display:contents}
+.cmH .cm>.cf-r>.flowc{grid-column:1/-1;order:2;display:flex!important;flex-direction:row;align-items:center;gap:12px;padding:10px 20px!important}
+.cmH .cm>.cf-r>.why{order:1}.cmH .cmt{order:3}
+.cmH .flowc>.sm{flex:0 0 auto}.cmH .flowc .fl-ar{transform:rotate(-90deg);flex:0 0 auto}.cmH .flowc .fl-box,.cmH .flowc .fl-step{flex:1 1 0}
+.cmC3 .cm{grid-template-columns:1.3fr .7fr 1fr}.cmC3 .cf-r{display:contents}.cmC3 .cmt{order:-1;grid-column:1/-1}
+/* 식물 이슈 슬라이드의 담배꽁초 영역 */
+#plants .cigp h4{margin:0 0 8px}
+#plants .cigp ul{margin:0;padding:0;list-style:none}
+#plants .cigp li{font-size:15px;line-height:1.45;margin:6px 0;padding-left:14px;position:relative}
+#plants .cigp li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#FEE500}
+#plants .cigp li .ln{display:block}
+#plants .cigp .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+#plants .cigp .days span{display:flex;flex-direction:column;align-items:center;background:#FEE500;color:#0A0A0A;border-radius:12px;padding:8px 4px;font-size:18px;font-weight:900}
+#plants .cigp .days span small{font-size:12px;font-weight:700}
+#plants .cigp .btn{display:inline-flex;font-size:15px;padding:9px 16px}
+.chart-box{padding-right:8px}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
-.edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .er-line{position:absolute;left:0;right:0;top:232px;height:6px;border-radius:6px;background:var(--line-2)}
 .er-line i{display:block;height:100%;width:0;background:#0A0A0A;border-radius:6px}
 .er-cart{position:absolute;left:0;top:40px;height:190px;width:auto;pointer-events:none;z-index:3;transform:translate(-200px,0) scaleX(-1)}
@@ -994,6 +1055,11 @@ body.presenting .cf{grid-template-columns:minmax(0,1fr) minmax(0,.55fr) max-cont
 .nav.on-dark .nind{background:#FEE500}
 /* 메뉴를 눌렀을 때 생기는 테두리 없음 */
 .nav a,.nav a:focus,.nav a:focus-visible,.nav .brand,.nav .brand:focus,.nav .brand:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+/* 25페이지 연간리뷰 모션 */
+.annvid{position:relative;width:100%;margin:8px auto 0;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 1.5px rgba(10,10,10,.12)}
+.annvid video{width:100%;height:100%;display:block;object-fit:cover}
+.annvid .endsnd{right:14px;bottom:14px}
+.card.ann .annvid{max-width:min(100%,calc((100svh - 470px) * 1.7778))}
 </style>
 </head>
 <body>
@@ -1109,7 +1175,7 @@ function roller(node,to,o){
 var STATIC={"work1b": "<section id=\"work1b\" class=\"alt\">\n  <div class=\"wrap\">\n    <span class=\"kicker\">Work report</span>\n    <div class=\"sub-h rv\"><h3>3. 교육</h3></div>\n    <div class=\"card rv\" style=\"padding-top:8px\">\n      <div class=\"edu-tl\">\n        <div class=\"done\"><small>11/13</small><b>전지 교육</b><span>진행</span></div>\n        <div class=\"done\"><small>11/27</small><b>MSDS 교육</b><span>진행</span></div>\n        <div class=\"done\"><small>11/27</small><b>서비스마인드 교육</b><span>진행</span></div>\n        <div class=\"done\"><small>12/7</small><b>법정의무교육</b><span>이수 완료</span></div>\n        <div class=\"done\"><small>전달</small><b>합동점검</b><span>전달 완료</span></div>\n      </div>\n    </div>\n    <div class=\"edu-more rv\">\n      <div class=\"card\"><h4>합동점검 전달 내용</h4><ul class=\"chk\"><li>1층 조경석 위에서 발을 털지 않고 <b>브러쉬 사용</b></li><li><b>고장 매트 수리</b> 완료</li></ul></div>\n      <div class=\"card msds\"><img src=\"/report/review-2026-11-snack-garden/img/msds.png\" alt=\"월간알림 11월호 물질안전보건자료 MSDS 및 유해, 위험물질 안전관리 교육 자료\" width=\"412\" height=\"232\" loading=\"lazy\"><div><span class=\"sm\">MSDS 교육 (11/27)</span></div></div>\n    </div>\n\n      </div>\n</section>", "work3": "<section class=\"alt\" id=\"work3\">\n  <div class=\"wrap\">\n    <span class=\"kicker\">Work report</span>\n    <div class=\"sub-h rv\"><h3>11월 이슈 사항</h3><span>1 / 2</span></div>\n    <div class=\"issues\">\n      <article class=\"iss rv\"><div><div class=\"when\">11/2~23</div><div class=\"where\">A동 11, 13층<br>오아시스 공용부 2층</div></div><div><h4>깍지벌레 11건, 응애, 총채벌레 각 2건 (동일 구역 재발 6건)</h4><div class=\"flow3\"><div><small>선조치</small><span>접수 당일 약품 방제 (일부 익일 완료)</span></div><div class=\"nx\"><small>후속 계획 / 현황</small><span>반복 구역 배양토 교체 검토, 외부 자문 검토</span></div></div></div></article>\n      <article class=\"iss rv\"><div><div class=\"when\">11/13~20</div><div class=\"where\">A동 12, 13층<br>라이언, 조르디</div></div><div><h4>뿌리파리 5건 (11/13 3건, 11/17, 11/20 재발)</h4><div class=\"flow3\"><div><small>선조치</small><span>뿌리파리약 상토 방제</span></div><div class=\"nx\"><small>후속 계획 / 현황</small><span>재발 구역 상토 상태 점검</span></div></div></div></article>\n      <article class=\"iss rv\"><div><div class=\"when\">11/3~20</div><div class=\"where\">2층 아지뜰 맞은편 화단<br>1층 정원, 5층 브릿지</div></div><div><h4>담배꽁초 발견 (10/20~11/20 7건), 2층 화단 3주 연속</h4><div class=\"flow3\"><div><small>선조치</small><span>발견 당일 수거, 사진, 위치 기록, 보고서 공유</span></div><div class=\"nx\"><small>후속 계획 / 현황</small><span>지속 모니터링 후 사이니지 설치 검토</span></div></div></div></article>\n    </div>\n  </div>\n</section>", "work3b": "<section class=\"alt\" id=\"work3b\">\n  <div class=\"wrap\">\n    <span class=\"kicker\">Work report</span>\n    <div class=\"sub-h rv\"><h3>11월 이슈 사항</h3><span>2 / 2</span></div>\n    <div class=\"issues\">\n      <article class=\"iss rv\"><div><div class=\"when\">11/18, 11/23</div><div class=\"where\">1층 후문 플랜트박스<br>3층 카페 앞</div></div><div><h4>밟힘으로 식물, 지지대 손상, 켄티아야자 기울어짐</h4><div class=\"flow3\"><div><small>선조치</small><span>손상 잎 정리, 수형 재정리, 지지대로 수형 고정</span></div><div class=\"nx\"><small>후속 계획 / 현황</small><span>동일 위치 재발 여부 모니터링</span></div></div></div></article>\n      <article class=\"iss rv\"><div><div class=\"when\">11/27</div><div class=\"where\">외부 화단, 조경수</div></div><div><h4>동절기 저온 고사 위험, 옥외 수도 공급 중단 예정</h4><div class=\"flow3\"><div><small>선조치</small><span>조경수 보온 작업 완료, 관수주기 1회 조정</span></div><div class=\"nx\"><small>후속 계획 / 현황</small><span>경사턱 사이니지 위치, 이미지 공유</span></div></div></div></article>\n    </div>\n  </div>\n</section>", "plants": "<section class=\"dark\" id=\"plants\">\n  <div class=\"wrap\">\n    <span class=\"kicker\" style=\"color:#FEE500\">Plant issues</span>\n    <h2 class=\"title rv\">조경관리 11월<br>식물 이슈 현황</h2>\n    <p class=\"lead rv\">AGIT GARDEN 대시보드 '식물 이슈 관리' 기준 (11/1~11/30 발생분)</p>\n    <div class=\"kpi rv\" style=\"margin-top:36px\">\n      <div class=\"f\"><small>11월 총 이슈</small><b data-to=\"28\">0<small>건</small></b><span>전월 54건 대비 -26건</span></div>\n      <div><small>병해충</small><b data-to=\"22\">0<small>건</small></b><span>미화 3건, 유지관리 3건 전건 처리 완료</span></div>\n      <div><small>VOK 접수</small><b data-to=\"0\">0<small>건</small></b><span>자체 발견 28건</span></div>\n      <div><small>당일 처리율</small><b data-to=\"79\">0<small>%</small></b><span>완료 28건 중 22건, 익일 내 100%</span></div>\n      <div><small>재발</small><b data-to=\"6\">0<small>건</small></b><span>전체 28건 중 21%, 동일 구역 재발</span></div>\n    </div>\n    <div class=\"dcharts rv\">\n      <div><h4>병해충 종류별 건수</h4><div id=\"hb\"></div></div>\n      <div><h4>월별 이슈 건수</h4><div class=\"cols\" id=\"cols\"></div></div>\n    </div>\n      </div>\n</section>", "plants2": "<section class=\"dark\" id=\"plants2\">\n  <div class=\"wrap\">\n    <span class=\"kicker\" style=\"color:#FEE500\">Plant issues</span>\n    <h2 class=\"title\">주요 분석 및 후속 조치</h2>\n    <div class=\"ana rv\">\n      <div><h4>주요 분석 및 후속 조치</h4><ul>\n        <li><b>깍지벌레 재발 (11건)</b> A동 11, 13층 반복, 12/7 13층 재발</li>\n        <li><b>뿌리파리 5건</b> (A동 12, 13층) 방제 후 상토 상태 점검</li>\n        <li><b>배양토 교체</b> 등 근본 대책 검토</li>\n        <li><b>외부 자문 병행</b> (카카오 요청)</li></ul></div>\n      <div><h4>구역별 발생</h4><div class=\"zones\"><div><b>19</b><span>A동</span></div><div><b>9</b><span>공용부</span></div><div><b>0</b><span>B동</span></div></div>\n        <p style=\"margin-top:16px;color:#A1A1A6;font-size:14px\">구역 : A동 19, 공용부 9, B동 0건</p></div>\n    </div>\n  </div>\n</section>", "req": "<section id=\"req\">\n  <div class=\"wrap\">\n    <span class=\"kicker\">Follow up</span>\n    <h2 class=\"title rv\">요청사항 대응 현황</h2>\n    <p class=\"lead rv\">카카오 담당자 피드백(이슈, 운영계획, 월례회의 F/U) 대응 현황입니다.</p>\n    <div class=\"tabs rv\" id=\"flt\" role=\"tablist\" aria-label=\"상태 보기\" style=\"margin-top:28px\"></div>\n    <div class=\"req rv\" id=\"reqList\"></div>\n      </div>\n</section>", "req2": "<section id=\"req2\">\n  <div class=\"wrap\">\n    <span class=\"kicker\">Follow up</span>\n    <h2 class=\"title\">담배꽁초 발견 기록</h2>\n    <div class=\"cig rv\" style=\"position:relative\">\n      <ul><li>10/20~11/20 관리 화단 꽁초 <b>7회 발견 (13개 이상)</b>, 전 건 발견 당일 수거</li>\n      <li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견 (모두 화요일 오전)</li>\n      <li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul>\n      <div class=\"days\"><span><small>11/3 화</small>발견</span><span><small>11/10 화</small>발견</span><span><small>11/17 화</small>발견</span></div>\n      <div class=\"rbtns\"><a class=\"btn go\" href=\"/report/cigarette/\" target=\"_blank\" rel=\"noopener\"><span class=\"lb\">담배꽁초 발견 보고서 보기</span> <span class=\"ar\" aria-hidden=\"true\">→</span></a></div>\n    </div>\n  </div>\n</section>"};
 /* ===== 꺾은선: 스스로 그려지고, 호버하면 점이 따라와요 ===== */
 function line(cfg){
- var s=$(cfg.svg),T=tipper($(cfg.box),$(cfg.tip)),W=520,H=(cfg.H||280),L=10,R=14,Tp=30,B=34,cw=W-L-R,ch=H-Tp-B,N=cfg.N,D1=cfg.data,n=D1.length;
+ var s=$(cfg.svg),T=tipper($(cfg.box),$(cfg.tip)),W=(cfg.W||520),H=(cfg.H||280),L=10,R=14,Tp=30,B=34,cw=W-L-R,ch=H-Tp-B,N=cfg.N,D1=cfg.data,n=D1.length;
  function X(i){return L+cw*i/(N-1)}
  function Y(v){return Tp+ch-ch*v/cfg.max}
  cfg.ticks.forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#D7D3CB'},s)});
@@ -1280,8 +1346,9 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
  '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="sbs rv"><div class="sb"><i class="tg g">가든</i><b>에드윈</b><p>단기 가드너</p><u>11/2 계약 종료</u></div><div class="sb"><i class="tg g">가든</i><b>엘리</b><p>가드너</p><u>12/3 퇴사, 채용 진행 중</u></div><div class="sb"><i class="tg s">스낵</i><b>아셀라 → 리스</b><p>8h 퇴직 후 대체 채용 완료</p><u>11/16 입사, 수습 중</u></div><div class="sb"><i class="tg s">스낵</i><b>페스 → 헤나</b><p>4h 퇴직 후 대체 채용 완료</p><u>11/23 입사, 수습 중</u></div></div>');
 
 /* ===== 운영 현황 공통 조각 ===== */
-function lineH(id){return /ramen/.test(id)?250:/eg/.test(id)?260:290}
-function lineCard(id,title,unit){return '<div class="card rv lc"><div class="bar-head"><h3 style="font-size:20px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 520 '+lineH(id)+'" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
+var MVW={A:1000,B:700,C:1000,D:620,E:1300};
+function lineH(id){return (typeof MV!=='undefined'&&MV&&/oasis|jeju|ln-eg|ramen/.test(id))?200:/ramen/.test(id)?250:/eg/.test(id)?260:290}
+function lineCard(id,title,unit){return '<div class="card rv lc"><div class="bar-head"><h3 style="font-size:20px;font-weight:900">'+title+(unit?' <span class="unit">'+unit+'</span>':'')+'</h3><button class="rp" type="button" data-rp="'+id+'">다시 보기</button></div><div class="chart-box" id="cb-'+id+'" style="margin-top:10px"><svg class="chart" id="'+id+'" viewBox="0 0 '+((typeof MV!=='undefined'&&MV&&/oasis|jeju|ln-eg|ramen/.test(id))?MVW[MV]:520)+' '+lineH(id)+'" role="img" aria-label="'+title+'"></svg><div class="tip" id="tip-'+id+'"></div></div></div>'}
 function why(o){
   return '<div class="why rv"><span class="sm">주요 변동 요인 및 특이사항</span><div class="big" data-pct="'+o.pct+'">'+(o.sign||'+')+o.pct+'%</div><div class="from">'+o.label+'</div><div class="rng">'+o.range+'</div><ul>'+
    o.lines.map(function(l){return '<li>'+(Array.isArray(l)?l[0]+'<em>'+l[1]+'</em>':l)+'</li>'}).join('')+'</ul></div>';
@@ -1307,28 +1374,37 @@ function buyTable(rows,extra){
 }
 
 /* 5 오아시스 판교: 그래프와 변동 요인 */
+var MV='B'; /* 오아시스 판교: 6·7페이지를 B안으로 합친 슬라이드 */
+if(MV){
+ sec('oasis','alt mv'+MV,head('02 운영 현황 – 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
+ '<div class="mvg rv">'+lineCard('ln-oasis','판교 아지트 운영비 청구 금액','(단위:천원)')+
+ why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 단백질쉐이크 등 간편식 매입 증가']]})+
+ '<div class="card rv mvt"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.oasis.rows)+'</div>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div></div>');
+}else{
 sec('oasis','alt',head('02 운영 현황 – 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
  '<div class="grid-2 rv">'+lineCard('ln-oasis','판교 아지트 운영비 청구 금액','(단위:천원)')+
  why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 단백질쉐이크 등 간편식 매입 증가']]})+'</div>');
 /* 6 오아시스 판교: 매입 표 */
 sec('oasis2','alt',head('02 운영 현황 – 오아시스','오아시스 판교 매입 현황')+'<div class="card rv" style="margin-top:28px"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.oasis.rows)+'</div>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
+}
 /* 7 제주 */
-sec('jeju','',head('02 운영 현황 – 오아시스','오아시스 제주 오피스','카카오 오아시스 제주 오피스의 월별 매입 현황을 공유드립니다.')+
- '<div class="grid-2 rv">'+lineCard('ln-jeju','제주 닷투 운영비 청구 금액','(단위:천원)')+
- why({pct:'3.1',label:'전월 대비 3.1% 증가(소폭)',range:'4,475 → 4,613천원',lines:['과세 스낵 +13.3%, 비과세 -17.0%','부자재 54 → 41천원(-25.0%)']})+'</div>');
-sec('jeju2','',head('02 운영 현황 – 오아시스','오아시스 제주 매입 현황')+'<div class="card rv" style="margin-top:28px"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.jeju.rows)+'</div>'+buyTable(DATA.jeju.rows,true)+'<p class="note">'+NOTE1+'</p></div>');
+function mvSlide(id,cls,kick,title,lead,left,tableCard){sec(id,(cls?cls+' ':'')+'mvB',head(kick,title,lead)+'<div class="mvg rv"><div class="mvl">'+left+'</div>'+tableCard+'</div>')}
+function tcard(unit,k,extra,note){return '<div class="card rv mvt"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">'+unit+'</h3>'+avgCard(DATA[k].rows)+'</div>'+buyTable(DATA[k].rows,extra)+'<p class="note">'+note+'</p></div>'}
+/* 7 제주: 그래프, 변동 요인, 매입 표를 한 장에 */
+mvSlide('jeju','','02 운영 현황 – 오아시스','오아시스 제주 오피스','카카오 오아시스 제주 오피스의 월별 매입 현황을 공유드립니다.',
+ lineCard('ln-jeju','제주 닷투 운영비 청구 금액','(단위:천원)')+
+ why({pct:'3.1',label:'전월 대비 3.1% 증가(소폭)',range:'4,475 → 4,613천원',lines:['과세 스낵 +13.3%, 비과세 -17.0%','부자재 54 → 41천원(-25.0%)']}),
+ tcard('(단위:천원)','jeju',true,NOTE1));
 /* 8 EG */
-sec('eg','alt',head('02 운영 현황 – 오아시스','오아시스 EG 오피스','카카오 오아시스 EG 오피스의 월별 매입 현황을 공유드립니다.')+
- '<div class="grid-2 rv" style="margin-top:28px">'+lineCard('ln-eg','EG빌딩 운영비 청구 금액','(단위:천원)')+
- why({pct:'41.0',label:'전월 대비 41.0% 증가',range:'244 → 344천원',lines:['음료 매입 +44.6%, 비과세 동일','하늘보리, 블랙빈티 등 발주량 증가','음료 재고 보충에 따른 변동']})+'</div>');
-sec('eg2','alt',head('02 운영 현황 – 오아시스','오아시스 EG 매입 현황')+
- '<div class="card rv" style="margin-top:28px"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.eg.rows)+'</div>'+buyTable(DATA.eg.rows,true)+'<p class="note">* 수리비, 배송비 등 기타비용(부자재)은 기재하지 않음, 천원 미만 반올림으로 합계 ±1 차이 가능'+TRN+'</p></div>');
-/* 9 라면존 그래프 */
-sec('ramen','',head('02 운영 현황 – 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.')+
- '<div class="grid-3 rv" style="margin-top:26px">'+lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+
- why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']})+'</div>');
-/* 10 라면존 표 */
-sec('ramen2','',head('02 운영 현황 – 라면존','라면존 매입 현황')+'<div class="card rv" style="margin-top:28px"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위, 천원)</h3>'+avgCard(DATA.ramen.rows)+'</div>'+buyTable(DATA.ramen.rows)+'<p class="note">'+NOTE1+'</p></div>');
+mvSlide('eg','alt','02 운영 현황 – 오아시스','오아시스 EG 오피스','카카오 오아시스 EG 오피스의 월별 매입 현황을 공유드립니다.',
+ lineCard('ln-eg','EG빌딩 운영비 청구 금액','(단위:천원)')+
+ why({pct:'41.0',label:'전월 대비 41.0% 증가',range:'244 → 344천원',lines:['음료 매입 +44.6%, 비과세 동일','하늘보리, 블랙빈티 등 발주량 증가','음료 재고 보충에 따른 변동']}),
+ tcard('(단위:천원)','eg',true,'* 수리비, 배송비 등 기타비용(부자재)은 기재하지 않음, 천원 미만 반올림으로 합계 ±1 차이 가능'+TRN));
+/* 9 라면존 */
+mvSlide('ramen','','02 운영 현황 – 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.',
+ lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+
+ why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']}),
+ tcard('(단위, 천원)','ramen',false,NOTE1));
 
 /* ===== 조경, 총무지원 비용 흐름 ===== */
 var COST={
@@ -1365,6 +1441,9 @@ var COST={
   facts:[['인건비 11,319로 전월과 동일'],['부자재 83 발생 (10월은 없음)']],
   note:'단위: 천원, 수리비, 배송비 등 기타비용 미포함, 천원 미만 반올림으로 합계 ±1 차이 가능'}
 };
+var CM='E'; /* 조경 비용 흐름: D안(왼쪽 그래프+표, 오른쪽 증감 흐름+변동 요인) */
+var CMW={H:[1000,260],D:[880,300],C3:[880,300],E:[1180,260],A:[1000,300]};
+if(CM){['g1','g2','g3','gen'].forEach(function(k){COST[k].W=CMW[CM][0];COST[k].Ht=CMW[CM][1]})}
 function costSlide(o,cls){
   var tabs='<div class="gtabs">'+(o.id==='gen'?'<span class="on">Linkage Lab</span>':[['g1','판교아지트'],['g2','게임즈'],['g3','모빌리티']].map(function(t,i){return '<a href="#'+t[0]+'" data-goto="'+t[0]+'"'+(i===o.tab?' class="on"':'')+'>'+t[1]+'</a>'}).join(''))+'</div>';
   var flow='<div class="flowc card rv"><span class="sm">전월 대비 증감 (10월 → 11월)</span>'+
@@ -1375,19 +1454,22 @@ function costSlide(o,cls){
    o.facts.map(function(f){return '<li>'+f[0]+(f[1]?'<em>'+f[1]+'</em>':'')+'</li>'}).join('')+'</ul>'+
    (o.budget?'<div class="meter"><div class="row"><span>카카오 예산 약 2억 326만원 기준 누적 189,181천원</span><span id="mPct">0%</span></div><div class="track"><i id="mBar" data-w="93.1"></i></div></div>':'')+'</div>';
   var rows=[{cells:['인건비',o.laborLabel].concat(o.labor.map(NUM))},{cells:['부자재','부자재'].concat(o.mat.map(NUM))},{cells:['','기타'].concat(o.etc.map(NUM))},{cells:['합계','소계'].concat(o.sub.map(NUM))},{cells:['','누적'].concat(o.acc.map(NUM))}];
-  return head(o.kick,o.title,o.lead)+tabs+
-   '<div class="cf rv"><div class="card"><div class="bar-head"><div class="tabs" id="tabs-'+o.id+'" role="tablist" aria-label="비용 항목 보기"><i class="ind"></i><button type="button" role="tab" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">인건비</button><button type="button" role="tab" aria-selected="false">부자재</button><button type="button" role="tab" aria-selected="false">기타</button></div><button class="rp" type="button" data-rp="bars-'+o.id+'">다시 보기</button></div>'+
+  var chartCard='<div class="card"><div class="bar-head"><div class="tabs" id="tabs-'+o.id+'" role="tablist" aria-label="비용 항목 보기"><i class="ind"></i><button type="button" role="tab" aria-selected="true">전체</button><button type="button" role="tab" aria-selected="false">인건비</button><button type="button" role="tab" aria-selected="false">부자재</button><button type="button" role="tab" aria-selected="false">기타</button></div><button class="rp" type="button" data-rp="bars-'+o.id+'">다시 보기</button></div>'+
    '<div class="leg"><span><i style="background:#0A0A0A"></i>인건비</span><span><i style="background:#FEE500;box-shadow:0 0 0 1px rgba(0,0,0,.3)"></i>부자재</span><span><i style="background:#A8A39A"></i>기타</span><span class="unit" style="margin-left:auto">월별 청구 구성 (단위: 천원)</span></div>'+
    '<div class="nov-chips" id="chips-'+o.id+'"><b class="nv">11월</b><span data-k="0"><i style="background:#0A0A0A"></i>인건비 <b>'+NUM(o.labor[10])+'</b></span><span data-k="1"><i style="background:#FEE500;box-shadow:0 0 0 1px #0A0A0A"></i>부자재 <b>'+NUM(o.mat[10])+'</b></span><span data-k="2"><i style="background:#A8A39A"></i>기타 <b>'+NUM(o.etc[10])+'</b></span></div>'+
-   '<div class="chart-box" id="cb-'+o.id+'"><svg class="chart" id="bars-'+o.id+'" viewBox="0 0 760 330" role="img" aria-label="월별 청구 구성. 11월 소계 '+fmt(o.sub[10])+'천원"></svg><div class="tip" id="tip-'+o.id+'"></div></div></div>'+
-   '<div class="cf-r">'+flow+facts+'</div></div>';
+   '<div class="chart-box" id="cb-'+o.id+'"><svg class="chart" id="bars-'+o.id+'" viewBox="0 0 '+(o.W||760)+' '+(o.Ht||330)+'" role="img" aria-label="월별 청구 구성. 11월 소계 '+fmt(o.sub[10])+'천원"></svg><div class="tip" id="tip-'+o.id+'"></div></div></div>';
+  if(CM){
+   var tcard='<div class="card rv cmt"><h3 class="unit" style="margin-bottom:10px">단위: 천원</h3><div class="scroll"><table class="tbl fin cost">'+mkTable(['구분','항목'].concat(MN),rows,{nc:2,merge:1,nov:12,trend:true})+'</table></div><p class="note">'+o.note+TRN+'</p></div>';
+   return head(o.kick,o.title,o.lead)+tabs+'<div class="cm rv">'+chartCard+'<div class="cf-r">'+flow+facts+'</div>'+tcard+'</div>';
+  }
+  return head(o.kick,o.title,o.lead)+tabs+'<div class="cf rv">'+chartCard+'<div class="cf-r">'+flow+facts+'</div></div>';
 }
 function costTable(o){
   var rows=[{cells:['인건비',o.laborLabel].concat(o.labor.map(NUM))},{cells:['부자재','부자재'].concat(o.mat.map(NUM))},{cells:['','기타'].concat(o.etc.map(NUM))},{cells:['합계','소계'].concat(o.sub.map(NUM))},{cells:['','누적'].concat(o.acc.map(NUM))}];
   return head(o.kick+' (표)',o.title)+
    '<div class="card rv" style="margin-top:28px"><h3 class="unit" style="margin-bottom:10px">단위: 천원</h3><div class="scroll"><table class="tbl fin cost">'+mkTable(['구분','항목'].concat(MN),rows,{nc:2,merge:1,nov:12,trend:true})+'</table></div><p class="note">'+o.note+TRN+'</p></div>';
 }
-['g1','g2','g3','gen'].forEach(function(k){sec(k,'alt',costSlide(COST[k]));sec(k+'t','',costTable(COST[k]))});
+['g1','g2','g3','gen'].forEach(function(k){if(CM){sec(k,'alt cm'+CM,costSlide(COST[k]));return}sec(k,'alt',costSlide(COST[k]));sec(k+'t','',costTable(COST[k]))});
 
 
 /* ===== 요청사항 대응 현황: 두 장 ===== */
@@ -1441,19 +1523,21 @@ sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<di
   '<div class="fg-n"><b>500포트</b><span>스킨답서스 입고 및 보식</span></div></div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','연간 계획 및 리뷰 자료 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
   '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div>'+
- '<div class="card ann"><h4>26년 리뷰, 27년 계획 자료 송부</h4><div class="pic-row two"><figure><img src="/report/review-2026-11-snack-garden/img/annual-numbers.png" alt="숫자로 보는 2026년 연간리뷰 자료" width="1082" height="602" loading="lazy"></figure><figure><img src="/report/review-2026-11-snack-garden/img/annual-common.png" alt="공용부 관리 현황 연간리뷰 자료" width="1046" height="582" loading="lazy"></figure></div></div>'+'</div>');
+ '<div class="card ann"><h4>26년 리뷰, 27년 계획 자료 송부</h4><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
 sec('w-g1b','alt',head('03 업무 공유 - 조경관리','주요 대응 실적')+
  '<div class="cg rv"><div class="card cg-card"><div class="cg-hd"><b>카카오게임즈</b><em>11월 운영비 1,945천원 ▼1.8%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg1.jpg" alt="콩고 11/16 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg2.jpg" alt="콩고 11/16 교체 후" loading="lazy"><i>교체 후</i><figcaption>콩고 11/16</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg3.jpg" alt="산세베리아 11/17 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg4.jpg" alt="산세베리아 11/17 교체 후" loading="lazy"><i>교체 후</i><figcaption>산세베리아 11/17</figcaption></figure></div></div><p class="cg-one">임원실 화분 이동 및 상태 확인</p></div><div class="card cg-card"><div class="cg-hd"><b>카카오모빌리티</b><em>11월 운영비 2,870천원 ▼0.7%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg1.jpg" alt="후마타고사리 11/3 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg2.jpg" alt="후마타고사리 11/3 교체 후" loading="lazy"><i>교체 후</i><figcaption>후마타고사리 11/3</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg3.jpg" alt="뱅갈고무나무 11/9 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg4.jpg" alt="뱅갈고무나무 11/9 교체 후" loading="lazy"><i>교체 후</i><figcaption>뱅갈고무나무 11/9</figcaption></figure></div></div><p class="cg-one">아레카야자 7포트 보식(11/16~20), 잔여 식재 검토</p></div><div class="cg-tb"><div class="cg-th"><span></span><span>카카오게임즈</span><span>카카오모빌리티</span></div><div class="cg-tr"><b>식물 교체</b><span>3건 (수종 변경 0건)</span><span>24건 (수종 변경 6건)</span></div><div class="cg-tr"><b>식물 이슈</b><span>4건, 해결 4, 진행 0</span><span>29건, 해결 29, 진행 0</span></div><div class="cg-tr"><b>관리 기록</b><span>19건 (관리한 날 19 / 21일)</span><span>29건 (8·9·13층)</span></div><div class="cg-tr"><b>현장 사진</b><span>62장</span><span>85장</span></div><div class="cg-tr"><b>VOC</b><span>0건</span><span>0건</span></div></div></div>');
 sec('work1b','alt',head('03 업무 공유 - 조경관리','3. 교육')+
  '<div class="edu-rail rv" id="eduRail"><div class="er-line"><i id="erProg"></i></div>'+
  '<img class="er-cart" id="erCart" src="/report/review-2026-11-snack-garden/img/cart.png" alt="" aria-hidden="true" width="168" height="190">'+
- [['11/13','전지 교육','진행'],['11/27','MSDS 교육','진행'],['11/27','서비스마인드 교육','진행'],['12/7','법정의무교육','이수 완료'],['전달','합동점검','전달 완료']].map(function(e){return '<div class="er-stop"><i class="er-dot"></i><small>'+e[0]+'</small><b>'+e[1]+'</b><span>'+e[2]+'</span></div>'}).join('')+'</div>'+
- '<div class="edu-more rv" style="margin-top:26px"><div class="card"><h4>합동점검 전달 내용</h4>'+ul(['1층 조경석 위에서 발을 털지 않고 <b>브러쉬 사용</b>','<b>고장 매트 수리</b> 완료'])+'</div>'+
+ [['11/13','전지 교육','진행'],['11/27','MSDS 교육','진행'],['11/27','서비스마인드 교육','진행'],['12/7','법정의무교육','이수 완료']].map(function(e){return '<div class="er-stop"><i class="er-dot"></i><small>'+e[0]+'</small><b>'+e[1]+'</b><span>'+e[2]+'</span></div>'}).join('')+'</div>'+
+ '<div class="edu-more rv" style="margin-top:26px">'+
  '<div class="card msds"><img src="/report/review-2026-11-snack-garden/img/msds.png" alt="월간알림 11월호 물질안전보건자료 MSDS 및 유해, 위험물질 안전관리 교육 자료" width="412" height="232" loading="lazy"><div><span class="sm">MSDS 교육 (11/27)</span></div></div></div>');
-H.push(STATIC['work3']);H.push(STATIC['work3b']);(function(){var p2=STATIC['plants2'],a=p2.indexOf('<div class="ana rv">'),ana=p2.slice(a,p2.lastIndexOf('</section>'));
+(function(){var a=STATIC['work3'],b=STATIC['work3b'];var arts=b.slice(b.indexOf('<article'),b.lastIndexOf('</div>\n  </div>\n</section>')>-1?b.lastIndexOf('</div>\n  </div>\n</section>'):b.lastIndexOf('</section>'));
+ var m=a.replace('<span>1 / 2</span>','').replace(/<\/div>\s*<\/div>\s*<\/section>\s*$/,arts+'</div></div></section>');H.push(m)})();(function(){var p2=STATIC['plants2'],a=p2.indexOf('<div class="ana rv">'),z=p2.indexOf('<div><h4>구역별 발생</h4>');
+ var cig='<div class="cigp"><h4>담배꽁초 발견 기록</h4><ul><li>10/20~11/20 관리 화단 꽁초 <b>7회 발견</b><span class="ln">(13개 이상),</span><span class="ln">전 건 발견 당일 수거</span></li><li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견<span class="ln">(모두 화요일 오전)</span></li><li>안내 사이니지 순화 문구 확인 및 순찰 협조 요청</li></ul><div class="days"><span><small>11/3 화</small>발견</span><span><small>11/10 화</small>발견</span><span><small>11/17 화</small>발견</span></div><a class="btn go" href="/report/cigarette/" target="_blank" rel="noopener"><span class="lb">담배꽁초 발견 보고서 보기</span> <span class="ar" aria-hidden="true">→</span></a></div>';
+ var ana=p2.slice(a,z)+cig+'</div>\n';
  var p=STATIC['plants'].replace('조경관리 11월<br>식물 이슈 현황','아지트 가든 11월 식물 이슈 현황').replace(/<\/div>\s*<\/section>\s*$/,ana+'</div></section>');
- H.push(p)})();reqSlide('a','');STATIC['req2']=STATIC['req2'].replace('<li>10/20~11/20 관리 화단 꽁초 <b>7회 발견 (13개 이상)</b>, 전 건 발견 당일 수거</li>','<li>10/20~11/20 관리 화단 꽁초 <b>7회 발견</b><span class="ln">(13개 이상),</span><span class="ln">전 건 발견 당일 수거</span></li>').replace('<li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견 (모두 화요일 오전)</li>','<li>2층 아지뜰 맞은편 삼각형 화단 <b>3주 연속</b> 발견<span class="ln">(모두 화요일 오전)</span></li>');
-H.push(STATIC['req2']);
+ H.push(p)})();reqSlide('a','');
 /* 총무지원 업무 */
 /* 12월 업무 계획 */
 sec('w-g3','alt',head('03 업무 공유 - 조경관리','12월 업무 계획')+'<div class="sub-h rv"><h3>동절기 대응 및 운영 안정화</h3></div>'+
@@ -1511,7 +1595,7 @@ reqInit('a');
 
 /* ===== 월별 청구 구성 막대 (탭으로 항목 전환) ===== */
 function bars(o){
- var id=o.id,s=$('#bars-'+id),W=760,Ht=330,L=50,Rr=8,B=36,Tp=26,ch=Ht-B-Tp,n=11,bw=(W-L-Rr)/n;
+ var id=o.id,s=$('#bars-'+id),W=(o.W||760),Ht=(o.Ht||330),L=50,Rr=8,B=36,Tp=26,ch=Ht-B-Tp,n=11,bw=(W-L-Rr)/n;
  var T=tipper($('#cb-'+id),$('#tip-'+id));
  var data=[o.labor,o.mat,o.etc],cols=['#0A0A0A','#FEE500','#A8A39A'],names=['인건비','부자재','기타'];
  var mode=0,hover=-1,sps=[];
@@ -1578,7 +1662,7 @@ $$('.why .big[data-pct]').forEach(function(b){var to=+b.dataset.pct,sign=b.textC
 /* ===== 꺾은선 (오아시스, 라면존) ===== */
 var ML=function(i){return MN[i]};
 function tipL(unit,lab){return function(i){var v=this.d[i];return '<b>'+lab(i)+' '+NUM(v)+'</b>'+(unit||'천원')}}
-function mk(cfg,labFn){cfg.note=null;cfg.H=lineH(cfg.svg);cfg.tipHtml=function(i){return '<b>'+labFn(i)+' '+NUM(cfg.data[i])+'</b>천원'};cfg.xlab=labFn;cfg.labels=true;line(cfg)}
+function mk(cfg,labFn){cfg.note=null;if(cfg.xextra&&cfg.xextra.length){cfg.N=cfg.N-cfg.xextra.length;cfg.xextra=null}if(typeof MV!=='undefined'&&MV&&/oasis|jeju|ln-eg|ramen/.test(cfg.svg))cfg.W=MVW[MV];cfg.H=lineH(cfg.svg);cfg.tipHtml=function(i){return '<b>'+labFn(i)+' '+NUM(cfg.data[i])+'</b>천원'};cfg.xlab=labFn;cfg.labels=true;line(cfg)}
 (function(){
  var d=DATA.oasis.line;
  mk({svg:'#ln-oasis',box:'#cb-ln-oasis',tip:'#tip-ln-oasis',rp:'ln-oasis',N:12,max:200000,ticks:[0,50000,100000,150000,200000],data:d,area:false,peak:6,labelEvery:1,xextra:[{i:11,text:'12월'}],note:'12월은 미집계',marks:[{i:6,text:'162,000'},{i:10,text:'144,530',dx:6}]},function(i){return (i+1)+'월'});
@@ -1665,6 +1749,21 @@ $$('.tbl.fin').forEach(function(tb){
  function paint(){nav.classList.toggle('on-dark',Object.keys(on).some(function(k){return on[k]}))}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.id]=e.isIntersecting;paint()})},{rootMargin:'-8% 0px -88% 0px'});
  dark.forEach(function(s){io.observe(s)});
+})();
+
+/* ===== 25페이지: GREEN AGIT 연간리뷰 모션 (이 장에 도착하면 재생, 벗어나면 멈춤) ===== */
+(function(){
+ var v=document.getElementById('annVid'),b=document.getElementById('annSnd');if(!v||!b)return;
+ var want=false;
+ function label(){b.textContent=v.muted?'소리 켜기':'소리 끄기';b.setAttribute('aria-pressed',v.muted?'false':'true')}
+ v.muted=true;label();
+ if(reduce){v.controls=true;b.hidden=true;return}
+ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){v.preload='auto';o.disconnect()}})},{rootMargin:'150% 0px'}).observe(v);
+ new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){v.muted=!want;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;label();var q=v.play();if(q&&q.catch)q.catch(function(){})});label()}
+  else{v.pause()}
+ })},{threshold:.5}).observe(v);
+ b.addEventListener('click',function(e){e.stopPropagation();want=v.muted;v.muted=!want;label();if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
 })();
 /* ===== 식물 이슈: 막대, 기둥 스프링 ===== */
 (function(){
@@ -1968,12 +2067,12 @@ addEventListener('scroll',lit,{passive:true});lit();
         var g=!isT&&f.querySelector('.work-grid,.wg1,.edu-more,.toc,.wo,.spec-row,#w-gen .two');
         if(g&&g.children.length>1){var k=g.children,a=k[0],z0=k[k.length-1],gw=0;for(var i=0;i<k.length;i++){gw=Math.max(gw,k[i].offsetLeft+k[i].offsetWidth)}gw-=a.offsetLeft;var cs=getComputedStyle(wp),pd=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);
           var need=Math.max(gw+pd,Math.min(1100,vw));wp.style.setProperty('max-width',need+'px','important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}
-        else if(!isT&&sec.id!=='intro'&&sec.id!=='end'&&sec.id!=='contents'){wp.style.setProperty('max-width','1560px','important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}}
+        else if(!isT&&sec.id!=='intro'&&sec.id!=='end'&&sec.id!=='contents'){wp.style.setProperty('max-width',((sec.className.indexOf('mv')>-1||sec.className.indexOf(' cm')>-1)?'2100px':'1560px'),'important');wp.style.setProperty('margin-left','auto','important');wp.style.setProperty('margin-right','auto','important')}}
       f.style.setProperty('--z',1);
       if(isT){f.style.setProperty('--tf','20px');var sc=f.querySelector('.scroll'),tb=f.querySelector('.tbl.fin'),w0=tb.style.width;tb.style.width='max-content';var need=tb.offsetWidth;tb.style.width=w0;
         var pad=f.querySelector('.wrap').clientWidth-sc.clientWidth,H=f.offsetHeight,T=tb.offsetHeight,C=H-T;
         ts.push({f:f,need:need,pad:pad,C:C,T:T,wp:wp})}
-      else{var z=1.5;if(sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='w-g1b'||sec.id==='plants'){var lo=.5,hi=1.5;for(var bi=0;bi<9;bi++){var mid=(lo+hi)/2;f.style.setProperty('--z',mid.toFixed(3));if(f.offsetHeight*mid<=vh-160)lo=mid;else hi=mid}z=lo}else for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if((sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='plants')){f._own=z}else{zs.push(z);su.push(f)}}});
+      else{var z=1.5;if(sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='w-g1b'||sec.id==='oasis'||sec.id==='work3'||sec.id==='g1'||sec.id==='g2'||sec.id==='g3'||sec.id==='gen'||sec.id==='jeju'||sec.id==='eg'||sec.id==='ramen'||sec.id==='plants'){var lo=.5,hi=1.5;for(var bi=0;bi<9;bi++){var mid=(lo+hi)/2;f.style.setProperty('--z',mid.toFixed(3));if(f.offsetHeight*mid<=vh-160)lo=mid;else hi=mid}z=lo}else for(var it=0;it<6;it++){f.style.setProperty('--z',z.toFixed(3));var q=(vh-160)/(f.offsetHeight*z);if(q>=.995&&it>0)break;z=Math.max(.6,Math.min(1.5,z*q*.995))}ss.push(f);if((sec.id==='people2'||sec.id==='req'||sec.id==='w-gen'||sec.id==='w-g1'||sec.id==='plants'||sec.id==='w-g1b'||sec.id==='oasis'||sec.id==='work3'||sec.id==='g1'||sec.id==='g2'||sec.id==='g3'||sec.id==='gen'||sec.id==='jeju'||sec.id==='eg'||sec.id==='ramen')){f._own=z}else{zs.push(z);su.push(f)}}});
     var ZU=Math.min.apply(null,zs.concat([1.5]));for(var k=0;k<6;k++){su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});var w=9;su.forEach(function(f){var q=(vh-160)/(f.offsetHeight*ZU);if(q<w)w=q});if(w>=.99&&w<=1.02)break;ZU=Math.max(.5,Math.min(1.5,ZU*w*.995))}su.forEach(function(f){f.style.setProperty('--z',ZU.toFixed(3))});
     
     var fsv=ts.map(function(t){return 20*Math.min((Math.min(vw,1720)-t.pad*ZU-6)/t.need,(vh-168-t.C*ZU)/t.T)});var F=Math.max(15,Math.min(26,Math.min.apply(null,fsv.concat([26]))));ts.forEach(function(t){t.f.style.setProperty('--z',ZU.toFixed(3));t.f.style.setProperty('--tf',(F/ZU).toFixed(2)+'px');t.wp.style.setProperty('max-width',(1720/ZU).toFixed(0)+'px','important');t.wp.style.setProperty('margin-left','auto','important');t.wp.style.setProperty('margin-right','auto','important')});ss.forEach(function(f){if(f._own){f.style.setProperty('--z',Math.min(ZU,f._own).toFixed(3))}});document.body.classList.remove('fitting');
