@@ -261,7 +261,6 @@ h2.title{font-weight:900;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.12;let
 .req{border-top:1.5px solid var(--ink)}
 .rq{display:grid;grid-template-columns:130px 1fr 1fr 96px;gap:8px 22px;padding:20px 0;border-bottom:1.5px solid var(--line);align-items:start}
 .rq .g{font-weight:900;font-size:15px}
-.rq .g .no{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin-bottom:3px;font-variant-numeric:tabular-nums}
 .rq small{display:block;font-size:12px;font-weight:800;color:var(--ink-3);margin-bottom:2px}
 .rq p{font-size:15.5px;color:var(--ink-2)}
 .rq .st{justify-self:end}
@@ -695,7 +694,7 @@ h2.title,.title{font-size:clamp(2.3rem,3.9vw,3.5rem)!important;line-height:1.12}
 .gtabs a,.gtabs span{font-size:18px;min-height:42px}
 .tabs button{font-size:18px;min-height:46px}
 .rp{font-size:15px}
-.rq p{font-size:20px}.rq .g{font-size:19px}.rq small{font-size:14px}.rq .g .no{font-size:13px}
+.rq p{font-size:20px}.rq .g{font-size:19px}.rq small{font-size:14px}
 .iss h4{font-size:23px}.iss .when{font-size:27px}.iss .where{font-size:17px}.flow3 span{font-size:19px}.flow3 small{font-size:15px}
 .spec p{font-size:26px!important}.spec .tg{font-size:18px}.spec-h h3{font-size:2.6rem}
 .kpi b{font-size:3.6rem}.kpi span{font-size:18px}.kpi small{font-size:16px}
@@ -1149,6 +1148,11 @@ body.presenting #w-g1 .wrap{max-width:1760px!important}
 #w-g1 .wg1 .card .pic-row.one{display:block}
 #w-g1 .wg1 .card .pic-row.one figure{margin:0;position:relative}
 #w-g1 .wg1 .card .pic-row.one img{width:100%;height:150px;object-fit:cover;object-position:top left;border-radius:14px;background:#efede8}
+/* 13페이지: 빼빼로데이 사진(구운란 방식), 사진은 둥글게 */
+.card.pep{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;gap:24px}
+.card.pep .pep-t{flex:1 1 auto;min-width:0}
+.card.pep img{width:150px;max-width:34%;height:auto;aspect-ratio:3/4;border-radius:20px;object-fit:cover;flex:0 0 auto;margin:0}
+.card.stat.egg img{border-radius:20px!important}
 
 /* 교육: 카트 캐릭터 이동, 도착하면 글씨가 눌렸다 복귀 */
 .edu-rail{position:relative;margin-top:34px;padding-top:200px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1455,7 +1459,7 @@ sec('people2','alt',head('01 인력 현황','Kakao &amp; 공동체 근무 인원
   prow(['','VX 총무지원','장애',2,2,2]),prow(['','','비장애',1,1,1]),
   prow(['총 인원','','','',5,'4MM'])],{nc:3,merge:2})+
  '</table></div></div></div>'+
- '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="sbs rv"><div class="sb"><i class="tg g">가든</i><b>에드윈</b><p>단기 가드너</p><u>11/2 계약 종료</u></div><div class="sb"><i class="tg g">가든</i><b>엘리</b><p>가드너</p><u>12/3 퇴사, 대체 인원 1/4 입사 예정</u></div><div class="sb"><i class="tg s">스낵</i><b>아셀라 → 리스</b><p>8h 퇴직 후 대체 채용 완료</p><u>11/16 입사, 수습 중</u></div><div class="sb"><i class="tg s">스낵</i><b>페스 → 헤나</b><p>4h 퇴직 후 대체 채용 완료</p><u>11/23 입사, 수습 중</u></div></div>');
+ '<div class="spec-h rv"><h3>인원 특이현황</h3></div><div class="sbs rv"><div class="sb"><i class="tg g">가든</i><b>에드윈</b><p>단기 가드너</p><u>11/2 계약 종료</u></div><div class="sb"><i class="tg g">가든</i><b>엘리</b><p>가드너</p><u>12/3 퇴사, 채용 진행 중</u></div><div class="sb"><i class="tg s">스낵</i><b>아셀라 → 리스</b><p>8h 퇴직 후 대체 채용 완료</p><u>11/16 입사, 수습 중</u></div><div class="sb"><i class="tg s">스낵</i><b>페스 → 헤나</b><p>4h 퇴직 후 대체 채용 완료</p><u>11/23 입사, 수습 중</u></div></div>');
 
 /* ===== 운영 현황 공통 조각 ===== */
 var MVW={A:1000,B:700,C:1000,D:620,E:1300};
@@ -1601,7 +1605,7 @@ function reqSlide(k){
 function reqInit(k){
   var rows=RQ,list=$('#rl-'+k),f=$('#rf-'+k),g='';
   var h='<div class="rq head"><span>구분</span><span>요청 사항</span><span>대응 현황</span><span style="justify-self:end">상태</span></div>';
-  rows.forEach(function(r,ri){if(r[0])g=r[0];h+='<div class="rq" data-s="'+r[3]+'"><div class="g"><span class="no">'+(ri<9?'0':'')+(ri+1)+'</span>'+g+'</div><div><small>요청 사항</small><p>'+r[1]+'</p></div><div><small>대응 현황</small><p>'+r[2]+'</p></div><div class="st"><span class="pill '+r[3]+'">'+r[4]+'</span></div></div>'});
+  rows.forEach(function(r){if(r[0])g=r[0];h+='<div class="rq" data-s="'+r[3]+'"><div class="g">'+g+'</div><div><small>요청 사항</small><p>'+r[1]+'</p></div><div><small>대응 현황</small><p>'+r[2]+'</p></div><div class="st"><span class="pill '+r[3]+'">'+r[4]+'</span></div></div>'});
   list.innerHTML=h;
   var cnt={all:rows.length,ok:0,go:0,wait:0};rows.forEach(function(r){cnt[r[3]]++});
   f.innerHTML='<i class="ind"></i>';
@@ -1615,7 +1619,7 @@ function reqInit(k){
 /* ===== 업무 공유 ===== */
 sec('w-ora','',head('03 업무 공유 – 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
  '<div class="work-grid two rv">'+
- card('1. 오아시스 큐레이션',['11월 신규 품목 진열 및 대체품 운영','빼빼로데이 이벤트 진행','7A, 8A 라이언 설비 이슈 2건 확인'])+
+ '<div class="card rv pep"><div class="pep-t"><h4>1. 오아시스 큐레이션</h4>'+ul(['11월 신규 품목 진열 및 대체품 운영','빼빼로데이 이벤트 진행','7A, 8A 라이언 설비 이슈 2건 확인'])+'</div><img src="/report/review-2026-11-snack-garden/img/pepero.jpg" alt="오아시스 빼빼로데이 이벤트 진열대" width="158" height="210" loading="lazy"></div>'+
  card('1. 품질 이슈 및 보상',['하늘보리 이취: 49,973원 차감','구운란 곰팡이: 비타민C 젤리 1,120개 보상(201.6만원)','품질 이슈 2개 품목 변경'])+
  card('2. 공동체 스낵바 제안',['KEP 음료 진열 및 운영안 협의','스낵바와 카페 연계 운영 수정안 11/23 송부','총무지원 업무 제안 범위 추가'])+
  '<div class="card rv stat egg"><div class="egg-t"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div><img src="/report/review-2026-11-snack-garden/img/egg.png" alt="냉장 진열대에 놓인 구운란" width="182" height="232" loading="lazy"></div></div>');
@@ -1635,7 +1639,7 @@ sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<di
   '<div class="pic-row one"><figure><img src="/report/review-2026-11-snack-garden/img/msds.png" alt="물질안전보건자료 MSDS 확인 자료" width="412" height="232" loading="lazy"><figcaption>MSDS 확인</figcaption></figure></div></div>'+
  '<div class="card"><h4>2. 동절기 및 운영 개선</h4>'+ul(['조경수 보온 작업 11/27 완료','외부 관수주기 조정','연간 계획 및 리뷰 자료 송부','화단 담배꽁초 발견 보고서 공유(7건)'])+
   '<div class="pic-row"><figure><img src="/report/review-2026-11-snack-garden/img/boon1.jpg" alt="조경수 보온 작업" width="144" height="137" loading="lazy"><figcaption>보온 작업 11/27</figcaption></figure><figure><img src="/report/review-2026-11-snack-garden/img/boon3.jpg" alt="보온 작업 후 화단" width="209" height="134" loading="lazy"></figure></div></div>'+
- '<div class="card ann"><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
+ '<div class="card ann"><h4>3. 26년 리뷰, 27년 계획 자료 송부</h4><div class="annvid" id="annBox"><video id="annVid" src="/report/review-2026-11-snack-garden/img/green-agit.mp4" poster="img/green-agit-poster.jpg" playsinline loop preload="none" aria-label="GREEN AGIT 2026 연간리뷰 2027 제안 모션"></video><button class="endsnd" id="annSnd" type="button" aria-pressed="false">소리 켜기</button></div></div>'+'</div>');
 sec('w-g1b','alt',head('03 업무 공유 - 조경관리','주요 대응 실적')+
  '<div class="cg rv"><div class="card cg-card"><div class="cg-hd"><b>카카오게임즈</b><em>11월 운영비 1,945천원 ▼1.8%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg1.jpg" alt="콩고 11/16 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg2.jpg" alt="콩고 11/16 교체 후" loading="lazy"><i>교체 후</i><figcaption>콩고 11/16</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/gg3.jpg" alt="산세베리아 11/17 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/gg4.jpg" alt="산세베리아 11/17 교체 후" loading="lazy"><i>교체 후</i><figcaption>산세베리아 11/17</figcaption></figure></div></div><p class="cg-one">임원실 화분 이동 및 상태 확인</p></div><div class="card cg-card"><div class="cg-hd"><b>카카오모빌리티</b><em>11월 운영비 2,870천원 ▼0.7%</em></div><div class="cg-ph"><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg1.jpg" alt="후마타고사리 11/3 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg2.jpg" alt="후마타고사리 11/3 교체 후" loading="lazy"><i>교체 후</i><figcaption>후마타고사리 11/3</figcaption></figure></div><div class="cg-pr"><figure><img src="/report/review-2026-11-snack-garden/img/mg3.jpg" alt="뱅갈고무나무 11/9 교체 전" loading="lazy"><i>교체 전</i></figure><figure><img src="/report/review-2026-11-snack-garden/img/mg4.jpg" alt="뱅갈고무나무 11/9 교체 후" loading="lazy"><i>교체 후</i><figcaption>뱅갈고무나무 11/9</figcaption></figure></div></div><p class="cg-one">아레카야자 7포트 보식(11/16~20), 잔여 식재 검토</p></div><div class="cg-tb"><div class="cg-th"><span></span><span>카카오게임즈</span><span>카카오모빌리티</span></div><div class="cg-tr"><b>식물 교체</b><span>3건 (수종 변경 0건)</span><span>24건 (수종 변경 6건)</span></div><div class="cg-tr"><b>식물 이슈</b><span>4건, 해결 4, 진행 0</span><span>29건, 해결 29, 진행 0</span></div><div class="cg-tr"><b>관리 기록</b><span>19건 (관리한 날 19 / 21일)</span><span>29건 (8·9·13층)</span></div><div class="cg-tr"><b>현장 사진</b><span>62장</span><span>85장</span></div><div class="cg-tr"><b>VOC</b><span>0건</span><span>0건</span></div></div></div>');
 sec('work1b','alt',head('03 업무 공유 - 조경관리','크루 교육')+
