@@ -261,6 +261,7 @@ h2.title{font-weight:900;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.12;let
 .req{border-top:1.5px solid var(--ink)}
 .rq{display:grid;grid-template-columns:130px 1fr 1fr 96px;gap:8px 22px;padding:20px 0;border-bottom:1.5px solid var(--line);align-items:start}
 .rq .g{font-weight:900;font-size:15px}
+.rq .g .no{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin-bottom:3px;font-variant-numeric:tabular-nums}
 .rq small{display:block;font-size:12px;font-weight:800;color:var(--ink-3);margin-bottom:2px}
 .rq p{font-size:15.5px;color:var(--ink-2)}
 .rq .st{justify-self:end}
@@ -694,7 +695,7 @@ h2.title,.title{font-size:clamp(2.3rem,3.9vw,3.5rem)!important;line-height:1.12}
 .gtabs a,.gtabs span{font-size:18px;min-height:42px}
 .tabs button{font-size:18px;min-height:46px}
 .rp{font-size:15px}
-.rq p{font-size:20px}.rq .g{font-size:19px}.rq small{font-size:14px}
+.rq p{font-size:20px}.rq .g{font-size:19px}.rq small{font-size:14px}.rq .g .no{font-size:13px}
 .iss h4{font-size:23px}.iss .when{font-size:27px}.iss .where{font-size:17px}.flow3 span{font-size:19px}.flow3 small{font-size:15px}
 .spec p{font-size:26px!important}.spec .tg{font-size:18px}.spec-h h3{font-size:2.6rem}
 .kpi b{font-size:3.6rem}.kpi span{font-size:18px}.kpi small{font-size:16px}
@@ -1600,7 +1601,7 @@ function reqSlide(k){
 function reqInit(k){
   var rows=RQ,list=$('#rl-'+k),f=$('#rf-'+k),g='';
   var h='<div class="rq head"><span>구분</span><span>요청 사항</span><span>대응 현황</span><span style="justify-self:end">상태</span></div>';
-  rows.forEach(function(r){if(r[0])g=r[0];h+='<div class="rq" data-s="'+r[3]+'"><div class="g">'+g+'</div><div><small>요청 사항</small><p>'+r[1]+'</p></div><div><small>대응 현황</small><p>'+r[2]+'</p></div><div class="st"><span class="pill '+r[3]+'">'+r[4]+'</span></div></div>'});
+  rows.forEach(function(r,ri){if(r[0])g=r[0];h+='<div class="rq" data-s="'+r[3]+'"><div class="g"><span class="no">'+(ri<9?'0':'')+(ri+1)+'</span>'+g+'</div><div><small>요청 사항</small><p>'+r[1]+'</p></div><div><small>대응 현황</small><p>'+r[2]+'</p></div><div class="st"><span class="pill '+r[3]+'">'+r[4]+'</span></div></div>'});
   list.innerHTML=h;
   var cnt={all:rows.length,ok:0,go:0,wait:0};rows.forEach(function(r){cnt[r[3]]++});
   f.innerHTML='<i class="ind"></i>';
