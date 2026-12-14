@@ -1492,32 +1492,32 @@ function buyTable(rows,extra){
 /* 5 오아시스 판교: 그래프와 변동 요인 */
 var MV='B'; /* 오아시스 판교: 6·7페이지를 B안으로 합친 슬라이드 */
 if(MV){
- sec('oasis','alt mv'+MV,head('02 운영 현황 – 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
+ sec('oasis','alt mv'+MV,head('02 운영 현황 - 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
  '<div class="mvg rv">'+lineCard('ln-oasis','판교 아지트 운영비 청구 금액','(단위:천원)')+
  why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 단백질쉐이크 등 간편식 매입 증가']]})+
  '<div class="card rv mvt"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.oasis.rows)+'</div>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div></div>');
 }else{
-sec('oasis','alt',head('02 운영 현황 – 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
+sec('oasis','alt',head('02 운영 현황 - 오아시스','오아시스 판교 오피스','카카오 오아시스 판교/제주/EG 오피스의 월별 매입 현황을 공유 드립니다.')+
  '<div class="grid-2 rv">'+lineCard('ln-oasis','판교 아지트 운영비 청구 금액','(단위:천원)')+
  why({pct:'32.0',label:'전월 대비 32.0% 증가',range:'106,910 → 141,077천원',lines:['과세(+42.2%), 간편식(+49.0%) 증가',['음료 +22.0%, 부자재 소계 -25.8%','구운란, 단백질쉐이크 등 간편식 매입 증가']]})+'</div>');
 /* 6 오아시스 판교: 매입 표 */
-sec('oasis2','alt',head('02 운영 현황 – 오아시스','오아시스 판교 매입 현황')+'<div class="card rv" style="margin-top:28px"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.oasis.rows)+'</div>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
+sec('oasis2','alt',head('02 운영 현황 - 오아시스','오아시스 판교 매입 현황')+'<div class="card rv" style="margin-top:28px"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">(단위:천원)</h3>'+avgCard(DATA.oasis.rows)+'</div>'+buyTable(DATA.oasis.rows)+'<p class="note">'+NOTE1+'</p></div>');
 }
 /* 7 제주 */
 function mvSlide(id,cls,kick,title,lead,left,tableCard){sec(id,(cls?cls+' ':'')+'mvB',head(kick,title,lead)+'<div class="mvg rv"><div class="mvl">'+left+'</div>'+tableCard+'</div>')}
 function tcard(unit,k,extra,note){return '<div class="card rv mvt"><div class="th-row"><h3 class="unit" style="margin-bottom:10px">'+unit+'</h3>'+avgCard(DATA[k].rows)+'</div>'+buyTable(DATA[k].rows,extra)+'<p class="note">'+note+'</p></div>'}
 /* 7 제주: 그래프, 변동 요인, 매입 표를 한 장에 */
-mvSlide('jeju','','02 운영 현황 – 오아시스','오아시스 제주 오피스','카카오 오아시스 제주 오피스의 월별 매입 현황을 공유드립니다.',
+mvSlide('jeju','','02 운영 현황 - 오아시스','오아시스 제주 오피스','카카오 오아시스 제주 오피스의 월별 매입 현황을 공유드립니다.',
  lineCard('ln-jeju','제주 닷투 운영비 청구 금액','(단위:천원)')+
  why({pct:'3.1',label:'전월 대비 3.1% 증가(소폭)',range:'4,475 → 4,613천원',lines:['과세 스낵 +13.3%, 비과세 -17.0%','부자재 54 → 41천원(-25.0%)']}),
  tcard('(단위:천원)','jeju',true,NOTE1));
 /* 8 EG */
-mvSlide('eg','alt','02 운영 현황 – 오아시스','오아시스 EG 오피스','카카오 오아시스 EG 오피스의 월별 매입 현황을 공유드립니다.',
+mvSlide('eg','alt','02 운영 현황 - 오아시스','오아시스 EG 오피스','카카오 오아시스 EG 오피스의 월별 매입 현황을 공유드립니다.',
  lineCard('ln-eg','EG빌딩 운영비 청구 금액','(단위:천원)')+
  why({pct:'41.0',label:'전월 대비 41.0% 증가',range:'244 → 344천원',lines:['음료 매입 +44.6%, 비과세 동일','하늘보리, 블랙빈티 등 발주량 증가','음료 재고 보충에 따른 변동']}),
  tcard('(단위:천원)','eg',true,'* 수리비, 배송비 등 기타비용(부자재)은 기재하지 않음, 천원 미만 반올림으로 합계 ±1 차이 가능'+TRN));
 /* 9 라면존 */
-mvSlide('ramen','','02 운영 현황 – 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.',
+mvSlide('ramen','','02 운영 현황 - 라면존','라면존 매입 및 매출','카카오 라면존 월별 매입 현황 및 매출 공유드립니다.',
  lineCard('ln-ramen','라면존 운영비 청구 금액','(단위, 천원)')+lineCard('ln-ramen2','라면존 매출 금액','(단위, 천원)')+
  why({pct:'8.5',label:'전월 대비 8.5% 증가',range:'4,166 → 4,519천원',lines:['라면(+11.4%), 과세(+7.8%) 증가','부자재 소계 -4.8%, 매출 +13.4%']}),
  tcard('(단위, 천원)','ramen',false,NOTE1));
@@ -1617,16 +1617,16 @@ function reqInit(k){
 }
 
 /* ===== 업무 공유 ===== */
-sec('w-ora','',head('03 업무 공유 – 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
+sec('w-ora','',head('03 업무 공유 - 오아시스&amp;라면존','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
  '<div class="work-grid two rv">'+
  '<div class="card rv pep"><div class="pep-t"><h4>1. 오아시스 큐레이션</h4>'+ul(['11월 신규 품목 진열 및 대체품 운영','빼빼로데이 이벤트 진행','7A, 8A 라이언 설비 이슈 2건 확인'])+'</div><img src="/report/review-2026-11-snack-garden/img/pepero.jpg" alt="오아시스 빼빼로데이 이벤트 진열대" width="158" height="210" loading="lazy"></div>'+
- card('1. 품질 이슈 및 보상',['하늘보리 이취: 49,973원 차감','구운란 곰팡이: 비타민C 젤리 1,120개 보상(201.6만원)','품질 이슈 2개 품목 변경'])+
- card('2. 공동체 스낵바 제안',['KEP 음료 진열 및 운영안 협의','스낵바와 카페 연계 운영 수정안 11/23 송부','총무지원 업무 제안 범위 추가'])+
+ card('2. 품질 이슈 및 보상',['하늘보리 이취: 49,973원 차감','구운란 곰팡이: 비타민C 젤리 1,120개 보상(201.6만원)','품질 이슈 2개 품목 변경'])+
+ card('3. 공동체 스낵바 제안',['KEP 음료 진열 및 운영안 협의','스낵바와 카페 연계 운영 수정안 11/23 송부','총무지원 업무 제안 범위 추가'])+
  '<div class="card rv stat egg"><div class="egg-t"><span class="sm">구운란 주간 진열 확대</span><div class="st-big">3일 → 5일</div><p>11/30부터 적용</p></div><img src="/report/review-2026-11-snack-garden/img/egg.png" alt="냉장 진열대에 놓인 구운란" width="182" height="232" loading="lazy"></div></div>');
-sec('w-ora3','alt',head('03 업무 공유 – 오아시스&amp;라면존','2. 라면존 프로모션 및 설비 관리')+
- '<div class="wo rv"><div class="card"><h4>11월 주요 대응 실적</h4>'+ul(['무파마탕면 프로모션 운영(11/3~)','11/6 라면기기 컨트롤보드 교체(미청구)','11/27 라면 조리기 고장 → 12/3 수리 완료','포충기 교체 완료'])+'</div>'+
+sec('w-ora3','alt',head('03 업무 공유 - 오아시스&amp;라면존','4. 라면존 프로모션 및 설비 관리')+
+ '<div class="wo rv"><div class="card"><h4>주요 대응 실적</h4>'+ul(['무파마탕면 프로모션 운영(11/3~)','11/6 라면기기 컨트롤보드 교체(미청구)','11/27 라면 조리기 고장 → 12/3 수리 완료','포충기 교체 완료'])+'</div>'+
  '<figure class="poster"><img src="/report/review-2026-11-snack-garden/img/mupama.png" alt="무파마탕면 프로모션 안내 이미지" width="529" height="393" loading="lazy"><figcaption>무파마탕면 프로모션 운영(11/3~)</figcaption></figure></div>');
-sec('w-ora2','alt',head('03 업무 공유 – 오아시스&amp;라면존','12월 주요 업무 계획')+
+sec('w-ora2','alt',head('03 업무 공유 - 오아시스&amp;라면존','12월 주요 업무 계획')+
  '<div class="work-grid four rv" style="margin-top:28px">'+
  card('진열 및 프로모션',['멸치칼국수 프로모션 운영(870원)','전월 잔여 재고 활용 대체 진열(12/1~)','구운란 주 5일 운영 추이 확인','2027년 1월 큐레이션 품목 검토'])+
  card('공동체 사업 제안 후속',['KEP 수정 제안 후속 협의','삼성웰스토리 상품 소싱 및 납품 협력 검토','카카오페이 운영비와 공급단가 검토'])+
@@ -1661,7 +1661,7 @@ sec('w-g3','alt',head('03 업무 공유 - 조경관리','12월 업무 계획')+'
  card('판교아지트 | 안전 및 생육 관리',['외부 수도 중단 대응, 에스원 협의','해충 반복 구역 배양토 교체, 외부 자문','5층 경사턱 사이니지 위치, 이미지 공유','식물 조명 교체계획 재수립','B동 5층 카페 플랜트박스 보식, 조명 설치'])+
  card('인력 조정 및 관리 기준 정비',['엘리 12/3 퇴직, 파인 현장 리딩','대체 매니저 채용 및 1월 입사 일정 조율','2027년 운영계획 후속 검토','꽁초 사이니지 순화 문구 확인, 회신','SLA 평가기간 변경 회신(27년 2월)'])+
  card('공동체 | 게임즈 및 모빌리티',['게임즈 12월 교체 식물 검토','모빌리티 교체 식물 검토 및 구매','클로버 2h 아지트 지원 운영안 협의'])+'</div>');
-sec('w-gen','',head('03 업무 공유 – VX 총무 지원','총무지원 업무')+
+sec('w-gen','',head('03 업무 공유 - VX 총무 지원','총무지원 업무')+
  '<div class="gd rv">'+
  '<div class="gcol"><div class="gsub"><i></i><h3>11월 정기 업무</h3></div>'+
  card('우편 및 법인차량 지원',['등기, 택배 발신 및 우편물 인계 절차 점검','법인차량 정기관리 지원'])+
