@@ -1123,6 +1123,8 @@ body.presenting #w-g1 .wrap{max-width:1500px!important;margin-left:auto!importan
 /* 마지막 페이지: 영상 조금 작게, 노란 박스는 라임색 */
 .endvid{width:min(100%,calc(100svh - 300px),640px)!important;margin-top:24px!important}
 #end .endsnd,#end .btns .btn{background:#C6F432!important;color:#0A0A0A!important}
+#end .endvid{aspect-ratio:16/9!important;width:min(100%,calc((100svh - 300px)*16/9),1100px)!important}
+#end .endvid video{object-fit:contain}
 #end .btns .btn:hover{background:#d4ff4a!important}
 /* 1페이지: 스낵 & 가든 사업팀 줄은 한 단계 작게 */
 .hero h1 em{font-size:.74em;white-space:nowrap}
