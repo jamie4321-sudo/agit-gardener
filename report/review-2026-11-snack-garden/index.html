@@ -1125,6 +1125,14 @@ body.presenting #w-g1 .wrap{max-width:1500px!important;margin-left:auto!importan
 #end .endsnd,#end .btns .btn{background:#C6F432!important;color:#0A0A0A!important}
 #end .endvid{aspect-ratio:16/9!important;width:min(100%,calc((100svh - 300px)*16/9),1100px)!important}
 #end .endvid video{object-fit:contain}
+/* 15페이지: 카드 높이를 같은 줄끼리 맞추고 가로세로 간격 동일 */
+#w-ora2 .work-grid.four{align-items:stretch!important;gap:16px!important}
+#w-ora2 .work-grid.four .card{height:100%;margin:0!important}
+#w-ora2 .work-grid.four .card{display:flex;flex-direction:column}
+#w-ora2 .work-grid.four .chk{flex:1;display:flex;flex-direction:column}
+#w-ora2 .work-grid.four .chk li{flex:1;display:flex;align-items:center}
+#w-ora2 .work-grid.four .chk li::before{top:50%;transform:translateY(-50%)}
+
 #end .btns .btn:hover{background:#d4ff4a!important}
 /* 1페이지: 스낵 & 가든 사업팀 줄은 한 단계 작게 */
 .hero h1 em{font-size:.74em;white-space:nowrap}
@@ -1630,9 +1638,9 @@ sec('w-ora3','alt',head('03 업무 공유 - 오아시스&amp;라면존','4. 라�
  '<figure class="poster"><img src="/report/review-2026-11-snack-garden/img/mupama.png" alt="무파마탕면 프로모션 안내 이미지" width="529" height="393" loading="lazy"><figcaption>무파마탕면 프로모션 운영(11/3~)</figcaption></figure></div>');
 sec('w-ora2','alt',head('03 업무 공유 - 오아시스&amp;라면존','12월 업무 계획')+
  '<div class="work-grid four rv" style="margin-top:28px">'+
- card('진열 및 프로모션',['멸치칼국수 프로모션 운영(870원)','전월 잔여 재고 활용 대체 진열(12/1~)','구운란 주 5일 운영 추이 확인','2027년 1월 큐레이션 품목 검토'])+
- card('공동체 사업 제안 후속',['KEP 수정 제안 후속 협의','삼성웰스토리 상품 소싱 및 납품 협력 검토','카카오페이 운영비와 공급단가 검토'])+
+ card('진열 및 프로모션',['멸치칼국수 프로모션 운영(870원)','전월 잔여 재고 활용 대체 진열(12/1~)','구운란 주 5일 운영 추이 확인','2027년 1월 큐레이션 품목 검토','오아시스 카카오 땡큐데이 진행 여부 검토','12월 크리스마스 등 이벤트 여부 검토 예정'])+
  card('품질 및 설비 관리',['구운란 등 품질 이슈 재발 여부 확인','7A, 8A 라이언 설비 상태 점검','라면 조리기 수리 후 가동 모니터링','연말 재고 및 운영비 추이 점검'])+
+ card('공동체 사업 제안 후속',['KEP 수정 제안 후속 협의','삼성웰스토리 상품 소싱 및 납품 협력 검토','카카오페이 운영비와 공급단가 검토'])+
  card('인력 및 운영 관리',['애셔 VX 이동에 따른 8h 대체 채용','신입 크루 직무 적응 및 업무 교육','연말 평가 피드백 및 면담','2027년 운영계획 정리'])+'</div>');
 /* 조경: 11월 정기 운영 (사진 포함) */
 sec('w-g1','',head('03 업무 공유 - 조경관리','11월 정기 운영')+'<div class="sub-h rv"><h3>주요 대응 실적</h3></div>'+
