@@ -1,24 +1,10 @@
 -- v16: 관리자 설정에서 크루 비밀번호(숫자 4자리) 보기
 -- 지금까지는 암호화(pin_hash)로만 저장돼 있어 볼 수 없었어요.
--- 1) pin_plain 칸 추가  2) 기존 비밀번호를 0000~9999 대입으로 되찾아 채움  3) 앞으로 저장할 때도 같이 기록
+-- 1) pin_plain 칸 추가  2) (v16b에서 기존 비밀번호 채움)  3) 앞으로 저장할 때도 같이 기록
 -- 4) 관리자만 읽는 ag_member_pins 함수
--- 기존 비밀번호 되찾기는 크루 1명당 수십 초 걸릴 수 있어요. 오류(timeout)가 나면 한 번 더 실행하면 이어서 채워요.
+-- 이 파일은 빠르게 끝나요. 기존 비밀번호 채우기는 v16b_pin_recover.sql 을 이어서 실행해요.
 
 alter table ag_members add column if not exists pin_plain text;
-
-do $$
-declare r record; i int; v text;
-begin
-  for r in select id, pin_hash from ag_members where pin_plain is null loop
-    for i in 0..9999 loop
-      v := lpad(i::text, 4, '0');
-      if r.pin_hash = extensions.crypt(v, r.pin_hash) then
-        update ag_members set pin_plain = v where id = r.id;
-        exit;
-      end if;
-    end loop;
-  end loop;
-end $$;
 
 create or replace function ag_member_save(p_token text, p_id uuid, p_name text, p_role text, p_pin text, p_sort int, p_active boolean) returns uuid
 language plpgsql security definer set search_path = public, extensions as $$
