@@ -90,6 +90,7 @@ const remote = {
   zoneOrder(t, codes) { return this.rpc("ag_zone_order", { p_token: t, p_codes: codes }); },
   memberSave(t, m) { return this.rpc("ag_member_save", { p_token: t, p_id: m.id || null, p_name: m.name, p_role: m.role, p_pin: m.pin || null, p_sort: m.sort, p_active: m.active }); },
   memberPin(t, id, pin) { return this.rpc("ag_member_pin", { p_token: t, p_id: id, p_pin: pin }); },
+  memberPins(t) { return this.rpc("ag_member_pins", { p_token: t }); },
   issueList(t, status) { return this.rpc("ag_issue_list", { p_token: t, p_status: status, p_limit: 60 }); },
   issuePhoto(t, id) { return this.rpc("ag_issue_photo", { p_token: t, p_id: id }); },
   issueWeek(t, from) { return this.rpc("ag_issue_week", { p_token: t, p_from: from }); },
@@ -201,6 +202,7 @@ const demo = {
     const d = this.db(), m = d.members.find(x => x.id === id); if (!m) throw new Error("크루를 찾지 못했어요");
     m.pin = pin; this.put(d);
   },
+  async memberPins(t) { this.adm(t); return this.db().members.map(m => ({ id: m.id, pin: m.pin })); },
   async memberDelete(t, id) {
     const me = this.adm(t); if (id === me.id) throw new Error("내 계정은 삭제할 수 없어요");
     const d = this.db(); d.members = d.members.filter(x => x.id !== id); d.assign = d.assign.filter(x => x.member !== id); this.put(d);
@@ -460,7 +462,13 @@ async function boot() {
   }
   await showLogin();
 }
-async function loadBoard() { S.board = await S.api.board(S.sess.token, S.day); }
+async function loadBoard() {
+  S.board = await S.api.board(S.sess.token, S.day);
+  // 관리자에게만: 크루별 현재 비밀번호 (v16.sql 실행 전이면 조용히 숨김)
+  if (S.board?.me?.role === "admin") {
+    try { S.pins = Object.fromEntries((await S.api.memberPins(S.sess.token) || []).map(r => [r.id, r.pin])); } catch (e) { S.pins = null; }
+  } else S.pins = null;
+}
 function logoutLocal() { drop(SESSION_KEY); S.sess = null; S.board = null; S.issues = null; S.sheet = null; S.view = null; S.pick = null; S.pin = ""; S.pinMsg = ""; S.day = today(); }
 
 async function showLogin() {
@@ -841,7 +849,7 @@ function viewAdmin() {
     <div class="rows">${S.board.members.map((m, i, a) => {
       const zs = sortZones(assignOf(m.id)?.zones || []), mine = m.id === S.board.me.id;
       return `<article class="row row--admin">${avatar(m, "av--lg")}
-      <div class="row__body"><div class="row__who"><b>${esc(m.name)}${mine ? '<span class="tag tag--me">나</span>' : ""}</b><small>${roleName(m.role)}${m.role === "admin" ? "" : ` · ${zs.length ? esc(zs.join(", ")) : "맡은 층 없음"}`}</small></div></div>
+      <div class="row__body"><div class="row__who"><b>${esc(m.name)}${mine ? '<span class="tag tag--me">나</span>' : ""}</b><small>${roleName(m.role)}${m.role === "admin" ? "" : ` · ${zs.length ? esc(zs.join(", ")) : "맡은 층 없음"}`}</small>${S.pins ? `<small class="row__pin">비밀번호 <b>${S.pins[m.id] ? esc(S.pins[m.id]) : "알 수 없음"}</b></small>` : ""}</div></div>
       <div class="row__acts">${arrows("member", m.id, i, a.length)}<button class="btn btn--sm" data-act="edit-pin" data-id="${esc(m.id)}">${I.key} 비밀번호</button><button class="btn btn--sm" data-act="edit-member" data-id="${esc(m.id)}">수정</button>${mine ? "" : `<button class="btn btn--sm btn--danger" data-act="ask-del" data-k="member" data-id="${esc(m.id)}">삭제</button>`}</div></article>`;
     }).join("")}</div>
     <button class="btn btn--ink add-btn" data-act="edit-member" data-id="">${I.plus} 크루 추가</button>
@@ -1251,7 +1259,7 @@ function renderSheet() {
   if (s.type === "pin") {
     const m = S.board.members.find(x => x.id === s.id);
     return `<div class="scrim" data-act="close"></div><section class="sheet sheet--sm" role="dialog" aria-modal="true" aria-label="${esc(m.name)} 비밀번호">
-      <div class="sheet__h">${avatar(m, "av--lg")}<div><h2>${esc(m.name)}님 비밀번호</h2><p>숫자 4자리로 새로 정해요</p></div><button class="x" data-act="close" aria-label="닫기">${I.x}</button></div>
+      <div class="sheet__h">${avatar(m, "av--lg")}<div><h2>${esc(m.name)}님 비밀번호</h2><p>${S.pins && S.pins[m.id] ? `지금 비밀번호 <b>${esc(S.pins[m.id])}</b> · ` : ""}숫자 4자리로 새로 정해요</p></div><button class="x" data-act="close" aria-label="닫기">${I.x}</button></div>
       <div class="sheet__b">
         <div class="field"><label for="p-new">새 비밀번호</label><input id="p-new" class="pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="••••" autofocus></div>
         <div class="field"><label for="p-again">한 번 더</label><input id="p-again" class="pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="••••"></div>

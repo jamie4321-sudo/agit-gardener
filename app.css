@@ -755,3 +755,6 @@ body.is-edu .main{visibility:hidden}
 .rs-now li{padding:.3rem .4rem .3rem .9rem}
 @media (max-width:860px){.row,.row--admin{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){.who button{min-height:4.4rem;padding:.7rem .5rem}.who b{font-size:1.25rem}}
+
+.row__who small.row__pin{color:var(--ink-2,#333)}
+.row__pin b{font-variant-numeric:tabular-nums;letter-spacing:.12em;font-weight:800}
