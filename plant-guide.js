@@ -205,25 +205,26 @@ async function shrinkPhoto(file) {
     const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("read")); i.src = url; });
     const draw = max => { const r = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
       c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c; };
-    const blob = await new Promise(ok => draw(1280).toBlob(ok, "image/jpeg", .85));
-    return { blob, thumb: draw(480).toDataURL("image/jpeg", .7) };
+    const big = draw(1280), blob = await new Promise(ok => big.toBlob(ok, "image/jpeg", .85));
+    // full·thumb = 현장 이슈에 붙일 때 쓰는 모양 (app.js shrink 와 같은 크기)
+    return { blob, full: big.toDataURL("image/jpeg", .72), thumb: draw(480).toDataURL("image/jpeg", .7), small: draw(320).toDataURL("image/jpeg", .65) };
   } finally { URL.revokeObjectURL(url); }
 }
 
 const ERR = {
   quota: "오늘 쓸 수 있는 횟수(500번)를 다 썼어요. 내일 오전 9시에 다시 돼요.",
-  nokey: "아직 Pl@ntNet 열쇠가 연결되지 않았어요. 관리자에게 알려 주세요.",
+  nokey: "아직 판별 열쇠가 연결되지 않았어요. 관리자에게 알려 주세요.",
   big: "사진이 너무 커요. 다시 찍어 주세요.",
   net: "인터넷이 불안정해요. 잠시 뒤 다시 해 봐요.",
   read: "사진을 읽지 못했어요. 다른 사진으로 해 봐요.",
 };
 async function identify(file) {
   const S = ctx.S;
-  const s = S.sheet = { type: "plant-id", busy: true, thumb: "", res: null, err: "" };
+  const s = S.sheet = { type: "plant-id", busy: true, thumb: "", res: null, err: "", health: null };
   ctx.render();
   try {
-    const { blob, thumb } = await shrinkPhoto(file);
-    s.thumb = thumb; if (S.sheet === s) ctx.render();
+    const ph = await shrinkPhoto(file), blob = ph.blob;
+    s.thumb = ph.thumb; s.photo = { full: ph.full, thumb: ph.small }; s.blob = blob; if (S.sheet === s) ctx.render();
     const fd = new FormData(); fd.append("image", blob, "plant.jpg");
     let r;
     try { r = await fetch("/api/identify", { method: "POST", body: fd }); } catch (e) { throw new Error("net"); }
@@ -233,6 +234,49 @@ async function identify(file) {
   } catch (e) { s.err = ERR[e.message] || ERR.net; }
   s.busy = false;
   if (S.sheet === s) ctx.render();
+  // 이름을 찾았든 못 찾았든 사진이 있으면 건강 체크 (같은 종으로 찾았으면 그 식물 기준으로)
+  if (s.blob && !s.res?.notPlant) { const b = s.res?.agit?.[0]; checkHealth(s, b?.how === "same" ? b.p : null); }
+}
+
+/* ── 건강 체크 (Gemini) ── 이름은 Pl@ntNet, 상태는 Gemini */
+const HERR = { quota: "오늘 건강 체크를 너무 많이 했어요. 잠시 뒤 다시 해 봐요.", nokey: "아직 건강 체크 열쇠가 연결되지 않았어요. 관리자에게 알려 주세요." };
+async function checkHealth(s, p) {
+  const S = ctx.S;
+  s.health = { busy: true, id: p?.id || "", res: null, err: "" };
+  if (S.sheet === s) ctx.render();
+  const h = s.health;
+  try {
+    const fd = new FormData(); fd.append("image", s.blob, "plant.jpg");
+    if (p) [["n", p.n], ["sci", p.sci], ["w", p.w], ["sign", p.sign], ["tip", p.tip]].forEach(([k, v]) => v && fd.append(k, v));
+    let r;
+    try { r = await fetch("/api/health", { method: "POST", body: fd }); } catch (e) { throw new Error("net"); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "net");
+    h.res = j;
+  } catch (e) { h.err = HERR[e.message] || ERR[e.message] || "건강 체크를 하지 못했어요. 잠시 뒤 다시 해 봐요."; }
+  h.busy = false;
+  if (S.sheet === s && s.health === h) ctx.render();
+}
+const HS = { good: ["건강해요", "is-good"], watch: ["지켜봐요", "is-watch"], act: ["돌봐 주세요", "is-act"] };
+function healthView(s) {
+  const h = s.health; if (!h) return "";
+  const p = BY[h.id], who = p ? esc(p.n) : "이 식물";
+  const head = `<h3 class="pg-id-h">${who} 건강 체크</h3>`;
+  if (h.busy) return head + `<div class="pg-hc pg-hc--wait"><span class="pg-spin" aria-hidden="true"></span><p>잎 상태를 살펴보는 중이에요…</p></div>`;
+  if (h.err) return head + `<div class="pg-hc"><p>${esc(h.err)}</p></div>`;
+  const r = h.res;
+  if (!r.photoOk) return head + `<div class="pg-hc"><p><b>사진으로는 상태를 보기 어려워요.</b> 잎이 화면을 꽉 채우게, 밝은 곳에서 다시 찍어 주세요.</p></div>`;
+  const [lab, cls] = HS[r.status] || HS.watch;
+  const li = xs => xs.map(x => `<li>${esc(x)}</li>`).join("");
+  return head + `<div class="pg-hc ${cls}">
+      <div class="pg-hc__top"><span class="pg-hc__badge">${lab}</span>${r.confidence === "low" ? `<small>사진만으로는 확실하지 않아요</small>` : ""}</div>
+      <p class="pg-hc__sum">${esc(r.summary)}</p>
+      ${r.signs.length ? `<h4>보이는 모습</h4><ul>${li(r.signs)}</ul>` : ""}
+      ${r.todo.length ? `<h4>오늘 할 일</h4><ol>${li(r.todo)}</ol>` : ""}
+      ${r.cause && r.status !== "good" ? `<p class="pg-hc__cause">의심되는 원인 · ${esc(r.cause)}</p>` : ""}
+      ${r.status !== "good" ? `<button class="btn ${r.issue || r.status === "act" ? "btn--main" : ""} btn--wide" data-act="pg-issue">${ctx.I.cam} 현장 이슈로 올리기</button>` : ""}
+      <p class="pg-hc__note">AI가 사진만 보고 한 1차 체크예요. 걱정되면 관리자에게 꼭 알려 주세요.</p>
+    </div>`;
 }
 
 function idSheet() {
@@ -250,18 +294,19 @@ function idSheet() {
         <span class="pg-id-card__s ${x.how}">${x.how === "same" ? "거의 같아요" : "비슷해요"}<em class="num">${pct(x.score)}</em></span>
       </button>`).join("");
     body = notPlant ? `<div class="pg-id-msg"><b>식물을 찾지 못했어요</b><p>잎이나 꽃이 화면 가운데에 크게 나오게 다시 찍어 봐요.</p></div>`
-      : `${agit.length ? `<h3 class="pg-id-h">아지트 식물 중에서는</h3><div class="pg-id-list">${cards}</div>`
+      : `${agit.length ? `<h3 class="pg-id-h">아지트 식물 중에서는 <small>누르면 자세히 봐요</small></h3><div class="pg-id-list">${cards}</div>`
           : `<div class="pg-id-msg"><b>아지트 도감에 없는 식물 같아요</b><p>새로 들어온 식물이면 관리자에게 알려 주세요.</p></div>`}
         ${low ? `<p class="pg-id-tip">확신이 낮아요. 잎 하나가 화면을 꽉 채우게 가까이, 밝은 곳에서 다시 찍으면 더 정확해요.</p>` : ""}
         ${t ? `<details class="pg-id-raw"><summary>Pl@ntNet이 본 결과</summary><ol>${top.slice(0, 5).map(r => `<li><i>${esc(r.sci)}</i>${r.common?.[0] ? ` · ${esc(r.common[0])}` : ""}<em class="num">${pct(r.score)}</em></li>`).join("")}</ol></details>` : ""}`;
   }
   return `<div class="scrim" data-act="close"></div><section class="sheet pg-sheet pg-id" role="dialog" aria-modal="true" aria-label="사진으로 식물 찾기">
-    <div class="sheet__h"><div><h2>사진으로 식물 찾기</h2><p>맞는 식물을 누르면 자세히 볼 수 있어요</p></div><button class="x" data-act="close" aria-label="닫기">${I.x}</button></div>
+    <div class="sheet__h"><div><h2>사진으로 식물 찾기</h2><p>이름과 건강 상태를 함께 봐요</p></div><button class="x" data-act="close" aria-label="닫기">${I.x}</button></div>
     <div class="sheet__b">
       ${s.thumb ? `<img class="pg-id-photo" src="${s.thumb}" alt="찍은 사진">` : ""}
+      ${s.busy ? "" : healthView(s)}
       ${body}
       ${s.busy ? "" : camBtn("다시 찍기", "btn btn--wide pg-cam-again")}
-      <p class="pg-id-credit">식물 판별: <a href="https://my.plantnet.org/" target="_blank" rel="noopener">Pl@ntNet</a> · 사진은 판별에만 쓰고 저장하지 않아요</p>
+      <p class="pg-id-credit">식물 이름: <a href="https://my.plantnet.org/" target="_blank" rel="noopener">Pl@ntNet</a> · 건강 체크: Google Gemini · 사진은 판별에만 쓰고 저장하지 않아요</p>
     </div></section>`;
 }
 document.addEventListener("change", e => {
@@ -321,6 +366,13 @@ function act(a, el) {
     case "pg-sort": s.sort = s.sort === "many" ? "abc" : "many"; break;
     case "pg-open": S.sheet = { type: "plant", id: el.dataset.id }; ctx.render(); document.querySelector(".pg-sheet")?.scrollTo({ top: 0 }); return true;
     case "pg-quiz": newQuiz(el.dataset.v); break;
+    case "pg-issue": {   // 건강 체크 결과 → 현장 이슈 쓰기 화면 (사진·메모를 채워서 열기만, 올리기는 가드너가 직접)
+      const x = S.sheet, r = x?.health?.res; if (!r) return true;
+      const p = BY[x.health.id], memo = [`[건강 체크] ${p ? p.n : "식물"} · ${(HS[r.status] || HS.watch)[0]}`, r.summary,
+        r.signs.length ? "보이는 모습: " + r.signs.join(", ") : "", r.cause ? "의심 원인: " + r.cause : ""].filter(Boolean).join("\n");
+      S.sheet = { type: "issue", id: "", day: ctx.today(), zone: "", place: "", memo, photos: [], add: x.photo ? [x.photo] : [], del: [] };
+      ctx.render(); return true;
+    }
     case "pg-answer": { const z = s.quiz; if (z.pick != null) return true; z.pick = el.dataset.id; if (z.pick === z.order[z.i]) z.right++;
       ctx.render(); document.querySelector(".pg-qans")?.scrollIntoView({ behavior: "smooth", block: "center" }); return true; }
     case "pg-next": { const z = s.quiz; z.i++; if (z.i < z.order.length) nextOpts(); ctx.render(); window.scrollTo({ top: 0 }); return true; }

@@ -1726,6 +1726,6 @@ document.addEventListener("visibilitychange", () => {
   tick();
 });
 
-window.AGP?.init({ S, render, esc, I, toast });
+window.AGP?.init({ S, render, esc, I, toast, today });
 boot();
 })();

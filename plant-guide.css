@@ -136,3 +136,29 @@
 .pg-id-raw em{font-style:normal;margin-left:.4rem;color:var(--ink-3)}
 .pg-id-credit{margin:0;font-size:.75rem;color:var(--ink-3);text-align:center}
 .pg-id-credit a{color:inherit}
+
+/* 건강 체크 */
+.pg-id-h small{font-weight:600;color:var(--ink-3);margin-left:.3rem}
+.pg-hc{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.05rem;border-radius:var(--r);background:var(--panel-2);border:2px solid transparent}
+.pg-hc p{margin:0;color:var(--ink-2);line-height:1.55}
+.pg-hc--wait{flex-direction:row;align-items:center;gap:.8rem}
+.pg-hc--wait .pg-spin{width:1.5rem;height:1.5rem;flex:none}
+.pg-hc__top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pg-hc__top small{font-size:.82rem;color:var(--ink-3)}
+.pg-hc__badge{display:inline-flex;align-items:center;min-height:2rem;padding:0 .85rem;border-radius:999px;font-weight:800;font-size:1rem}
+.pg-hc__sum{font-size:1.08rem;font-weight:700;color:var(--ink)!important}
+.pg-hc h4{margin:.25rem 0 0;font-size:.82rem;font-weight:800;color:var(--ink-3)}
+.pg-hc ul,.pg-hc ol{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:.2rem;color:var(--ink);font-size:1rem}
+.pg-hc__cause{font-size:.92rem}
+.pg-hc__note{font-size:.78rem!important;color:var(--ink-3)!important}
+.pg-hc .btn{margin-top:.3rem}
+.pg-hc .btn .i{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.pg-hc.is-good{background:var(--accent-soft);border-color:var(--accent-text)}
+.pg-hc.is-good .pg-hc__badge{background:var(--accent);color:var(--accent-ink)}
+.pg-hc.is-watch{background:#fff6dc;border-color:#e3b23c}
+.pg-hc.is-watch .pg-hc__badge{background:#f5c542;color:#2b2000}
+.pg-hc.is-act{background:#ffe9e5;border-color:#e0533d}
+.pg-hc.is-act .pg-hc__badge{background:#d8412b;color:#fff}
+:root[data-theme="dark"] .pg-hc.is-watch{background:#2a2209}
+:root[data-theme="dark"] .pg-hc.is-act{background:#2c120d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pg-hc.is-watch{background:#2a2209}:root:not([data-theme="light"]) .pg-hc.is-act{background:#2c120d}}
