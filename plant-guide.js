@@ -198,14 +198,14 @@ function matchAgit(results) {
 
 const camBtn = (label = "사진으로 찾기", cls = "pg-cam") => `<label class="${cls}">${ctx.I.cam}<span>${label}</span><input type="file" accept="image/*" capture="environment" class="pg-cam-in" hidden></label>`;
 
-// 사진 줄이기: 긴 쪽 1280px JPEG (휴대폰 원본 3~5MB → 300KB 안팎)
+// 사진 줄이기: 판별용은 짧은 쪽 1280px (Pl@ntNet 권장 · 800px 미만이면 잘 못 알아봐요), 품질 90%
 async function shrinkPhoto(file) {
   const url = URL.createObjectURL(file);
   try {
     const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("read")); i.src = url; });
-    const draw = max => { const r = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    const draw = (max, short) => { const r = Math.min(1, max / (short ? Math.min : Math.max)(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
       c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c; };
-    const big = draw(1280), blob = await new Promise(ok => big.toBlob(ok, "image/jpeg", .85));
+    const blob = await new Promise(ok => draw(1280, true).toBlob(ok, "image/jpeg", .9)), big = draw(1280);
     // full·thumb = 현장 이슈에 붙일 때 쓰는 모양 (app.js shrink 와 같은 크기)
     return { blob, full: big.toDataURL("image/jpeg", .72), thumb: draw(480).toDataURL("image/jpeg", .7), small: draw(320).toDataURL("image/jpeg", .65) };
   } finally { URL.revokeObjectURL(url); }
@@ -230,12 +230,12 @@ async function identify(file) {
     try { r = await fetch("/api/identify", { method: "POST", body: fd }); } catch (e) { throw new Error("net"); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || "net");
-    s.res = { notPlant: !!j.notPlant, top: j.results || [], agit: matchAgit(j.results || []), left: j.left };
+    s.res = { notPlant: !!j.notPlant, weak: !!j.weak, top: j.results || [], agit: matchAgit(j.results || []), left: j.left };
   } catch (e) { s.err = ERR[e.message] || ERR.net; }
   s.busy = false;
   if (S.sheet === s) ctx.render();
   // 이름을 찾았든 못 찾았든 사진이 있으면 건강 체크 (같은 종으로 찾았으면 그 식물 기준으로)
-  if (s.blob && !s.res?.notPlant) { const b = s.res?.agit?.[0]; checkHealth(s, b?.how === "same" ? b.p : null); }
+  if (s.blob) { const b = s.res?.agit?.[0]; checkHealth(s, b?.how === "same" ? b.p : null); }
 }
 
 /* ── 건강 체크 (Gemini) ── 이름은 Pl@ntNet, 상태는 Gemini */
@@ -287,13 +287,13 @@ function idSheet() {
   else if (s.err) body = `<div class="pg-id-msg"><b>찾지 못했어요</b><p>${esc(s.err)}</p></div>`;
   else {
     const { agit, top, notPlant } = s.res, t = top[0];
-    const low = !t || t.score < .2;
+    const low = !t || t.score < .2 || s.res.weak;
     const cards = agit.map((x, i) => `<button class="pg-id-card${i === 0 && x.how === "same" ? " is-best" : ""}" data-act="pg-open" data-id="${x.p.id}">
         <span class="pg-id-card__ph">${img(x.p)}</span>
         <span class="pg-id-card__t"><b>${esc(x.p.n)}</b><small>${esc(catName(x.p.cat))}${spots(x.p.id).length ? ` · 아지트 ${spots(x.p.id).length}곳` : ""}</small></span>
         <span class="pg-id-card__s ${x.how}">${x.how === "same" ? "거의 같아요" : "비슷해요"}<em class="num">${pct(x.score)}</em></span>
       </button>`).join("");
-    body = notPlant ? `<div class="pg-id-msg"><b>식물을 찾지 못했어요</b><p>잎이나 꽃이 화면 가운데에 크게 나오게 다시 찍어 봐요.</p></div>`
+    body = notPlant ? `<div class="pg-id-msg"><b>어떤 식물인지 찾지 못했어요</b><p>화분·벽이 덜 나오게, 잎 몇 장이 화면을 꽉 채우도록 가까이 다시 찍어 봐요.</p></div>`
       : `${agit.length ? `<h3 class="pg-id-h">아지트 식물 중에서는 <small>누르면 자세히 봐요</small></h3><div class="pg-id-list">${cards}</div>`
           : `<div class="pg-id-msg"><b>아지트 도감에 없는 식물 같아요</b><p>새로 들어온 식물이면 관리자에게 알려 주세요.</p></div>`}
         ${low ? `<p class="pg-id-tip">확신이 낮아요. 잎 하나가 화면을 꽉 채우게 가까이, 밝은 곳에서 다시 찍으면 더 정확해요.</p>` : ""}
