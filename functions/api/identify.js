@@ -18,15 +18,16 @@ async function ask(key, img, lang) {
 
 export async function onRequestPost({ request, env }) {
   if (!okOrigin(request.headers.get("Origin") || "")) return out({ error: "forbidden" }, 403);
-  if (!env.PLANTNET_KEY) return out({ error: "nokey" }, 503);
+  const KEY = (env.PLANTNET_KEY || env.PLANTNET_API_KEY || env.PLANT_NET_KEY || "").trim();
+  if (!KEY) return out({ error: "nokey" }, 503);
 
   let img;
   try { img = (await request.formData()).get("image"); } catch { return out({ error: "bad" }, 400); }
   if (!img || typeof img === "string" || !img.size) return out({ error: "bad" }, 400);
   if (img.size > MAX) return out({ error: "big" }, 413);
 
-  let r = await ask(env.PLANTNET_KEY, img, "ko");
-  if (r.status === 400) r = await ask(env.PLANTNET_KEY, img, "en");   // 한국어 이름이 안 되면 영어로
+  let r = await ask(KEY, img, "ko");
+  if (r.status === 400) r = await ask(KEY, img, "en");   // 한국어 이름이 안 되면 영어로
   if (r.status === 404) return out({ results: [], notPlant: true });   // 식물을 못 찾음
   if (r.status === 429) return out({ error: "quota" }, 429);
   if (!r.ok) return out({ error: "upstream", status: r.status }, 502);

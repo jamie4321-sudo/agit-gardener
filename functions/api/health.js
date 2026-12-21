@@ -40,7 +40,9 @@ function prompt(p) {
 
 export async function onRequestPost({ request, env }) {
   if (!okOrigin(request.headers.get("Origin") || "")) return out({ error: "forbidden" }, 403);
-  if (!env.GEMINI_KEY) return out({ error: "nokey" }, 503);
+  // 열쇠 이름을 다르게 넣었어도 찾아요 (GEMINI_KEY 권장)
+  const KEY = (env.GEMINI_KEY || env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_AI_KEY || env.GEMINI || "").trim();
+  if (!KEY) return out({ error: "nokey" }, 503);
 
   let fd;
   try { fd = await request.formData(); } catch { return out({ error: "bad" }, 400); }
@@ -55,7 +57,7 @@ export async function onRequestPost({ request, env }) {
 
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY },
+    headers: { "Content-Type": "application/json", "x-goog-api-key": KEY },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: prompt(p) }] },
       contents: [{ role: "user", parts: [{ inlineData: { mimeType: img.type || "image/jpeg", data: btoa(bin) } }, { text: "이 식물의 건강 상태를 체크해 줘." }] }],
