@@ -1212,6 +1212,7 @@ function renderSheet() {
   const s = S.sheet;
   if (s.type === "heat") return heatSheet();
   if (s.type === "plant") return window.AGP ? AGP.sheet() : "";
+  if (s.type === "plant-id") return window.AGP ? AGP.idSheet() : "";
   if (s.type === "rest") return restSheet();
   if (s.type === "kind") return `<div class="scrim" data-act="close"></div><section class="sheet sheet--sm" role="dialog" aria-modal="true" aria-label="무엇을 등록할까요?">
     <div class="sheet__h"><div><h2>무엇을 등록할까요?</h2></div><button class="x" data-act="close" aria-label="닫기">${I.x}</button></div>

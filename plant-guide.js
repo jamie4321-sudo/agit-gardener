@@ -96,6 +96,7 @@ function bookView() {
     `<button data-act="pg-cat" data-v="${k}" aria-pressed="${s.cat === k}">${esc(l)}<span class="num">${cnt(k)}</span></button>`).join("");
   const cat = CATS.find(c => c[0] === s.cat);
   return `<div class="pg-tools">
+      ${camBtn()}
       <label class="pg-srch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="pg-q" type="search" placeholder="식물 이름 찾기 (예: 몬스테라)" value="${esc(s.q)}" autocomplete="off"></label>
       <div class="pg-cats" role="group" aria-label="무리">${chips}</div>
     </div>
@@ -145,6 +146,129 @@ function sheet() {
       ${same.length ? `<div class="pg-row"><h4>같은 무리 식물</h4><div class="pg-same">${same.map(x => `<button data-act="pg-open" data-id="${x.id}">${img(x)}<span>${esc(x.n)}</span></button>`).join("")}</div></div>` : ""}
     </div></section>`;
 }
+
+/* ── 사진으로 찾기 (Pl@ntNet) ──
+   찍은 사진 → /api/identify (Cloudflare 함수가 Pl@ntNet에 물어봄) → 돌아온 학명을 아지트 식물 학명과 맞춰 봐요
+   같은 종이면 "거의 같아요", 같은 속(무리)이면 "비슷해요" */
+// Pl@ntNet이 쓰는 지금 학명 ↔ 도감 학명이 다른 식물 (옛 이름·새 이름)
+const SYN = {
+  areca: ["Chrysalidocarpus lutescens"],
+  alii: ["Ficus binnendijkii"],
+  marginata: ["Dracaena reflexa", "Dracaena concinna"],
+  java: ["Dracaena reflexa"],
+  massangeana: ["Dracaena deremensis"], fragrans: ["Dracaena deremensis"], compacta: ["Dracaena deremensis"], "lemon-lime": ["Dracaena deremensis"],
+  "golden-bamboo": ["Dracaena braunii"],
+  selloum: ["Philodendron bipinnatifidum", "Philodendron selloum"],
+  schefflera: ["Heptapleurum arboricola"],
+  "schefflera-big": ["Heptapleurum actinophyllum"],
+  pachira: ["Pachira glabra"],
+  spathiphyllum: ["Spathiphyllum floribundum", "Spathiphyllum cochlearispathum"],
+  calathea: ["Calathea"],
+  yucca: ["Yucca gigantea", "Yucca guatemalensis"],
+  thuja: ["Thuja orientalis"],
+  humata: ["Davallia tyermanii"],
+  duffii: ["Nephrolepis exaltata"],
+  pennisetum: ["Cenchrus purpurascens", "Cenchrus alopecuroides"],
+  aster: ["Aster spathulifolius"],
+  "blue-angel": ["Hosta sieboldiana"],
+  hosta: ["Hosta plantaginea"],
+  lemon: ["Fortunella japonica", "Citrus × microcarpa", "Citrus microcarpa"],
+  "water-jasmine": ["Wrightia antidysenterica"],
+};
+const FAMILY = { cactus: "Cactaceae" };
+const words = x => String(x || "").replace(/'[^']*'|\([^)]*\)|무늬종|×/g, " ").trim().toLowerCase().split(/\s+/).filter(Boolean);
+const KEYS = PL.map(p => {
+  const names = [p.sci, ...(SYN[p.id] || [])].map(words);
+  return { p, sp: new Set(names.filter(w => w.length >= 2).map(w => w[0] + " " + w[1])), gen: new Set(names.map(w => w[0]).filter(Boolean)), fam: FAMILY[p.id] };
+});
+function matchAgit(results) {
+  const best = {};   // id → { p, score, how }
+  results.forEach(r => {
+    const w = words(r.sci), sp = w.length >= 2 ? w[0] + " " + w[1] : "", gen = (r.genus || w[0] || "").toLowerCase(), fam = r.family || "";
+    KEYS.forEach(k => {
+      let sc = 0, how = "";
+      if (sp && k.sp.has(sp)) { sc = r.score; how = "same"; }
+      else if (k.fam && k.fam === fam) { sc = r.score * .8; how = "same"; }
+      else if (gen && k.gen.has(gen)) { sc = r.score * .35; how = "near"; }
+      if (sc > (best[k.p.id]?.score || 0)) best[k.p.id] = { p: k.p, score: sc, how, from: r };
+    });
+  });
+  return Object.values(best).filter(x => x.score >= .02).sort((a, b) => b.score - a.score).slice(0, 5);
+}
+
+const camBtn = (label = "사진으로 찾기", cls = "pg-cam") => `<label class="${cls}">${ctx.I.cam}<span>${label}</span><input type="file" accept="image/*" capture="environment" class="pg-cam-in" hidden></label>`;
+
+// 사진 줄이기: 긴 쪽 1280px JPEG (휴대폰 원본 3~5MB → 300KB 안팎)
+async function shrinkPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("read")); i.src = url; });
+    const draw = max => { const r = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c; };
+    const blob = await new Promise(ok => draw(1280).toBlob(ok, "image/jpeg", .85));
+    return { blob, thumb: draw(480).toDataURL("image/jpeg", .7) };
+  } finally { URL.revokeObjectURL(url); }
+}
+
+const ERR = {
+  quota: "오늘 쓸 수 있는 횟수(500번)를 다 썼어요. 내일 오전 9시에 다시 돼요.",
+  nokey: "아직 Pl@ntNet 열쇠가 연결되지 않았어요. 관리자에게 알려 주세요.",
+  big: "사진이 너무 커요. 다시 찍어 주세요.",
+  net: "인터넷이 불안정해요. 잠시 뒤 다시 해 봐요.",
+  read: "사진을 읽지 못했어요. 다른 사진으로 해 봐요.",
+};
+async function identify(file) {
+  const S = ctx.S;
+  const s = S.sheet = { type: "plant-id", busy: true, thumb: "", res: null, err: "" };
+  ctx.render();
+  try {
+    const { blob, thumb } = await shrinkPhoto(file);
+    s.thumb = thumb; if (S.sheet === s) ctx.render();
+    const fd = new FormData(); fd.append("image", blob, "plant.jpg");
+    let r;
+    try { r = await fetch("/api/identify", { method: "POST", body: fd }); } catch (e) { throw new Error("net"); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "net");
+    s.res = { notPlant: !!j.notPlant, top: j.results || [], agit: matchAgit(j.results || []), left: j.left };
+  } catch (e) { s.err = ERR[e.message] || ERR.net; }
+  s.busy = false;
+  if (S.sheet === s) ctx.render();
+}
+
+function idSheet() {
+  const s = ctx.S.sheet, I = ctx.I;
+  const pct = x => Math.max(1, Math.round(x * 100)) + "%";
+  let body;
+  if (s.busy) body = `<div class="pg-id-wait"><span class="pg-spin" aria-hidden="true"></span><b>어떤 식물인지 찾는 중이에요…</b><p>보통 3~5초 걸려요.</p></div>`;
+  else if (s.err) body = `<div class="pg-id-msg"><b>찾지 못했어요</b><p>${esc(s.err)}</p></div>`;
+  else {
+    const { agit, top, notPlant } = s.res, t = top[0];
+    const low = !t || t.score < .2;
+    const cards = agit.map((x, i) => `<button class="pg-id-card${i === 0 && x.how === "same" ? " is-best" : ""}" data-act="pg-open" data-id="${x.p.id}">
+        <span class="pg-id-card__ph">${img(x.p)}</span>
+        <span class="pg-id-card__t"><b>${esc(x.p.n)}</b><small>${esc(catName(x.p.cat))}${spots(x.p.id).length ? ` · 아지트 ${spots(x.p.id).length}곳` : ""}</small></span>
+        <span class="pg-id-card__s ${x.how}">${x.how === "same" ? "거의 같아요" : "비슷해요"}<em class="num">${pct(x.score)}</em></span>
+      </button>`).join("");
+    body = notPlant ? `<div class="pg-id-msg"><b>식물을 찾지 못했어요</b><p>잎이나 꽃이 화면 가운데에 크게 나오게 다시 찍어 봐요.</p></div>`
+      : `${agit.length ? `<h3 class="pg-id-h">아지트 식물 중에서는</h3><div class="pg-id-list">${cards}</div>`
+          : `<div class="pg-id-msg"><b>아지트 도감에 없는 식물 같아요</b><p>새로 들어온 식물이면 관리자에게 알려 주세요.</p></div>`}
+        ${low ? `<p class="pg-id-tip">확신이 낮아요. 잎 하나가 화면을 꽉 채우게 가까이, 밝은 곳에서 다시 찍으면 더 정확해요.</p>` : ""}
+        ${t ? `<details class="pg-id-raw"><summary>Pl@ntNet이 본 결과</summary><ol>${top.slice(0, 5).map(r => `<li><i>${esc(r.sci)}</i>${r.common?.[0] ? ` · ${esc(r.common[0])}` : ""}<em class="num">${pct(r.score)}</em></li>`).join("")}</ol></details>` : ""}`;
+  }
+  return `<div class="scrim" data-act="close"></div><section class="sheet pg-sheet pg-id" role="dialog" aria-modal="true" aria-label="사진으로 식물 찾기">
+    <div class="sheet__h"><div><h2>사진으로 식물 찾기</h2><p>맞는 식물을 누르면 자세히 볼 수 있어요</p></div><button class="x" data-act="close" aria-label="닫기">${I.x}</button></div>
+    <div class="sheet__b">
+      ${s.thumb ? `<img class="pg-id-photo" src="${s.thumb}" alt="찍은 사진">` : ""}
+      ${body}
+      ${s.busy ? "" : camBtn("다시 찍기", "btn btn--wide pg-cam-again")}
+      <p class="pg-id-credit">식물 판별: <a href="https://my.plantnet.org/" target="_blank" rel="noopener">Pl@ntNet</a> · 사진은 판별에만 쓰고 저장하지 않아요</p>
+    </div></section>`;
+}
+document.addEventListener("change", e => {
+  if (!e.target.classList?.contains("pg-cam-in") || !ctx) return;
+  const f = e.target.files?.[0]; e.target.value = "";
+  if (f) identify(f);
+});
 
 /* ── 이름 맞히기 퀴즈 ── (개인 점수 비교 없이, 이번에 몇 개 맞혔는지만) */
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -213,5 +337,5 @@ document.addEventListener("input", e => {
   if (box) box.outerHTML = html;
 });
 
-window.AGP = { init(c) { ctx = c; }, view, sheet, act };
+window.AGP = { init(c) { ctx = c; }, view, sheet, idSheet, act };
 })();
