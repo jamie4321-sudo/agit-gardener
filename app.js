@@ -489,7 +489,7 @@ function renderFatal(msg) {
 
 // ── 로그인 ──
 function renderLogin() {
-  document.body.classList.remove("is-edu"); document.getElementById("edu-frame")?.remove();
+  document.body.classList.remove("is-edu", "is-manual"); window.AGM?.hush(); document.getElementById("edu-frame")?.remove();
   const brand = `<div class="login__brand"><span class="mark">${I.leaf}</span><b>아지트 가드너</b><span>KAKAO AGIT · LINKAGELAB</span></div>`;
   const demoNote = S.mode === "demo" ? `<p class="demo-note">지금은 <b>체험 모드</b>예요. 기록이 이 기기에만 저장돼요.<br>비밀번호: 관리자 9999 · 매니저 0427 · 가드너 1 → 1111, 가드너 2 → 2222 …</p>` : "";
   if (!S.pick) {
@@ -545,7 +545,7 @@ function navItems() {
 function render() {
   if (!S.board) return;
   const me = S.board.me, nav = navItems();
-  const views = { me: viewMe, all: viewAll, issues: viewIssues, heat: viewHeat, rest: viewRest, plants: () => window.AGP ? AGP.view() : "", edu: () => "", assign: viewAssign, admin: viewAdmin };
+  const views = { me: viewMe, all: viewAll, issues: viewIssues, heat: viewHeat, rest: viewRest, plants: () => window.AGP ? AGP.view() : "", edu: () => window.AGM ? AGM.view() : "", assign: viewAssign, admin: viewAdmin };
   if (!nav.some(([k]) => k === S.view) || locked(S.view)) S.view = firstView(me);
   const badge = k => k !== "issues" ? "" : S.news?.count ? `<span class="badge badge--news num" title="새 소식">${I.heart}${S.news.count}</span>`
     : S.issues?.open_all ? `<span class="badge num">${S.issues.open_all}</span>` : "";
@@ -572,10 +572,12 @@ function render() {
   if (S.sheet) setTimeout(() => $root.querySelector(".sheet [autofocus]")?.focus(), 30);
   syncEdu();
 }
-// 교육 자료: 팀 교육 포털 자료실을 앱 안에 띄워요. 화면을 다시 그려도 새로 열리지 않게 #root 밖에 한 번만 만들어요.
+// 교육 자료: 첫 화면은 직무 매뉴얼(manual/), "교육 자료실"을 누르면 팀 교육 포털 자료실을 앱 안에 띄워요. 화면을 다시 그려도 새로 열리지 않게 #root 밖에 한 번만 만들어요.
 const EDU_URL = CFG.eduUrl || "https://linkagelab-edu.pages.dev/library";
 function syncEdu() {
-  const on = !!S.sess && !!S.board && S.view === "edu";
+  const edu = !!S.sess && !!S.board && S.view === "edu", on = edu && (!window.AGM || AGM.lib());
+  document.body.classList.toggle("is-manual", edu);
+  if (!edu) window.AGM?.hush();
   let f = document.getElementById("edu-frame");
   if (on && !f) {
     f = document.createElement("iframe");
@@ -583,6 +585,7 @@ function syncEdu() {
     document.body.appendChild(f);
   }
   document.body.classList.toggle("is-edu", on);
+  if (on) { const t = $root.querySelector(".mn-tabs"); document.documentElement.style.setProperty("--edu-top", (t ? t.getBoundingClientRect().bottom + window.scrollY + 10 : 0) + "px"); }
   document.documentElement.style.setProperty("--tabbar-h", ($root.querySelector(".tabbar")?.offsetHeight || 0) + "px");
 }
 const navBtn = ([k, l, ic], badge) => `<button data-act="go" data-v="${k}" ${navAttr(k)}>${ic}<span>${l}</span>${badge(k)}${locked(k) ? `<small class="soon">준비 중</small>` : ""}</button>`;
@@ -1363,6 +1366,7 @@ function syncSheetFields() {
 // ── 동작 ──
 async function act(a, el) {
   if (a.startsWith("pg-") && window.AGP?.act(a, el)) return;
+  if (a.startsWith("mn-") && window.AGM?.act(a, el)) return;
   try {
     switch (a) {
       case "reload": location.reload(); break;
@@ -1726,5 +1730,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.AGP?.init({ S, render, esc, I, toast });
+// 매뉴얼의 "리더에게 알려요"는 현장 이슈 올리기를 열어요
+window.AGM?.init({ S, render, esc, toast, report: memo => { S.sheet = { type: "issue", id: "", day: today(), zone: "", place: "", memo, photos: [], add: [], del: [] }; render(); } });
 boot();
 })();
