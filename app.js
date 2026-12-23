@@ -1730,7 +1730,7 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.AGP?.init({ S, render, esc, I, toast });
-// 매뉴얼의 "리더에게 알려요"는 현장 이슈 올리기를 열어요
+// 매뉴얼의 "매니저에게 알려요"는 현장 이슈 올리기를 열어요
 window.AGM?.init({ S, render, esc, toast, report: memo => { S.sheet = { type: "issue", id: "", day: today(), zone: "", place: "", memo, photos: [], add: [], del: [] }; render(); } });
 boot();
 })();
